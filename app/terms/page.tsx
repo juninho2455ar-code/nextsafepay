@@ -1,0 +1,25 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { LegalPage } from '@/components/legal/legal-page'
+import { SUPPORT_EMAIL } from '@/lib/site-info'
+
+export const metadata: Metadata = {
+  title: 'Termos de Uso | NextSafePay',
+  description: 'Condições de uso da NextSafePay, cobranças Pix, taxas, saques e segurança de conta.',
+  alternates: { canonical: '/terms' },
+}
+
+export default function TermsPage() {
+  return <LegalPage eyebrow="termos" title="Termos de Uso." description="As condições para utilizar a plataforma e acompanhar pagamentos Pix, em linguagem direta." date="9 de novembro de 2026" sections={[
+    {id:'escopo',title:'1. Sobre os serviços',content:<p>A NextSafePay disponibiliza ferramentas tecnológicas para criar e acompanhar cobranças Pix, consultar transações, solicitar saques e utilizar integrações por API, conforme funcionalidades habilitadas para cada conta. A execução financeira pode depender de provedoras terceirizadas. A NextSafePay não deve ser confundida com banco ou participante direto do Pix. Cartão e boleto não são meios de pagamento oferecidos atualmente.</p>},
+    {id:'conta',title:'2. Cadastro e acesso',content:<><p>Para usar serviços autenticados, o usuário deverá fornecer dados corretos, manter suas informações atualizadas e proteger senhas, tokens e demais credenciais. O uso da conta por terceiros, inclusive por meio de compartilhamento de credenciais, é de responsabilidade do titular nos limites da legislação aplicável.</p><p>Alguns recursos podem exigir verificações adicionais de identidade e segurança, de acordo com o perfil e a natureza da operação.</p></>},
+    {id:'pix',title:'3. Cobranças e confirmações Pix',content:<><p>Uma cobrança gerada não equivale a pagamento concluído. A confirmação depende do processamento e da validação no servidor, podendo haver atrasos ou indisponibilidades nas provedoras. O usuário deve conferir o status oficial da transação antes de entregar bens ou serviços.</p><p>Os identificadores, prazos e condições exibidos na cobrança devem ser observados por quem cria ou paga.</p></>},
+    {id:'saldos',title:'4. Saldo, saques e provedora de origem',content:<><p>A disponibilidade de saldo depende de conciliação, liquidação e das regras operacionais aplicáveis. Valores recebidos por provedoras diferentes são identificados por origem e podem exigir solicitações de saque separadas. Não é permitido combinar saldos de provedores distintos em uma operação que impossibilite o rastreamento da origem.</p><p>Limites, verificações e restrições de segurança podem ser aplicados quando necessários e proporcionais.</p></>},
+    {id:'taxas',title:'5. Tarifas e encargos',content:<p>As tarifas de recebimento e de saque variam conforme faixa, modalidade e condições da conta. Antes de confirmar uma operação, confira as informações apresentadas pelo sistema. A tabela pública é informativa e não substitui o cálculo do servidor. Consulte a <Link href="/taxas">página de taxas</Link>.</p>},
+    {id:'seguranca',title:'6. Segurança e atividades proibidas',content:<p>Não é permitido usar o sistema para fraude, lavagem de dinheiro, movimentação ilícita, violação de contas, ataques à API, automações abusivas ou tentativas de contornar controles de segurança. Atividades suspeitas podem passar por análise, com medidas proporcionais e respeitando direitos aplicáveis.</p>},
+    {id:'disponibilidade',title:'7. Disponibilidade e limites',content:<p>A plataforma depende de infraestrutura, conectividade e terceiros. Embora sejam adotadas medidas de continuidade e proteção, não se garante funcionamento ininterrupto, confirmação em prazo fixo nem ausência de falhas técnicas. Em caso de instabilidade, verifique o histórico e procure o suporte antes de repetir operações.</p>},
+    {id:'contestacoes',title:'8. Devoluções e contestações',content:<p>Devoluções, bloqueios, análise de irregularidades e mecanismos aplicáveis ao Pix serão tratados conforme as regras das instituições e provedoras envolvidas e a legislação vigente. Cada solicitação exige análise do histórico e das informações fornecidas.</p>},
+    {id:'privacidade',title:'9. Dados pessoais',content:<p>Dados pessoais e de transações são tratados para autenticação, prevenção a abusos, operação do serviço e atendimento de obrigações. Consulte a <Link href="/privacidade">Política de Privacidade</Link> e a <Link href="/politica-de-cookies">Política de Cookies</Link>.</p>},
+    {id:'alteracoes',title:'10. Alterações e contato',content:<><p>Estes termos podem ser atualizados para refletir mudanças operacionais, contratuais ou legais. Atualizações relevantes devem ser comunicadas de forma adequada. Dúvidas e solicitações podem ser encaminhadas para <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p><div className="nsp-legal-note">Texto preparado para revisão. Antes da publicação contratual definitiva, confirme a identificação legal do operador, os documentos vinculantes, critérios de bloqueio e prazos de retenção com assessoria jurídica.</div></>},
+  ]} />
+}

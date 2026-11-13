@@ -1,0 +1,297 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; }
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+
+/* NextSafe workspace: one quiet shell, task-specific page composition. */
+.settings-card,
+.dashboard-surface {
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 16px;
+  background: #141719;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+.field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .7rem .85rem;
+  border: 1px solid #343a3e;
+  border-radius: 10px;
+  background: #101315;
+  color: #f5f7f8;
+  outline: none;
+}
+.field:focus-visible { border-color: #00a9fe; outline: 2px solid rgba(0, 169, 254, .24); outline-offset: 2px; }
+.primary-button {
+  min-height: 44px;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  background: #00a9fe;
+  color: #071015;
+  font-weight: 650;
+  transition: background-color .16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary-button:hover:not(:disabled) { background: #4fc3ff; }
+}
+.primary-button:disabled { opacity: .5; cursor: not-allowed; }
+[data-dashboard] { background: #0b0d0e; }
+[data-dashboard] > div { max-width: 1440px; margin-inline: auto; }
+[data-dashboard] h1,
+[data-dashboard] h2 { letter-spacing: -.025em; }
+[data-dashboard] table { font-variant-numeric: tabular-nums; }
+[data-dashboard] button:focus-visible,
+[data-dashboard] a:focus-visible,
+[data-dashboard] input:focus-visible,
+[data-dashboard] select:focus-visible,
+[data-dashboard] textarea:focus-visible { outline: 2px solid #00a9fe; outline-offset: 2px; }
+[data-dashboard] input,
+[data-dashboard] select,
+[data-dashboard] textarea { min-height: 44px; }
+[data-dashboard] button:disabled { cursor: not-allowed; }
+[data-screen="home"] .home-content > * { order: 4; }
+[data-screen="home"] .home-content > .home-overview { order: 1; }
+[data-screen="home"] .home-content > .home-activity { order: 2; }
+[data-screen="home"] .home-content > .home-recent { order: 3; }
+[data-screen="home"] .home-content > .home-assistant { order: 4; }
+[data-screen="home"] .home-overview > :first-child { background: #172126; }
+[data-screen="home"] .home-assistant input { background: #101315; border-color: rgba(255,255,255,.15); }
+[data-screen="credentials"] [class*="break-words"] { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  [data-dashboard] > div { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary-button { transition: none; }
+}
+.nextsafe-verification { max-width: min(380px, calc(100vw - 32px)); border: 1px solid #333; border-radius: 16px; padding: 24px; background: #141414; color: #fafafa; }
+.nextsafe-verification::backdrop { background: rgba(0,0,0,.75); }
+.nextsafe-verification h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.nextsafe-verification p { margin: 0 0 20px; color: #c4c4c4; font-size: 14px; }
+.nextsafe-verification button { display: block; min-height: 44px; margin-top: 16px; padding: 8px 16px; border-radius: 8px; background: #292929; color: white; }
+.nextsafe-verification button:focus-visible { outline: 2px solid #00a9fe; outline-offset: 4px; }
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Tema azul para NextSafe Wallet */
+  --background: #08090A;
+  --foreground: #FAFAFA;
+  --card: #0F1011;
+  --card-foreground: #FAFAFA;
+  --popover: #0F1011;
+  --popover-foreground: #FAFAFA;
+  --primary: #00A9FE;
+  --primary-foreground: #071015;
+  --secondary: #1A1B1E;
+  --secondary-foreground: #FAFAFA;
+  --muted: #2A2B2E;
+  --muted-foreground: #A0A0A0;
+  --accent: #00A9FE;
+  --accent-foreground: #FAFAFA;
+  --destructive: #EF4444;
+  --destructive-foreground: #FAFAFA;
+  --border: #2A2B2E;
+  --input: #1A1B1E;
+  --ring: #00A9FE;
+  --chart-1: #10B981;
+  --chart-2: #3B82F6;
+  --chart-3: #00A9FE;
+  --chart-4: #F59E0B;
+  --chart-5: #EC4899;
+  --radius: 0.75rem;
+  --sidebar: #08090A;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #00A9FE;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #1A1B1E;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: #2A2B2E;
+  --sidebar-ring: #00A9FE;
+}
+
+.dark {
+  /* Modo escuro mantém tema roxo */
+  --background: #08090A;
+  --foreground: #FAFAFA;
+  --card: #0F1011;
+  --card-foreground: #FAFAFA;
+  --popover: #0F1011;
+  --popover-foreground: #FAFAFA;
+  --primary: #00A9FE;
+  --primary-foreground: #071015;
+  --secondary: #1A1B1E;
+  --secondary-foreground: #FAFAFA;
+  --muted: #2A2B2E;
+  --muted-foreground: #A0A0A0;
+  --accent: #00A9FE;
+  --accent-foreground: #FAFAFA;
+  --destructive: #EF4444;
+  --destructive-foreground: #FAFAFA;
+  --border: #2A2B2E;
+  --input: #1A1B1E;
+  --ring: #00A9FE;
+  --chart-1: #10B981;
+  --chart-2: #3B82F6;
+  --chart-3: #00A9FE;
+  --chart-4: #F59E0B;
+  --chart-5: #EC4899;
+  --sidebar: #08090A;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #00A9FE;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #1A1B1E;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: #2A2B2E;
+  --sidebar-ring: #00A9FE;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar to match dark theme */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Dashboard preview 3D effect - only on desktop */
+  .dashboard-preview-3d {
+    transform-style: preserve-3d;
+  }
+
+  @media (min-width: 768px) {
+    .dashboard-preview-3d {
+      transform: perspective(1000px) rotateX(5deg);
+    }
+  }
+
+  /* Hide scrollbar on dashboard pages */
+  [data-dashboard] {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  [data-dashboard]::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ===== Home: marquee do ticker ===== */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* ===== Selects nativos em tema escuro =====
+   O dropdown nativo (lista de opções) ignora as cores do tema e abria branco com
+   texto branco. color-scheme + cores explícitas nas <option> resolvem. */
+select {
+  color-scheme: dark;
+}
+
+select option,
+select optgroup {
+  background-color: #0f1011;
+  color: #fafafa;
+}
+
+select option:checked,
+select option:hover {
+  background-color: #1c1d1f;
+  color: #ffffff;
+}
+
+/* Public pages: the mobile hero uses the city image as a full-height backdrop. */
+html { -webkit-tap-highlight-color: transparent; }
+.nextsafe-home-hero { min-height: min(850px, calc(100svh - 72px)); }
+@media (max-width: 640px) {
+  .nextsafe-home-hero { min-height: calc(100svh - 72px); }
+  .nextsafe-home-hero > img { object-position: 57% center; }
+  .nextsafe-home-hero > div[aria-hidden="true"] { background: linear-gradient(180deg,rgba(5,16,27,.30) 0%,rgba(5,16,27,.78) 43%,#05101b 100%); }
+  .nextsafe-home-hero h1 { max-width: 11ch; font-size: clamp(2.9rem, 12vw, 4.4rem); line-height: 1.02; }
+  .nextsafe-home-hero p { font-size: 1rem; line-height: 1.55; }
+  .nextsafe-home-hero a { min-height: 48px; }
+  .nextsafe-home-hero > div:last-child { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
