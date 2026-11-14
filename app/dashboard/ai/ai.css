@@ -93,24 +93,12 @@
 @media(max-width:850px){.ai-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.ai-wrap{padding:24px 18px 60px}.ai-endpoint{padding:18px}.ai-tabs{gap:14px}}
 
-/* Larger MCP workspace with a restrained copper accent and useful refresh feedback. */
-.ai-page{--ai-bg:#0b0b0b;--ai-surface:#151514;--ai-line:#33312e;--ai-muted:#aaa7a2;--ai-blue:#d2ad8e;background:#0b0b0b}
-.ai-wrap{max-width:1480px}
-.ai-eyebrow,.ai-endpoint code,.ai-page a{color:#d2ad8e}
-.ai-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #33312e;border-radius:9px;overflow:hidden;margin-bottom:22px;background:#151514}
-.ai-metrics>div{padding:18px 21px;border-right:1px solid #33312e}
-.ai-metrics>div:last-child{border-right:0}
-.ai-metrics dt{font-size:12px;color:#aaa7a2}
-.ai-metrics dd{font-size:clamp(23px,2vw,30px);font-weight:680;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:5px}
-.ai-panel,.ai-endpoint,.ai-aside{border-color:#33312e;background:#151514}
-.ai-btn-primary{background:#e8d1bd;border-color:#e8d1bd;color:#1b1612}
-.ai-btn-primary:hover:not(:disabled){background:#f4e1cf;border-color:#f4e1cf}
 .ai-tabs{display:flex;align-items:center}
-.ai-tabs button[aria-pressed="true"]{border-bottom-color:#c89771}
-.ai-tabs .ai-refresh{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#d8d3ce;white-space:nowrap}
+.ai-tabs button[aria-pressed="true"]{border-bottom-color:#fafafa}
+.ai-tabs .ai-refresh{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#d0d0d0;white-space:nowrap}
 .ai-tabs .ai-refresh:disabled{opacity:.55}
-.ai-update-time{margin:-10px 0 22px!important;font-size:12px;color:#97928d!important}
-.ai-row:hover{background:#201e1c}
+.ai-update-time{margin:-10px 0 22px!important;font-size:12px;color:#a3a3a3!important}
+.ai-row:hover{background:#1c1c1c}
 @media(max-width:640px){.ai-metrics>div{padding:12px 10px}.ai-metrics dt{font-size:10px}.ai-metrics dd{font-size:20px}.ai-tabs{gap:8px}.ai-tabs button{font-size:12px}.ai-tabs .ai-refresh{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.ai-page .ai-refresh:not(:disabled):hover svg{transform:rotate(40deg);transition:transform .2s ease}.ai-page .ai-refresh svg.animate-spin{animation:spin 1s linear infinite}}
 @media(prefers-reduced-motion:reduce){.ai-page .ai-refresh svg{animation:none!important;transform:none!important}}

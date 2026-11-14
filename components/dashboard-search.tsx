@@ -10,7 +10,9 @@ const targets = [
   { label: 'Gerar Pix', description: 'Criar uma cobrança Pix', href: '/dashboard/deposit', terms: 'pix receber cobrança gerar' },
   { label: 'Sacar por Pix', description: 'Enviar saldo para uma chave Pix', href: '/dashboard/transfer', terms: 'saque sacar enviar transferir pix' },
   { label: 'Transações', description: 'Vendas, saques e transferências', href: '/dashboard/transactions', terms: 'transacoes vendas extrato movimentacoes' },
-  { label: 'Financeiro', description: 'Saldo e resumo da conta', href: '/dashboard/summary', terms: 'financeiro saldo dinheiro' },
+  { label: 'Financeiro', description: 'Saldo e resumo da conta', href: '/dashboard/financeiro', terms: 'financeiro saldo dinheiro' },
+  { label: 'Resumo', description: 'Volume, taxas e desempenho', href: '/dashboard/summary', terms: 'estatísticas relatório' },
+  { label: 'Links de pagamento', description: 'Criar e gerenciar links Pix', href: '/dashboard/links-pagamento', terms: 'links vendas pagamentos' },
   { label: 'Gateway e API', description: 'Chaves, webhooks e documentação', href: '/dashboard/credentials', terms: 'api gateway chave webhook documentação' },
   { label: 'Perfil e segurança', description: 'Foto, senha e preferências', href: '/dashboard/settings', terms: 'perfil conta foto senha segurança notificações' },
 ]

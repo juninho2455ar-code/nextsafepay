@@ -1,8 +1,8 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
+
 import { useState, useEffect } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPhone, faEnvelope, faUser, faImage, faLock, faSpinner, faCheck, faArrowRight, faArrowLeft, faCalendar, faBell, faDownload, faShieldAlt, faIdCard, faDesktop, faMobile, faTrash } from '@fortawesome/free-solid-svg-icons'
@@ -23,7 +23,6 @@ import { WithdrawalPinSetup } from '@/components/withdrawal-pin-setup'
 
 export default function SettingsPage() {
   const { user, refreshUser } = useAuth()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const {
     isSupported: notificationsSupported,
     permission: notificationPermission,
@@ -40,13 +39,13 @@ export default function SettingsPage() {
   // Estado para controlar aba ativa
   type SettingsTab = 'info' | 'security' | 'notifications'
   const [activeTab, setActiveTab] = useState<SettingsTab>('info')
-  // Permite que links já existentes abram diretamente uma aba existente.
+  const requestedTab = useSearchParams().get('tab')
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('tab')
+    const requested = requestedTab
     if (requested === 'info' || requested === 'security' || requested === 'notifications') {
       setActiveTab(requested)
     }
-  }, [])
+  }, [requestedTab])
 
   // Estados para cada seção
   const [activeSection, setActiveSection] = useState<string | null>(null)
@@ -494,13 +493,8 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-background">
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        <main data-dashboard className="flex-1 overflow-auto">
+    <>
+        <main data-dashboard data-screen="settings">
           <div className="p-6 lg:p-8">
             <DashboardHeader />
 
@@ -1460,7 +1454,6 @@ export default function SettingsPage() {
             </div>
           </div>
         </main>
-      </div >
-    </div >
+    </>
   )
 }

@@ -2,15 +2,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Bot, Check, Copy, KeyRound, Link2, Plus, ShieldCheck, Unplug, ArrowUpRight, RefreshCw } from 'lucide-react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { AiPermissions } from '@/components/ai-access'
 import { apiGet, apiPost } from '@/lib/api'
 import { AiOverview, AiAction, date, money, scopeLabels, statusLabels } from '@/lib/ai'
 import './ai.css'
 
 export default function AiPage() {
-  const [sidebar, setSidebar] = useState(false)
   const [data, setData] = useState<AiOverview | null>(null)
   const [loading, setLoading] = useState(true)
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
@@ -45,11 +42,9 @@ export default function AiPage() {
   }
   const pending = data?.actions.filter(a => a.kind === 'withdraw' && a.status === 'pending') || []
   const active = data?.grants.filter(g => !g.revokedAt && new Date(g.expiresAt) > new Date()) || []
-  return <div className="flex h-screen bg-[#0d0d0d]">
-    <SidebarDashboard open={sidebar} onOpenChange={setSidebar}/>
-    <div className="flex min-w-0 flex-1 flex-col overflow-hidden"><DashboardTopbar onOpenSidebar={() => setSidebar(true)}/>
-      <main className="ai-page flex-1 overflow-auto"><div className="ai-wrap">
-        <div className="ai-heading"><div><span className="ai-eyebrow">INTEGRAÇÕES · CONTROLE DA CONTA</span><h1>Sua conta, conectada à IA.</h1><p>Consulte seu saldo, gere cobranças e prepare saques nos seus assistentes. Você escolhe o acesso e confirma cada saída.</p></div><button className="ai-btn ai-btn-primary" disabled={!data || busy} onClick={() => { setForm(!form); setToken('') }}><Plus size={17}/>Conectar assistente</button></div>
+  return (
+      <main data-dashboard data-screen="ai" className="ai-page"><div className="ai-wrap">
+        <div className="ai-heading"><div><h1>Assistentes IA</h1><p>Consulte seu saldo, gere cobranças e prepare saques nos seus assistentes. Você escolhe o acesso e confirma cada saída.</p></div><button className="ai-btn ai-btn-primary" disabled={!data || busy} onClick={() => { setForm(!form); setToken('') }}><Plus size={17}/>Conectar assistente</button></div>
         {error && <div className="ai-alert" role="alert">{error} <button className="ai-btn" onClick={() => void load()}>Tentar novamente</button></div>}
         {notice && <div className="ai-alert ai-notice" role="status">{notice}</div>}
         <span className="sr-only" role="status">{copied ? `${copied} copiado` : ''}</span>
@@ -82,6 +77,5 @@ export default function AiPage() {
           </section><aside className="ai-aside"><ShieldCheck size={25} color="#c3c3c3"/><h3>O controle continua seu</h3><p>Conectar uma IA não libera saques automáticos. Toda saída precisa da sua confirmação e do seu PIN.</p><h3>Somente o necessário</h3><p>Comece com consulta de saldo. Autorize outras operações apenas quando precisar.</p><h3>Experimente pedir</h3><p>“Qual é meu saldo disponível?”<br/>“Crie um Pix de R$ 50 para receber.”</p><Link href="/docs/integracoes/ia">Guia de conexão <ArrowUpRight size={14} className="inline"/></Link></aside></div>
         </>}
       </div></main>
-    </div>
-  </div>
+  )
 }

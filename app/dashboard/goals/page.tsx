@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { getBalance } from '@/lib/wallet'
 import { useSocialLinks } from '@/hooks/useSocialLinks'
@@ -25,7 +23,6 @@ const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currenc
 export default function GoalsPage() {
   const { balance: liveBalance } = useWallet()
   const social = useSocialLinks()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [totalReceived, setTotalReceived] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
@@ -68,15 +65,12 @@ export default function GoalsPage() {
   const supportUrl = social.support || social.discord
 
   return (
-    <div className="flex h-screen bg-background text-foreground">
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-      <div className="relative flex flex-1 flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        <main data-dashboard data-screen="goals" className="flex-1 overflow-y-auto bg-background">
+    <>
+        <main data-dashboard data-screen="goals">
           <div className="mx-auto max-w-6xl space-y-8 p-5 pb-16 sm:p-8 lg:space-y-10 lg:p-10">
             <DashboardHeader />
 
-            <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#1a1a1a]" aria-labelledby="goals-progress-title">
+            <section className="overflow-hidden rounded-2xl border border-white/10 bg-card" aria-labelledby="goals-progress-title">
               <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(230px,0.7fr)]">
                 <div className="p-6 sm:p-8 lg:p-10">
                   <h2 id="goals-progress-title" className="text-xl font-semibold tracking-tight sm:text-2xl">Seu próximo marco</h2>
@@ -118,7 +112,7 @@ export default function GoalsPage() {
                 </div>
                 {totalReceived !== null && <p className="text-sm tabular-nums text-muted-foreground">{rewards.filter((reward) => current >= reward.value).length} de {rewards.length} alcançados</p>}
               </div>
-              <ol className="overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
+              <ol className="overflow-hidden rounded-2xl border border-white/10 bg-card">
                 {rewards.map((reward, index) => {
                   const unlocked = totalReceived !== null && current >= reward.value
                   const upcoming = totalReceived !== null && !completed && index === nextIndex
@@ -136,7 +130,7 @@ export default function GoalsPage() {
               </ol>
             </section>
 
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#171717] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7" aria-labelledby="goal-support-title">
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7" aria-labelledby="goal-support-title">
               <div>
                 <h2 id="goal-support-title" className="text-base font-semibold">Já alcançou um marco?</h2>
                 <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">Fale com o suporte para consultar a disponibilidade e a solicitação do prêmio correspondente.</p>
@@ -145,7 +139,6 @@ export default function GoalsPage() {
             </section>
           </div>
         </main>
-      </div>
-    </div>
+    </>
   )
 }

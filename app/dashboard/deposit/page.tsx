@@ -1,8 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faQrcode, faCopy, faSpinner, faCheck, faArrowLeft, faArrowDown, faAlignLeft, faWallet, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
@@ -21,7 +19,6 @@ import { getCommercialFeeCents, getCommercialFeeLabel, useCommercialFeeTiers } f
 
 export default function DepositPage() {
   useCommercialFeeTiers()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [pageLoading, setPageLoading] = useState(true)
   const [amount, setAmount] = useState('')
@@ -208,7 +205,7 @@ export default function DepositPage() {
   }, [paymentData])
 
   return (
-    <div className="flex h-screen bg-background">
+    <>
       <TransactionModal
         open={modalOpen}
         onOpenChange={setModalOpen}
@@ -222,14 +219,9 @@ export default function DepositPage() {
           transactionId: paymentData.id
         } : undefined}
       />
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        <main data-dashboard data-screen="deposit" className="flex-1 overflow-auto">
+        <main data-dashboard data-screen="deposit">
           <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
-            <DashboardHeader loading={pageLoading} />
+            <DashboardHeader />
 
             {pageLoading ? (
               <div className="space-y-5">
@@ -510,7 +502,6 @@ export default function DepositPage() {
             )}
           </div>
         </main>
-      </div>
-    </div>
+    </>
   )
 }
