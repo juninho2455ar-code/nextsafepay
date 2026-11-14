@@ -636,6 +636,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
         </div>
       </section>
 
+      <div className="home-performance-title"><h2>Desempenho</h2><span>Dados da sua carteira</span></div>
       {/* Indicadores reais da carteira. Todos os valores vêm do provider, sem dados fictícios. */}
       <dl className="dashboard-insights home-insights grid grid-cols-2 lg:grid-cols-4" aria-label="Indicadores da carteira">
         <div>
@@ -704,7 +705,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                 <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalOut) : '••••••'}</p>
               </div>
             </div>
-            {totalIn + totalOut === 0 ? <div className="home-chart-zero" role="status"><svg viewBox="0 0 680 65" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H680" /></svg><strong>Sem movimentações nos últimos 7 dias</strong><span>O histórico aparecerá aqui após o primeiro pagamento ou saque.</span></div> : <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
+            <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
               {showBalance ? <>
                 <div className="home-chart-figure">
                   <svg viewBox="0 0 700 192" preserveAspectRatio="none" aria-hidden="true">
@@ -714,15 +715,16 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                       const income = points('incoming')
                       return <>
                         <polygon points={`0,192 ${income} 700,192`} fill="url(#home-income-fill)" />
-                        <polyline points={income} fill="none" stroke="#e5e5e5" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                        <polyline points={income} fill="none" stroke="#62a4ff" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
                         <polyline points={points('outgoing')} fill="none" stroke="#a9a9a9" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
                       </>
                     })()}
                   </svg>
                 </div>
                 <div className="home-chart-labels">{days.map((day, index) => <span key={`${day.label}-${index}`}>{day.label}</span>)}</div>
+                {totalIn + totalOut === 0 && <p className="home-chart-caption">Sem movimentações nos últimos 7 dias. O traçado aparece após o primeiro pagamento ou saque.</p>}
               </> : <div className="home-chart-empty"><strong>Valores ocultos</strong><span>Mostre o saldo para ver a evolução das movimentações.</span></div>}
-            </div>}
+            </div>
           </>
         })()}
       </div>

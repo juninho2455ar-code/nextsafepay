@@ -134,31 +134,37 @@
  .nsp-hub-item,.nsp-hub-arrow,.nsp-legal-sidebar a { transition:none!important; }
 }
 
-/* Warm editorial direction for the public home. The former blue walkthrough was too tall on phones. */
-.nsp-home{--nsp-blue:#a46a48;--nsp-ink:#20201e;--nsp-muted:#62605b}
-.nsp-home .nsp-hero{background:#eeeae2}
-.nsp-home .nsp-hero h1 em{color:#a46a48}
-.nsp-home .nsp-button-blue{background:#252422;color:#fff}
-.nsp-home .nsp-button-blue:hover{background:#4a3b31}
-.nsp-home .nsp-hero-micro svg{color:#a46a48}
-.nsp-home .nsp-api,.nsp-home .nsp-assurance{background:#1b1b1a}
-.nsp-home .nsp-api h2 em,.nsp-home .nsp-assurance h2 em{color:#d9b494}
-.nsp-home .nsp-flow{background:#eeeae2;color:#20201e;padding:clamp(70px,8vw,110px) 0}
-.nsp-home .nsp-flow h2,.nsp-home .nsp-flow-steps h3{color:#20201e}
-.nsp-home .nsp-flow h2 em{color:#a46a48}
-.nsp-home .nsp-flow-label,.nsp-home .nsp-flow-top{color:#8b573e}
-.nsp-home .nsp-flow-intro p,.nsp-home .nsp-flow-steps p{color:#5d5c57}
-.nsp-home .nsp-flow-steps{border-color:#c9c1b7}
-.nsp-home .nsp-flow-steps article+article{border-color:#c9c1b7}
-.nsp-home .nsp-flow-detail,.nsp-home .nsp-flow-foot{color:#68635d}
-.nsp-home .nsp-flow-detail span{background:#a46a48}
-.nsp-home .nsp-flow-foot a{color:#292522}
+/* Refined public blue: used as an accent on an ivory and ink canvas. */
+.nsp-home{--nsp-blue:#2378d8;--nsp-ink:#181b20;--nsp-muted:#5b626d}
+.nsp-home .nsp-hero{background:#f3f4f5}
+.nsp-home .nsp-hero h1 em{color:#2378d8;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.13em}
+.nsp-home .nsp-button-blue{background:#2378d8;color:#fff;border-radius:5px}
+.nsp-home .nsp-button-blue:hover{background:#1266c4}
+.nsp-home .nsp-hero-micro svg{color:#2378d8}
+.nsp-home .nsp-api,.nsp-home .nsp-assurance{background:#111317}
+.nsp-home .nsp-api h2 em,.nsp-home .nsp-assurance h2 em{color:#83b8fa}
+.nsp-home .nsp-flow{background:#f2f3f4;color:#181b20;padding:clamp(70px,8vw,110px) 0}
+.nsp-home .nsp-flow h2,.nsp-home .nsp-flow-steps h3{color:#181b20}
+.nsp-home .nsp-flow h2 em{color:#2378d8;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.13em}
+.nsp-home .nsp-flow-label,.nsp-home .nsp-flow-top{color:#2069bc}
+.nsp-home .nsp-flow-intro p,.nsp-home .nsp-flow-steps p{color:#5b626d}
+.nsp-home .nsp-flow-steps,.nsp-home .nsp-flow-steps article+article{border-color:#cbd2da}
+.nsp-home .nsp-flow-detail,.nsp-home .nsp-flow-foot{color:#58616d}
+.nsp-home .nsp-flow-detail span{background:#2378d8}
+.nsp-home .nsp-flow-foot a{color:#202b3b}
+.nsp-home .nsp-service-feature,.nsp-home .nsp-blue-feature,.nsp-home .nsp-end{background:#111317}
+.nsp-home .nsp-blue-feature h2 em,.nsp-home .nsp-end h2 em{color:#83b8fa}
+.nsp-home .nsp-end .nsp-button-white{background:#f4f5f7;color:#12161b;border-radius:5px}
+.nsp-home .nsp-assurance-list article>svg,.nsp-home .nsp-fees-more a{color:#2378d8}
+.nsp-home .nsp-calculator{border-color:#cbd2da;box-shadow:none}
+.nsp-home .nsp-calculator :is(input[type="range"],button.active){accent-color:#2378d8}
+.nsp-home :is(.nsp-editorial-link,.nsp-button-text,.nsp-fees-more a,.nsp-flow-foot a){text-decoration:underline;text-decoration-color:#2378d8;text-underline-offset:5px;background-image:none}
 @media(max-width:580px){
  .nsp-home .nsp-flow{padding:57px 0 64px}
  .nsp-home .nsp-flow-intro{gap:12px;padding-bottom:28px}
  .nsp-home .nsp-flow h2{font-size:clamp(2.25rem,9vw,3.1rem);line-height:1.08}
  .nsp-home .nsp-flow-intro p{max-width:36ch;font-size:.95rem}
- .nsp-home .nsp-flow-steps article,.nsp-home .nsp-flow-steps article+article{display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px 15px;padding:22px 0;min-height:0;border-bottom-color:#c9c1b7}
+ .nsp-home .nsp-flow-steps article,.nsp-home .nsp-flow-steps article+article{display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px 15px;padding:22px 0;min-height:0;border-bottom-color:#cbd2da}
  .nsp-home .nsp-flow-steps article .nsp-flow-top{grid-row:1/3;display:flex;justify-content:center;padding-top:3px}
  .nsp-home .nsp-flow-top span{display:none}
  .nsp-home .nsp-flow-top svg{width:22px;height:22px}
@@ -167,9 +173,3 @@
  .nsp-home .nsp-flow-detail{grid-column:2;margin:7px 0 0;font-size:.72rem}
  .nsp-home .nsp-flow-foot{padding-top:20px;font-size:.73rem}
 }
-.nsp-home .nsp-service-feature,.nsp-home .nsp-blue-feature,.nsp-home .nsp-end{background:#24231f}
-.nsp-home .nsp-blue-feature h2 em,.nsp-home .nsp-end h2 em{color:#d9b494}
-.nsp-home .nsp-end .nsp-button-white{background:#e8d5bd;color:#201b16}
-.nsp-home .nsp-assurance-list article>svg,.nsp-home .nsp-fees-more a{color:#a46a48}
-.nsp-home .nsp-calculator{border-color:#d8d1c6;box-shadow:none}
-.nsp-home .nsp-calculator :is(input[type="range"],button.active){accent-color:#a46a48}
