@@ -1,9 +1,10 @@
 import { getToken } from './auth'
 
 export type AiChatMessage = { role: 'user' | 'assistant'; content: string }
+export type AiChatActionData = { value?: string | number; amount?: string | number; pixKey?: string; pixKeyType?: string; description?: string; [key: string]: unknown }
 export type AiChatAction = {
   type: 'explain' | 'show_balance' | 'show_last_transactions' | 'create_payment' | 'create_transfer'
-  data?: Record<string, unknown>
+  data?: AiChatActionData
 }
 type Context = { name?: string; balance?: number; plan?: string }
 type ParsedAction = { action: AiChatAction; start: number; end: number }
@@ -17,7 +18,12 @@ function asAction(value: unknown): AiChatAction | null {
   const candidate = value as { type?: unknown; data?: unknown }
   if (typeof candidate.type !== 'string' || !actionTypes.has(candidate.type as AiChatAction['type'])) return null
   if (candidate.data !== undefined && (!candidate.data || typeof candidate.data !== 'object' || Array.isArray(candidate.data))) return null
-  return { type: candidate.type as AiChatAction['type'], ...(candidate.data ? { data: candidate.data as Record<string, unknown> } : {}) }
+  const data = candidate.data as Record<string, unknown> | undefined
+  if (data) {
+    for (const key of ['value', 'amount']) if (data[key] !== undefined && typeof data[key] !== 'string' && typeof data[key] !== 'number') return null
+    for (const key of ['pixKey', 'pixKeyType', 'description']) if (data[key] !== undefined && typeof data[key] !== 'string') return null
+  }
+  return { type: candidate.type as AiChatAction['type'], ...(data ? { data: data as AiChatActionData } : {}) }
 }
 
 function decodeAction(json: string): AiChatAction | null {
@@ -111,6 +117,5 @@ export async function sendAIMessage(messages: AiChatMessage[]): Promise<{ conten
     throw new Error('Resposta inválida do assistente.')
   }
   const content = data.content
-  const action = parseAIAction(content)
-  return action ? { content, action } : { content }
+  return { content, ...(parseAIAction(content) ? { action: parseAIAction(content)! } : {}) }
 }
