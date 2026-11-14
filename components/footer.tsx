@@ -14,7 +14,7 @@ import { useSocialLinks } from '@/hooks/useSocialLinks'
 
 export function Footer() {
   const pathname = usePathname()
-  const isMarketing = ['/', '/about', '/terms', '/privacidade', '/politica-de-cookies', '/taxas', '/suporte'].includes(pathname || '') || !!pathname?.startsWith('/changelogs')
+  const isMarketing = ['/', '/about', '/terms', '/central-legal', '/privacidade', '/politica-de-cookies', '/taxas', '/suporte'].includes(pathname || '') || !!pathname?.startsWith('/changelogs')
   const { hasPlans } = usePublicPlans()
   const social = useSocialLinks()
   const footer = footerConfig.map((cat) => ({

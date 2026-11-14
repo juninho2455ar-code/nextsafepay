@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -13,8 +13,17 @@ import { usePublicPlans } from '@/hooks/usePublicPlans'
 export function Navbar() {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const isMarketing = ['/', '/about', '/terms', '/privacidade', '/politica-de-cookies', '/taxas', '/suporte'].includes(pathname || '') || !!pathname?.startsWith('/changelogs')
+  const isMarketing = ['/', '/about', '/terms', '/central-legal', '/privacidade', '/politica-de-cookies', '/taxas', '/suporte'].includes(pathname || '') || !!pathname?.startsWith('/changelogs')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setIsMenuOpen(false); menuButton.current?.focus() }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [isMenuOpen])
   const { hasPlans } = usePublicPlans()
   // "Preços" só aparece quando existe pelo menos um plano ativo
   const navItems = allNavItems.filter((item) => item.href !== '/pricing' || hasPlans)
@@ -60,8 +69,8 @@ export function Navbar() {
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className={`pointer-events-none absolute -bottom-0.5 left-2 right-2 h-[1.5px] rounded-full transition-opacity duration-200 ${
-                        isActive ? 'bg-primary opacity-100' : 'bg-primary/70 opacity-0'
+                      <span className={`pointer-events-none absolute -bottom-0.5 left-2 right-2 h-[1.5px] rounded-full origin-left transition-transform duration-200 ${
+                        isActive ? 'bg-primary scale-x-100' : 'bg-primary/70 scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
                       }`} />
                     </Link>
                   </li>
@@ -79,6 +88,7 @@ export function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
+              ref={menuButton}
               type="button"
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={isMenuOpen}

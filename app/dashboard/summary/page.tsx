@@ -354,7 +354,7 @@ export default function SummaryPage() {
 
               {loading ? (
                 <Skeleton className="h-[260px] sm:h-[320px] w-full rounded-lg" />
-              ) : chartData.length > 0 ? (
+              ) : stats.totalTransactions > 0 && chartData.length > 0 ? (
                 <div className="h-[260px] w-full sm:h-[320px]" role="img" aria-label={`Gráfico de evolução financeira de ${periodLabels[periodFilter].toLowerCase()}: entradas ${formatCurrency(stats.totalIncome)}, saídas ${formatCurrency(stats.totalExpense)}`}>
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -10, bottom: 20 }}>

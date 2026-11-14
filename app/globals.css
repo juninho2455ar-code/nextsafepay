@@ -295,3 +295,9 @@ html { -webkit-tap-highlight-color: transparent; }
   .nextsafe-home-hero a { min-height: 48px; }
   .nextsafe-home-hero > div:last-child { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
 }
+
+/* Short public route entrance; layout and authenticated flows are unaffected. */
+@media (prefers-reduced-motion: no-preference) {
+  .ns-public-page-enter { animation:ns-public-page-enter .28s ease-out both; }
+  @keyframes ns-public-page-enter { from { opacity:.75; transform:translateY(5px); } to { opacity:1; transform:none; } }
+}

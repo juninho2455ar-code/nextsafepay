@@ -7,8 +7,8 @@ export const footer = [
         href: '/docs',
       },
       {
-        label: 'Termos de uso',
-        href: '/terms',
+        label: 'Central jurídica',
+        href: '/central-legal',
       },
       { label: 'Taxas e provedoras', href: '/taxas' },
       { label: 'Privacidade', href: '/privacidade' },

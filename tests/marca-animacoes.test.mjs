@@ -13,12 +13,11 @@ test('logotipo oficial continua servido no caminho público original, sem margen
   assert.ok(statSync(new URL('public/nextsafe.webp', root)).size > 1000)
 })
 
-test('logotipo real substitui letras improvisadas nas três telas da experiência Pix', () => {
-  const scroll = read('components/home/blue-scroll-experience.tsx')
-  assert.equal((scroll.match(/<Logo size=\{25\}/g) || []).length, 3)
-  assert.doesNotMatch(scroll, /nsp-sim-brandmark">N</)
-  assert.match(scroll, /nsp-scroll-top-brand/)
-  assert.match(scroll, /nsp-scroll-brand-orb/)
+test('fluxo Pix usa ícones consistentes e explica o caráter ilustrativo', () => {
+  const flow = read('components/home/blue-scroll-experience.tsx')
+  assert.match(flow, /QrCode, Wallet/)
+  assert.match(flow, /Interface ilustrativa/)
+  assert.doesNotMatch(flow, /nsp-sim-brandmark">N/)
 })
 
 test('áreas públicas têm marca no mockup, serviço, API e CTA de fechamento', () => {
@@ -29,11 +28,9 @@ test('áreas públicas têm marca no mockup, serviço, API e CTA de fechamento',
   }
 })
 
-test('scroll, redução de movimento e a aparência do painel não foram removidos', () => {
-  const scroll = read('components/home/blue-scroll-experience.tsx')
-  assert.match(scroll, /useScroll/)
-  assert.match(scroll, /useReducedMotion/)
-  assert.match(scroll, /prefersReducedMotion/)
-  assert.match(read('app/brand-refinement.css'), /prefers-reduced-motion/)
+test('movimento reduzido preserva conteúdo e rotas financeiras', () => {
+  assert.match(read('app/editorial-redesign.css'), /prefers-reduced-motion:reduce/)
+  assert.match(read('components/home/home-motion.tsx'), /IntersectionObserver/)
   assert.match(read('app/page.tsx'), /<BlueScrollExperience \/>/)
+  assert.match(read('components/layout-client.tsx'), /hideLayout = pathname\?\.startsWith/)
 })

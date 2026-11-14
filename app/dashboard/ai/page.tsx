@@ -62,8 +62,8 @@ export default function AiPage() {
               <button className="ai-btn ai-btn-primary" disabled={busy || !scopes.length || !name.trim()}><KeyRound size={16}/>{busy ? 'Criando…' : 'Criar token de acesso'}</button>
             </form>}
           </details><button className="ai-btn ai-revoke" onClick={() => { setForm(false); setToken('') }}>Fechar</button></section>}
-          <div className="ai-tabs" role="tablist" aria-label="Integrações com IA">{[['connections', `Conexões (${active.length})`], ['approvals', `Aprovações (${pending.length})`], ['activity', 'Atividade']].map(([id, label]) => <button key={id} role="tab" id={`tab-${id}`} aria-controls="ai-content" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>)}<button aria-label="Atualizar conexões" disabled={busy} onClick={() => void run(load)}><RefreshCw size={16}/></button></div>
-          <div className="ai-grid"><section id="ai-content" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          <div className="ai-tabs" role="group" aria-label="Integrações com IA">{[['connections', `Conexões (${active.length})`], ['approvals', `Aprovações (${pending.length})`], ['activity', 'Atividade']].map(([id, label]) => <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}<button aria-label="Atualizar conexões" disabled={busy} onClick={() => void run(load)}><RefreshCw size={16}/></button></div>
+          <div className="ai-grid"><section id="ai-content" aria-label="Conteúdo da seção selecionada">
             {tab === 'connections' && (data.grants.length ? data.grants.map(g => {
               const live = !g.revokedAt && new Date(g.expiresAt) > new Date()
               return <article className="ai-row" key={g._id}><div><strong>{g.name}</strong> <span className={`ai-badge ${live ? '' : 'ai-badge-muted'}`}>{g.revokedAt ? 'Revogada' : live ? 'Ativa' : 'Expirada'}</span><p>Expira em {date(g.expiresAt)}{g.lastUsedAt ? ` · Último uso ${date(g.lastUsedAt)}` : ' · Ainda sem uso'}</p><ul className="ai-scope-list">{g.scopes.map(s => <li key={s}>{scopeLabels[s]}</li>)}</ul>
