@@ -506,9 +506,10 @@ export default function SettingsPage() {
             <DashboardHeader />
 
             {/* Navegação por Abas */}
-            <div className="mt-6 flex flex-wrap gap-2 border-b border-foreground/10 pb-4">
+            <div className="settings-section-nav mt-6 flex flex-wrap gap-2 border-b border-foreground/10 pb-4">
               <button
                 onClick={() => setActiveTab('info')}
+                aria-pressed={activeTab === 'info'}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'info'
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-foreground/5 text-foreground/70 hover:bg-foreground/10 hover:text-foreground'
@@ -519,6 +520,7 @@ export default function SettingsPage() {
               </button>
               <button
                 onClick={() => setActiveTab('plans')}
+                aria-pressed={activeTab === 'plans'}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'plans'
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-foreground/5 text-foreground/70 hover:bg-foreground/10 hover:text-foreground'
@@ -529,6 +531,7 @@ export default function SettingsPage() {
               </button>
               <button
                 onClick={() => setActiveTab('security')}
+                aria-pressed={activeTab === 'security'}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'security'
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-foreground/5 text-foreground/70 hover:bg-foreground/10 hover:text-foreground'
@@ -539,6 +542,7 @@ export default function SettingsPage() {
               </button>
               <button
                 onClick={() => setActiveTab('notifications')}
+                aria-pressed={activeTab === 'notifications'}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'notifications'
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-foreground/5 text-foreground/70 hover:bg-foreground/10 hover:text-foreground'

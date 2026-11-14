@@ -9,8 +9,8 @@ import { PhonePreview } from '@/components/home/phone-preview'
 import { Logo } from '@/components/icons'
 import { SUPPORT_EMAIL } from '@/lib/site-info'
 import './marketing.css'
-import './blue-scroll-experience.css'
 import './brand-refinement.css'
+import './editorial-redesign.css'
 
 export const metadata: Metadata = {
   title: 'NextSafePay | Pix que acompanha o ritmo do seu negócio',

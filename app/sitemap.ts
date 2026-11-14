@@ -7,6 +7,7 @@ const publicPages = [
   { path: '/', priority: 1 },
   { path: '/about', priority: .8 },
   { path: '/terms', priority: .6 },
+  { path: '/central-legal', priority: .6 },
   { path: '/taxas', priority: .8 },
   { path: '/privacidade', priority: .6 },
   { path: '/politica-de-cookies', priority: .6 },

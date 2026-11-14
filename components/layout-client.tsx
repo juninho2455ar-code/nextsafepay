@@ -15,7 +15,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   const isHome = pathname === '/'
   const isAbout = pathname === '/about'
   const isDocs = pathname?.startsWith('/docs')
-  const isFullBleed = isHome || isAbout || pathname?.startsWith('/docs') || pathname === '/terms' || pathname === '/privacidade' || pathname === '/politica-de-cookies' || pathname === '/taxas' || pathname === '/suporte' || pathname?.startsWith('/changelogs')
+  const isFullBleed = isHome || isAbout || pathname?.startsWith('/docs') || pathname === '/terms' || pathname === '/central-legal' || pathname === '/privacidade' || pathname === '/politica-de-cookies' || pathname === '/taxas' || pathname === '/suporte' || pathname?.startsWith('/changelogs')
   const isLogin = pathname === '/login'
   const isSignup = pathname === '/signup'
 
@@ -27,7 +27,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
           {!hideLayout && !isDocs && <Navbar />}
           <div className={`${isHome ? 'overflow-x-clip' : 'overflow-x-hidden'} flex-grow flex flex-col`}>
             {hideLayout ? children : isFullBleed ? (
-              <div className="flex-grow">{children}</div>
+              <div key={pathname} className="flex-grow ns-public-page-enter">{children}</div>
             ) : (
               <main id="main-content" tabIndex={-1} className={`container mx-auto mb-10 max-w-7xl flex-grow px-4 sm:px-6 ${(isLogin || isSignup) ? 'mt-4 md:mt-6' : 'mt-8 md:mt-12'}`}>
                 {children}

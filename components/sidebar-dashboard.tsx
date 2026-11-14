@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeftRight, BadgeHelp, ChartColumnIncreasing, ChevronLeft,
   ChevronRight, Code2, Gift, House, LogOut,
@@ -54,6 +54,15 @@ export function SidebarDashboard({ open, onOpenChange }: SidebarDashboardProps) 
   const { user, logout } = useAuth()
   const [collapsed, setCollapsed] = useState(false)
   const close = () => onOpenChange(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onOpenChange(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open, onOpenChange])
 
   return (
     <>

@@ -1,0 +1,79 @@
+/* One dashboard across desktop and mobile. Only layout changes with available space. */
+[data-dashboard-shell] { --dashboard-line:#303842; --dashboard-surface:#141a20; --dashboard-muted:#aab6c3; background:#0d1217; }
+[data-dashboard-shell] main[data-dashboard] { background:#0d1217!important; }
+[data-dashboard-shell] [data-dashboard] > div { max-width:1320px!important; }
+[data-dashboard-shell] [data-dashboard] .dashboard-surface,
+[data-dashboard-shell] [data-dashboard] .settings-card,
+[data-dashboard-shell] [data-dashboard] section[class*="rounded"][class*="border"],
+[data-dashboard-shell] [data-dashboard] article[class*="rounded"][class*="border"] {
+  background:var(--dashboard-surface)!important;
+  border-color:var(--dashboard-line)!important;
+  border-radius:12px!important;
+}
+[data-dashboard-shell] [data-dashboard] .dashboard-page-heading { margin-bottom:28px; }
+[data-dashboard-shell] [data-dashboard] .dashboard-page-heading p { max-width:65ch; color:var(--dashboard-muted)!important; }
+[data-dashboard-shell] [data-dashboard] .dashboard-insights { background:var(--dashboard-surface); border-color:var(--dashboard-line); }
+[data-dashboard-shell] [data-dashboard] .dashboard-insights > div { border-color:var(--dashboard-line)!important; }
+[data-dashboard-shell] [data-dashboard] .dashboard-insights dt { color:#b4c0cc; }
+[data-dashboard-shell] [data-dashboard] .dashboard-insights small { color:#9daab7; }
+[data-dashboard-shell] [data-dashboard] .home-overview > :first-child { min-height:180px!important; background:transparent!important; border:0!important; }
+[data-dashboard-shell] [data-dashboard] .home-overview > :first-child .my-8 p { font-variant-numeric:tabular-nums; }
+[data-dashboard-shell] [data-dashboard] .home-overview > :last-child { background:var(--dashboard-surface)!important; }
+[data-dashboard-shell] [data-dashboard] .home-chart-empty { min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:1px dashed #46515d; border-radius:10px; text-align:center; padding:24px; }
+[data-dashboard-shell] [data-dashboard] .home-chart-empty strong { font-size:14px; color:#e5edf4; }
+[data-dashboard-shell] [data-dashboard] .home-chart-empty span { font-size:13px; color:#aebac6; }
+[data-dashboard-shell] [data-dashboard] .home-shortcuts > a { min-height:44px; background:#1a232d; border-color:#364655; }
+[data-dashboard-shell] [data-dashboard] :is(button,a):focus-visible,
+[data-dashboard-shell] [data-dashboard-nav] :is(button,a):focus-visible,
+[data-dashboard-shell] [data-dashboard-topbar] :is(button,a):focus-visible { outline:2px solid #a6c9ff!important; outline-offset:3px; }
+[data-dashboard-shell] [data-dashboard-topbar] { background:#10171d!important; border-color:var(--dashboard-line)!important; }
+[data-dashboard-shell] [data-dashboard-nav] { background:#10171d!important; border-color:var(--dashboard-line)!important; }
+[data-dashboard-shell] [data-dashboard-nav] a[aria-current="page"] { background:#20354a!important; }
+[data-dashboard-shell] [data-dashboard] input:not([type="checkbox"]):not([type="radio"]),
+[data-dashboard-shell] [data-dashboard] select,
+[data-dashboard-shell] [data-dashboard] textarea { background:#19222b!important; border-color:#3a4855!important; }
+@media (max-width:1023px) {
+  [data-dashboard-shell] main[data-dashboard] { padding-bottom:0!important; }
+  [data-dashboard-shell] [data-dashboard] > div { padding:26px clamp(18px,4.5vw,34px) 64px!important; }
+  [data-dashboard-topbar] { height:58px!important; padding-inline:clamp(14px,4vw,30px)!important; }
+  [data-screen="home"] .home-widgets { grid-template-columns:1fr; }
+  [data-screen="home"] .home-overview > :first-child > :last-child { display:flex; }
+  [data-screen="home"] .home-overview > :last-child { min-height:0; }
+  [data-screen="home"] .home-overview > :last-child > div { margin-top:16px; }
+  [data-dashboard-shell] [data-dashboard] .dashboard-page-heading { gap:12px; }
+  [data-dashboard-shell] [data-dashboard] .dashboard-header-action { min-height:44px; }
+}
+@media (max-width:640px) {
+  [data-dashboard-shell] [data-dashboard] > div { padding:22px 18px 56px!important; }
+  [data-dashboard-shell] [data-dashboard] h1 { font-size:clamp(25px,7vw,31px)!important; }
+  [data-dashboard-shell] [data-dashboard] h2 { line-height:1.25; }
+  [data-screen="home"] .home-content { gap:18px; }
+  [data-screen="home"] .home-overview { gap:14px; }
+  [data-screen="home"] .home-overview > :first-child { padding:16px 0!important; min-height:0!important; }
+  [data-screen="home"] .home-overview > :first-child .my-8 { margin:13px 0!important; }
+  [data-screen="home"] .home-overview > :first-child .my-8 p { font-size:clamp(32px,10vw,44px)!important; }
+  [data-screen="home"] .home-overview > :last-child { padding:18px!important; }
+  [data-screen="home"] .home-overview > :last-child > div { gap:0; }
+  [data-screen="home"] .dashboard-insights { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-screen="home"] .dashboard-insights > div { min-width:0; padding:17px 15px; }
+  [data-screen="home"] .dashboard-insights dd { overflow-wrap:anywhere; font-size:clamp(16px,4.5vw,23px); }
+  [data-screen="home"] .home-shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-screen="home"] .home-shortcuts > a { padding:10px 7px; }
+  [data-screen="home"] .home-activity,.home-recent { min-height:0; }
+  [data-screen="summary"] .finance-overview,
+  [data-screen="transactions"] .transaction-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-screen="summary"] [role="group"][aria-label="Período da análise"] { flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; scrollbar-width:thin; }
+  [data-screen="summary"] [role="group"][aria-label="Período da análise"] button { flex:none; }
+  [data-dashboard] .settings-section-nav { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; scroll-snap-type:x proximity; }
+  [data-dashboard] .settings-section-nav button { flex:none; min-height:44px; scroll-snap-align:start; }
+  [data-screen="transactions"] .transaction-table { overflow-x:auto; }
+  [data-screen="transactions"] .transaction-table table { min-width:650px; }
+}
+@media (max-width:370px) {
+  [data-dashboard-shell] [data-dashboard] > div { padding-inline:14px!important; }
+  [data-screen="home"] .dashboard-insights > div { padding:14px 11px; }
+  [data-screen="home"] .dashboard-insights dt { font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-dashboard-shell] * { scroll-behavior:auto!important; animation:none!important; transition-duration:.01ms!important; }
+}

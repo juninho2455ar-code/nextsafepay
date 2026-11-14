@@ -11,9 +11,9 @@ export const navItems = [
   },
   { label: 'Taxas', href: '/taxas', description: 'Tarifas e provedoras Pix' },
   {
-    label: 'Termos',
-    href: '/terms',
-    description: 'Termos de uso',
+    label: 'Central jurídica',
+    href: '/central-legal',
+    description: 'Termos e políticas',
   },
   {
     label: 'Changelogs',

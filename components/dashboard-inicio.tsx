@@ -704,7 +704,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                 <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalOut) : '••••••'}</p>
               </div>
             </div>
-            <div className="grid grid-cols-7 gap-2 md:gap-4 items-end h-36 md:h-48" role="img" aria-label="Gráfico de entradas e saídas por dia nos últimos sete dias">
+            {totalIn + totalOut === 0 ? <div className="home-chart-empty" role="status"><strong>Sem movimentações nos últimos 7 dias</strong><span>Quando houver pagamentos ou saques, a evolução aparecerá aqui.</span></div> : <div className="grid grid-cols-7 gap-2 md:gap-4 items-end h-36 md:h-48" role="img" aria-label="Gráfico de entradas e saídas por dia nos últimos sete dias">
               {days.map((day, index) => {
                 const inHeight = day.incoming ? Math.max(4, day.incoming / max * 100) : 2
                 const outHeight = day.outgoing ? Math.max(4, day.outgoing / max * 100) : 2
@@ -716,7 +716,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                   <span className="text-[10px] md:text-xs capitalize text-muted-foreground">{day.label}</span>
                 </div>
               })}
-            </div>
+            </div>}
           </>
         })()}
       </div>
