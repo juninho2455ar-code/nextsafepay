@@ -19,7 +19,7 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const captchaActions: Record<string, string> = {
     '/v1/auth/login/request-code': 'login', '/v1/auth/login/verify-code': 'login_verify',
-    '/v1/auth/signup/request-code': 'signup', '/v1/auth/signup/verify-code': 'signup_verify',
+    '/v1/auth/signup/request-code': 'signup',
     '/v1/payment/create': 'charge',
   }
   const action = captchaActions[endpoint.split('?')[0]]

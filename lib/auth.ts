@@ -5,6 +5,7 @@
 import { apiGet, apiPost, apiPut, apiDelete, apiUpload } from './api'
 
 export interface SignupData {
+  username: string
   fullName: string
   email: string
   password: string
