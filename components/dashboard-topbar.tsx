@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Bell, ChevronDown, CircleHelp, Eye, EyeOff, Globe2, Menu } from 'lucide-react'
+import { Bell, CircleHelp, Eye, EyeOff, Menu } from 'lucide-react'
 import { UserMenu } from './user-menu'
 import { DashboardSearch } from './dashboard-search'
 import { useWallet } from './providers/wallet-provider'
@@ -36,10 +36,6 @@ export function DashboardTopbar({ menuOpen, onOpenSidebar }: { menuOpen: boolean
     </button>
     <div className="dashboard-desktop-search"><DashboardSearch /></div>
     <div className="dashboard-tools">
-      <details className="dashboard-language">
-        <summary className="dash-button dash-tool" aria-label="Idioma"><Globe2 size={16} /><ChevronDown size={12} /></summary>
-        <div className="dashboard-language-pop">Português (Brasil)</div>
-      </details>
       <button type="button" className="dash-button dash-tool" onClick={toggleBalance} aria-label={showBalance ? 'Ocultar valores da visão geral' : 'Mostrar valores da visão geral'}>
         {showBalance ? <Eye size={16} /> : <EyeOff size={16} />}
       </button>

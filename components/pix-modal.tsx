@@ -1,5 +1,7 @@
 'use client'
 
+import { useWallet } from '@/components/providers/wallet-provider'
+
 import { useState, useEffect } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -18,7 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { RippleButton } from './ripple-button'
 import { createPayment } from '@/lib/wallet'
 import { getOperationLimits, DEFAULT_LIMITS, formatBRL, type OperationLimits } from '@/lib/publicConfig'
-import { getCommercialFeeCents, getCommercialFeeLabel, useCommercialFeeTiers } from '@/lib/commercial-fees'
+import { getCommercialFeeCents, getCommercialFeeLabel, useCommercialFeeTiers, type CommercialTiers } from '@/lib/commercial-fees'
 
 interface PixModalProps {
   open: boolean
@@ -31,9 +33,9 @@ const QUICK_VALUES = [5, 10, 25, 50, 100, 200]
 // Prévia comercial idêntica à do backend. 'client' cobre a tarifa do recebedor.
 type FeePayer = 'client' | 'merchant'
 type Step = 'input' | 'loading' | 'result'
-function calcFees(value: number, feePayer: FeePayer) {
+function calcFees(value: number, feePayer: FeePayer, tiers: CommercialTiers) {
   const cents = Math.round(value * 100)
-  const feeCents = getCommercialFeeCents('receipt', cents)
+  const feeCents = getCommercialFeeCents('receipt', cents, tiers)
   if (feeCents === null) return null
   const coverFee = feePayer === 'client'
   return { qrValue: (cents + (coverFee ? feeCents : 0)) / 100,
@@ -44,7 +46,9 @@ function calcFees(value: number, feePayer: FeePayer) {
 function fmt(n: number) { return n.toFixed(2).replace('.', ',') }
 
 export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
-  useCommercialFeeTiers()
+  const { balance } = useWallet()
+  const publicTiers = useCommercialFeeTiers()
+  const feeTiers = balance?.commercialFees ?? publicTiers
   const [step, setStep] = useState<Step>('input')
   const [rawValue, setRawValue] = useState('')
   const [description, setDescription] = useState('')
@@ -100,7 +104,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
       return
     }
 
-    const preview = calcFees(parsedValue, feePayer)
+    const preview = calcFees(parsedValue, feePayer, feeTiers)
     if (!preview) { setError('Não foi possível calcular a tarifa. Confira o valor e tente novamente.'); return }
     const { coverFee } = preview
 
@@ -267,7 +271,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
 
               {/* Preview de taxas (só mostra se tiver valor) */}
               {parsedValue > 0 && (() => {
-                const preview = calcFees(parsedValue, feePayer)
+                const preview = calcFees(parsedValue, feePayer, feeTiers)
                 if (!preview) return <p className="text-amber-500 text-xs">Tarifa indisponível no momento.</p>
                 const { qrValue, youReceive, feeAmount } = preview
                 return (
@@ -277,7 +281,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                       <span className="font-medium">R$ {fmt(parsedValue)}</span>
                     </div>
                     <div className="flex justify-between text-xs">
-                      <span className="text-muted-foreground">Taxa estimada ({getCommercialFeeLabel('receipt', Math.round(parsedValue * 100))})</span>
+                      <span className="text-muted-foreground">Taxa estimada ({getCommercialFeeLabel('receipt', Math.round(parsedValue * 100), feeTiers)})</span>
                       <span className="text-red-400 font-medium">- R$ {fmt(feeAmount)}</span>
                     </div>
                     <div className="flex justify-between text-xs border-t border-foreground/10 pt-1.5">

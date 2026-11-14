@@ -3,10 +3,7 @@
 import { DocPageHeader, CodeBlock, Callout } from '@/components/docs/doc-components'
 
 const events = [
-  { event: 'payment.completed', trigger: 'PIX recebido e creditado na conta' },
-  { event: 'payment.refunded', trigger: 'Envio de PIX processado' },
-  { event: 'withdraw.completed', trigger: 'Saque concluído com sucesso' },
-  { event: 'withdraw.failed', trigger: 'Saque falhou' },
+  { event: 'payment.approved', trigger: 'Pix recebido e creditado na conta' },
 ]
 
 export default function WebhooksPage() {
@@ -15,7 +12,7 @@ export default function WebhooksPage() {
       <DocPageHeader
         badge="Introdução"
         title="Webhooks"
-        description="Configure uma URL de webhook ao registrar ou atualizar sua conta. A NextSafe enviará eventos em tempo real para sua URL quando pagamentos forem confirmados ou saques processados."
+        description="Configure uma URL de webhook ao registrar ou atualizar sua conta. A NextSafe enviará eventos em tempo real para sua URL quando uma cobrança Pix for confirmada."
       />
 
       <div className="mb-8">
@@ -46,17 +43,29 @@ export default function WebhooksPage() {
       <div className="mb-8">
         <h2 className="text-[17px] font-semibold text-foreground mb-4">Payload do webhook</h2>
         <CodeBlock lang="json">{`{
-  <span style="color:#93c5fd">"event"</span>: <span style="color:#86efac">"payment.completed"</span>,
-  <span style="color:#93c5fd">"txid"</span>: <span style="color:#86efac">"pix_abc123xyz"</span>,
-  <span style="color:#93c5fd">"amount"</span>: <span style="color:#86efac">"100.00"</span>,
-  <span style="color:#93c5fd">"netAmount"</span>: <span style="color:#86efac">"99.50"</span>,
-  <span style="color:#93c5fd">"status"</span>: <span style="color:#86efac">"completed"</span>,
-  <span style="color:#93c5fd">"paidAt"</span>: <span style="color:#fde68a">1716700000</span>
+  "type": "payment",
+  "event": "payment.approved",
+  "timestamp": 1716700000000,
+  "data": {
+    "txid": "pix_abc123xyz",
+    "amount": "100.00",
+    "netAmount": "99.35",
+    "fee": "0.65",
+    "status": "approved",
+    "approvedAt": 1716700000000
+  }
 }`}</CodeBlock>
       </div>
 
+      <section className="mb-8">
+        <h2 className="text-[17px] font-semibold text-foreground mb-4">Verificação da assinatura</h2>
+        <p className="text-sm text-muted-foreground">O cabeçalho <code>X-Webhook-Signature</code> contém um HMAC-SHA256 do corpo bruto, assinado com a chave principal da conta. A assinatura inclui o prefixo <code>sha256=</code>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Quando receber <code>X-Webhook-Signature-V2</code>, valide o HMAC de <code>timestamp.id.corpo</code> usando o valor de <code>X-Webhook-Timestamp</code> em segundos, <code>X-Webhook-Id</code> e o corpo bruto. Compare em tempo constante, aceite timestamps com até cinco minutos de diferença e processe cada ID uma vez. As retentativas mantêm o ID e usam um novo timestamp.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Valide a assinatura antes de interpretar o JSON. Mantenha a chave no servidor e use HTTPS no endereço de entrega.</p>
+      </section>
+
       <Callout type="info">
-        Sua URL de webhook deve responder com <strong>HTTP 200</strong> em até 5 segundos.
+        Sua URL de webhook deve responder com <strong>HTTP 2xx</strong> em até 10 segundos.
         Configure em <code className="font-mono text-[12px] text-primary">PUT /user/update</code> com o campo <code className="font-mono text-[12px] text-primary">webhookUrl</code>.
       </Callout>
     </div>

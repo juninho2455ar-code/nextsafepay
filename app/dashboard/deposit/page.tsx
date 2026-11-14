@@ -1,5 +1,7 @@
 'use client'
 
+import { useWallet } from '@/components/providers/wallet-provider'
+
 import { useState, useEffect, useRef } from 'react'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -18,7 +20,9 @@ import { InlineTurnstile } from '@/components/inline-turnstile'
 import { getCommercialFeeCents, getCommercialFeeLabel, useCommercialFeeTiers } from '@/lib/commercial-fees'
 
 export default function DepositPage() {
-  useCommercialFeeTiers()
+  const { balance: feeBalance } = useWallet()
+  const publicTiers = useCommercialFeeTiers()
+  const feeTiers = feeBalance?.commercialFees ?? publicTiers
   const [loading, setLoading] = useState(false)
   const [pageLoading, setPageLoading] = useState(true)
   const [amount, setAmount] = useState('')
@@ -159,7 +163,7 @@ export default function DepositPage() {
   }
 
   const depositAmountCents = Math.round(parseAmount(amount) * 100)
-  const transactionFee = getCommercialFeeCents('receipt', depositAmountCents)
+  const transactionFee = getCommercialFeeCents('receipt', depositAmountCents, feeTiers)
   const depositOutOfLimits = depositAmountCents > 0 && (depositAmountCents < limits.minDeposit || (limits.maxDeposit > 0 && depositAmountCents > limits.maxDeposit))
 
   // Polling para verificar status do pagamento
@@ -406,7 +410,7 @@ export default function DepositPage() {
                   <p className="mt-1 text-sm text-muted-foreground">Tarifa Pix estimada para o valor informado.</p>
                   <dl className="mt-5 divide-y divide-border/70 text-sm">
                     <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Valor informado</dt><dd className="font-medium tabular-nums">{formatBRL(Math.round(parseAmount(amount) * 100))}</dd></div>
-                    <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Taxa Pix ({getCommercialFeeLabel('receipt', depositAmountCents)})</dt><dd className="font-medium tabular-nums">{transactionFee === null ? 'A calcular' : formatBRL(transactionFee)}</dd></div>
+                    <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Taxa Pix ({getCommercialFeeLabel('receipt', depositAmountCents, feeTiers)})</dt><dd className="font-medium tabular-nums">{transactionFee === null ? 'A calcular' : formatBRL(transactionFee)}</dd></div>
                     <div className="flex justify-between gap-4 py-3 font-semibold"><dt>{coverFee ? 'Total do QR Code' : 'Valor líquido estimado'}</dt><dd className="tabular-nums">{transactionFee === null ? 'A calcular' : formatBRL(Math.max(0, depositAmountCents + (coverFee ? transactionFee : -transactionFee)))}</dd></div>
                   </dl>
                   <p className="mt-4 text-xs leading-relaxed text-muted-foreground">O pagamento só aparecerá como confirmado após a compensação. O valor final é informado na cobrança criada.</p>

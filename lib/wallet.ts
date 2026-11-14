@@ -3,8 +3,10 @@
  */
 
 import { apiGet, apiPost, apiPut, apiDelete } from './api';
+import type { CommercialTiers } from './commercial-fees';
 
 export interface BalanceData {
+  commercialFees?: CommercialTiers;
   balance: {
     total: number;
     pendingPayments: number;
