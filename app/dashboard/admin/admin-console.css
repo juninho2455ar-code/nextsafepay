@@ -1,5 +1,5 @@
 /* NextSafePay Admin — intentional console shell, accessible on mobile */
-.admin-workspace {--admin-blue:#afafaf;--admin-border:#393939;--admin-panel:#171717;--admin-soft:#bbbbbb;display:flex;min-height:100dvh;background:#0e0e0e;color:#f2f7fa;font-family:inherit;}
+.admin-workspace {--admin-blue:#afafaf;--admin-border:#262626;--admin-panel:#121212;--admin-soft:#bbbbbb;display:flex;min-height:100dvh;background:#0e0e0e;color:#f2f7fa;font-family:inherit;}
 .admin-workspace .admin-sidebar {width:264px;flex:0 0 264px;background:#121212;border-right:1px solid var(--admin-border);display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:51;}
 .admin-workspace .admin-brand {min-height:98px;display:flex;align-items:center;gap:12px;padding:21px 20px;border-bottom:1px solid var(--admin-border);}
 .admin-workspace .admin-brand-mark {width:42px;height:42px;display:grid;place-items:center;background:#242424;border:1px solid #505050;color:#eeeeee;border-radius:14px;}
@@ -7,23 +7,22 @@
 .admin-workspace .admin-nav-group {margin:18px 0 8px;padding:0 12px;color:#9b9b9b;text-transform:uppercase;font-size:10px;letter-spacing:.14em;font-weight:800;}
 .admin-workspace .admin-nav-item {display:flex;width:100%;min-height:43px;gap:12px;align-items:center;text-align:left;border-radius:11px;padding:10px 12px;font-size:13px;font-weight:550;color:#cccccc;margin:2px 0;border:1px solid transparent;transition:background .16s ease,color .16s ease;}
 .admin-workspace .admin-nav-item:hover{background:#202020;color:white;}
-.admin-workspace .admin-nav-item[data-active="true"]{background:linear-gradient(95deg,#3d3d3d,#242424);border-color:#565656;color:#eeeeee;box-shadow:inset 3px 0 #dedede;}
+.admin-workspace .admin-nav-item[data-active="true"]{background:#252525;border-color:#292929;color:#fafafa;}
 .admin-workspace .admin-sidebar-footer{padding:16px;border-top:1px solid var(--admin-border);}
 .admin-workspace .admin-back{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #444444;border-radius:11px;color:#d4e1e8;padding:11px;font-size:13px;font-weight:700;transition:background .16s ease;}
 .admin-workspace .admin-back:hover{background:#252525;}
 .admin-workspace .admin-main{min-width:0;flex:1;display:flex;flex-direction:column;}
-.admin-workspace .admin-topbar{position:sticky;top:0;z-index:20;background:rgba(10,17,23,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--admin-border);padding:18px clamp(17px,3.3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:83px;}
+.admin-workspace .admin-topbar{position:sticky;top:0;z-index:20;background:#0e0e0e;border-bottom:1px solid var(--admin-border);padding:18px clamp(17px,3.3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:83px;}
 .admin-workspace .admin-eyebrow{color:#a3a3a3;letter-spacing:.13em;text-transform:uppercase;font-weight:750;font-size:10px;}
 .admin-workspace .admin-heading{font-size:clamp(19px,2vw,25px);font-weight:750;letter-spacing:-.045em;line-height:1.25;margin-top:4px;}
 .admin-workspace .admin-content{padding:clamp(16px,3.1vw,40px);max-width:1580px;width:100%;margin:0 auto;}
-.admin-workspace .admin-intro{padding:24px clamp(20px,2.5vw,32px);background:radial-gradient(ellipse at right top,rgba(21,113,158,.24),transparent 55%),#1a1a1a;border:1px solid #474747;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;}
+.admin-workspace .admin-intro{padding:24px clamp(20px,2.5vw,32px);background:#121212;border:1px solid #262626;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;}
 .admin-workspace .admin-intro p{color:#c7c7c7;font-size:13px;line-height:1.6;margin-top:8px;max-width:620px;}
 .admin-workspace .admin-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
 .admin-workspace .admin-shortcuts button{border:1px solid #565656;color:#ededed;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;transition:background .16s ease;}
 .admin-workspace .admin-shortcuts button:hover{background:#3f3f3f;}
 .admin-workspace .admin-surface{border:1px solid #3d3d3d;background:#181818;border-radius:17px;padding:clamp(16px,2vw,23px);}
-.admin-workspace .admin-kpi{border:1px solid #3e3e3e;border-radius:16px;background:#1c1c1c;padding:20px;min-height:136px;position:relative;overflow:hidden;}
-.admin-workspace .admin-kpi::before{content:'';position:absolute;height:2px;left:20px;right:20px;top:0;background:linear-gradient(90deg,#dedede,transparent);opacity:.75;}
+.admin-workspace .admin-kpi{border:1px solid #3e3e3e;border-radius:16px;background:#121212;padding:20px;min-height:136px;position:relative;overflow:hidden;}
 .admin-workspace .admin-kpi-label{font-size:12px;color:#cfcfcf;font-weight:550;}
 .admin-workspace .admin-kpi-value{font-size:clamp(23px,2.6vw,34px);letter-spacing:-.05em;line-height:1.3;font-weight:760;margin:13px 0 6px;font-variant-numeric:tabular-nums;word-break:break-word;}
 .admin-workspace .admin-kpi-caption{font-size:11px;color:#a2a2a2;}
@@ -68,7 +67,6 @@
 .admin-workspace .admin-intro p{color:#c5c5c5}
 .admin-workspace :is(.admin-surface,.admin-kpi){background:#141414;border:1px solid #292929;border-radius:10px;box-shadow:none}
 .admin-workspace .admin-kpi{min-height:122px}
-.admin-workspace .admin-kpi::before{display:none}
 .admin-workspace .admin-kpi-value{letter-spacing:-.045em}
 .admin-workspace :is(.admin-input,.admin-select,.admin-textarea){background:#131313;border-color:#3a3a3a;border-radius:7px;color:#f1f3f4}
 .admin-workspace :is(.admin-btn,.admin-tab,.admin-back){border-radius:7px}

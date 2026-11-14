@@ -1,35 +1,11 @@
-'use client'
-
-import { useState } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
-import { DashboardHeader } from '@/components/dashboard-header'
 import { DashboardInicio } from '@/components/dashboard-inicio'
 import { ErrorBoundary } from '@/components/error-boundary'
 
 export default function DashboardPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-
-  return (
-    <ErrorBoundary>
-      <div className="flex h-screen bg-background">
-        <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-          <main data-dashboard data-screen="home" className="flex-1 overflow-auto">
-            <div className="mx-auto w-full max-w-6xl p-5 sm:p-6 lg:p-8">
-              <ErrorBoundary>
-                <DashboardHeader />
-              </ErrorBoundary>
-              <ErrorBoundary>
-                <DashboardInicio />
-              </ErrorBoundary>
-            </div>
-          </main>
-        </div>
-      </div>
-    </ErrorBoundary>
-  )
+  return <main data-dashboard data-screen="home">
+    <div>
+      <h1 className="sr-only">Início</h1>
+      <ErrorBoundary><DashboardInicio /></ErrorBoundary>
+    </div>
+  </main>
 }

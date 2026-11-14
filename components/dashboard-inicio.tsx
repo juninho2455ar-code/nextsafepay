@@ -2,8 +2,11 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { ArrowLeftRight, ArrowUpRight, CircleHelp, Eye, EyeOff, KeyRound, Link2, PiggyBank, ReceiptText, Wallet, X, Zap } from 'lucide-react'
+import { DashboardPerformance } from './dashboard-performance'
+import { useBalanceVisibility } from './dashboard-visibility'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowUp, faArrowDown, faEye, faEyeSlash, faArrowRight, faPaperPlane, faInbox, faSpinner, faCopy, faCheck, faTimes, faTrash, faHandHoldingDollar, faQrcode, faChartLine, faReceipt, faKey } from '@fortawesome/free-solid-svg-icons'
+import { faArrowUp, faArrowDown, faArrowRight, faPaperPlane, faSpinner, faCopy, faCheck, faTimes, faTrash, faHandHoldingDollar } from '@fortawesome/free-solid-svg-icons'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { createPayment, createWithdraw } from '@/lib/wallet'
@@ -16,10 +19,6 @@ import { sendAIMessage, parseAIAction, buildSystemContext, cleanContentForDispla
 import { useAuth } from '@/hooks/useAuth'
 import { useWallet } from '@/components/providers/wallet-provider'
 
-interface DashboardInicioProps {
-  loading?: boolean
-}
-
 interface TransactionDisplay {
   id: string
   type: 'received' | 'sent'
@@ -30,11 +29,20 @@ interface TransactionDisplay {
   status: string
 }
 
-export function DashboardInicio({ loading: externalLoading }: DashboardInicioProps) {
+export function DashboardInicio() {
   const { user, loading: authLoading } = useAuth()
-  const { balance: walletBalance, payments, withdraws, internalTransfers, loading: walletLoading, refreshWallet } = useWallet()
+  const { balance: walletBalance, userData, payments, withdraws, internalTransfers, loading: walletLoading, refreshWallet } = useWallet()
 
-  const [showBalance, setShowBalance] = useState(true)
+  const { showBalance, toggleBalance } = useBalanceVisibility()
+  const [activationDismissed, setActivationDismissed] = useState(false)
+  const activationSteps = [
+    { ready: userData?.pixKeyValidated, label: 'Configurar chave Pix', href: '/dashboard/transfer' },
+    { ready: userData?.transferSecurityEnabled, label: 'Ativar segurança de saque', href: '/dashboard/settings?tab=security' },
+    { ready: user?.emailVerified, label: 'Verificar e-mail', href: '/dashboard/settings' },
+    { ready: (walletBalance?.statistics.completedPayments ?? 0) > 0, label: 'Receber o primeiro Pix', href: '/dashboard/deposit' },
+  ]
+  const activationProgress = activationSteps.filter(step => step.ready).length
+  const nextStep = activationSteps.find(step => !step.ready)
   const [aiInput, setAiInput] = useState('')
   const [aiLoading, setAiLoading] = useState(false)
   const [pendingAction, setPendingAction] = useState<{ type: 'create_payment' | 'create_transfer'; data?: any } | null>(null)
@@ -529,10 +537,10 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
   }
 
   return (
-    <div className="home-content flex flex-col gap-6">
+    <div className="home-content">
       {/* AI Assistant - Moved outside container */}
       {aiEnabled && (
-        <div className="home-assistant relative">
+        <div className="dash-panel home-assistant relative">
           <TooltipProvider>
             <Tooltip delayDuration={300}>
               <TooltipTrigger asChild>
@@ -599,164 +607,42 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
         </div>
       )}
 
-      <section className="home-overview grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,.7fr)]" aria-label="Carteira e ações">
-        <div className="dashboard-surface flex min-h-[290px] flex-col justify-between bg-[#1f1f1f]">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="text-base font-medium text-foreground">Saldo disponível</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Sua carteira NextSafe</p>
-            </div>
-            <button type="button" onClick={() => setShowBalance(!showBalance)} aria-label={showBalance ? 'Ocultar saldo' : 'Mostrar saldo'} className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-white/10 hover:text-white">
-              <FontAwesomeIcon icon={showBalance ? faEyeSlash : faEye} className="h-4 w-4" />
-            </button>
-          </div>
-          <div className="my-8 min-w-0">
-            {walletLoading ? <Skeleton className="h-12 w-56" /> : !showBalance ? (
-              <p className="text-4xl font-semibold">••••••</p>
-            ) : walletBalance ? (
-              <p className="break-words text-[clamp(2.75rem,5vw,4.5rem)] font-semibold leading-none tracking-tight tabular-nums">
-                R$ {walletBalance.balance.total < 0 ? '-' : ''}{Math.floor(Math.abs(walletBalance.balance.total) / 100).toLocaleString('pt-BR')}<span className="text-[.55em] text-foreground/70">,{String(Math.abs(walletBalance.balance.total) % 100).padStart(2, '0')}</span>
-              </p>
-            ) : <p className="text-4xl font-semibold tabular-nums">R$ 0,00</p>}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <span className="text-sm text-muted-foreground">Transações concluídas</span>
-            {walletLoading ? <Skeleton className="h-6 w-10" /> : <span className="text-lg font-semibold tabular-nums">{walletBalance?.statistics?.totalCompletedTransactions ?? 0}</span>}
-          </div>
+      <section className="dash-panel home-balance" aria-label="Carteira e ações">
+        <div className="home-balance-title">
+          Saldo disponível
+          <button type="button" onClick={toggleBalance} aria-label={showBalance ? 'Ocultar saldo' : 'Mostrar saldo'}>
+            {showBalance ? <Eye size={13} /> : <EyeOff size={13} />}
+          </button>
         </div>
-
-        <div className="dashboard-surface flex flex-col">
-          <h2 className="text-base font-semibold">O que deseja fazer?</h2>
-          <div className="mt-6 flex flex-1 flex-col justify-center divide-y divide-white/10">
-            <Link href="/dashboard/transfer" className="flex min-h-14 items-center justify-between gap-3 py-3 text-sm font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><span>Transferir dinheiro</span><FontAwesomeIcon icon={faArrowUp} className="h-4 w-4" /></Link>
-            <Link href="/dashboard/deposit" className="flex min-h-14 items-center justify-between gap-3 py-3 text-sm font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><span>Depositar via PIX</span><FontAwesomeIcon icon={faArrowDown} className="h-4 w-4" /></Link>
-            <button type="button" onClick={() => setPixModalOpen(true)} className="flex min-h-14 items-center justify-between gap-3 py-3 text-left text-sm font-medium transition-colors hover:text-primary"><span>Gerar PIX</span><FontAwesomeIcon icon={faQrcode} className="h-4 w-4" /></button>
-          </div>
-          <Link href="/dashboard/summary" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-white hover:underline">Ver resumo completo <FontAwesomeIcon icon={faArrowRight} className="h-3 w-3" /></Link>
+        <p className="home-balance-value">{walletLoading ? '…' : showBalance
+          ? ((walletBalance?.balance.total ?? 0) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+          : '••••••'}</p>
+        <div className="home-balance-actions">
+          <button type="button" className="dash-button" onClick={() => setPixModalOpen(true)}><Zap size={14} />Gerar Pix</button>
+          <Link className="dash-button" href="/dashboard/transfer?mode=internal"><ArrowLeftRight size={14} />Transferir</Link>
+          <Link className="dash-button" href="/dashboard/financeiro"><ReceiptText size={14} />Recebíveis</Link>
+          <Link className="dash-button dash-button-primary" href="/dashboard/transfer">Sacar <ArrowUpRight size={14} /></Link>
         </div>
       </section>
 
-      <div className="home-performance-title"><h2>Desempenho</h2><span>Dados da sua carteira</span></div>
-      {/* Indicadores reais da carteira. Todos os valores vêm do provider, sem dados fictícios. */}
-      <dl className="dashboard-insights home-insights grid grid-cols-2 lg:grid-cols-4" aria-label="Indicadores da carteira">
-        <div>
-          <dt>Total recebido</dt>
-          <dd className="tabular-nums">{walletLoading ? '…' : showBalance ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((walletBalance?.statistics.totalReceived ?? 0) / 100) : '••••••'}</dd>
-          <small>Recebimentos confirmados</small>
+      {userData && nextStep && !activationDismissed && <section className="dash-panel home-activation" aria-label="Ativação da conta">
+        <div className="home-activation-track">
+          <p>{activationProgress} de {activationSteps.length} passos da ativação · {activationProgress / activationSteps.length * 100}%</p>
+          <progress aria-label="Progresso da ativação" value={activationProgress} max={activationSteps.length} />
         </div>
-        <div>
-          <dt>Vendas aprovadas</dt>
-          <dd className="tabular-nums">{walletLoading ? '…' : (walletBalance?.statistics.completedPayments ?? 0).toLocaleString('pt-BR')}</dd>
-          <small>Pagamentos concluídos</small>
-        </div>
-        <div>
-          <dt>Aguardando pagamento</dt>
-          <dd className="tabular-nums">{walletLoading ? '…' : (walletBalance?.statistics.pendingPayments ?? 0).toLocaleString('pt-BR')}</dd>
-          <small>Cobranças pendentes</small>
-        </div>
-        <div>
-          <dt>Taxas pagas</dt>
-          <dd className="tabular-nums">{walletLoading ? '…' : showBalance ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((walletBalance?.statistics.totalFees ?? 0) / 100) : '••••••'}</dd>
-          <small>Acumulado da conta</small>
-        </div>
-      </dl>
+        <Link href={nextStep.href} className="font-semibold text-foreground">{nextStep.label} →</Link>
+        <Link href="/dashboard/transactions">Ver transações</Link>
+        <button type="button" onClick={() => setActivationDismissed(true)} aria-label="Dispensar progresso"><X size={15} /></button>
+      </section>}
 
-      {/* Gráfico de movimentações reais dos últimos 7 dias */}
-      <div className="home-widgets">
-      <div className="home-activity dashboard-surface">
-        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-foreground md:text-xl">Volume e movimentações</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Entradas confirmadas e saídas registradas por dia.</p>
-          </div>
-          <div className="flex gap-4 text-xs text-muted-foreground mt-3 sm:mt-0">
-            <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />Entradas</span>
-            <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-primary" />Saídas</span>
-          </div>
-        </div>
-        {(() => {
-          const days = Array.from({ length: 7 }, (_, index) => {
-            const day = new Date()
-            day.setHours(0, 0, 0, 0)
-            day.setDate(day.getDate() - (6 - index))
-            const key = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}`
-            const sameDay = (dateValue: string) => {
-              const date = new Date(dateValue)
-              return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}` === key
-            }
-            const incoming = payments.filter(p => (p.status === 'COMPLETED' || p.status === 'PAID') && sameDay(p.paidAt || p.updatedAt || p.createdAt)).reduce((sum, p) => sum + (p.netValue ?? p.value ?? 0), 0)
-              + internalTransfers.filter(t => t.transactionType === 'internal_transfer_received' && sameDay(t.date)).reduce((sum, t) => sum + (t.amount || 0), 0)
-            const outgoing = withdraws.filter(w => (w.status === 'COMPLETED' || w.status === 'PROCESSING' || w.status === 'PENDING') && sameDay(w.createdAt)).reduce((sum, w) => sum + (w.value || 0), 0)
-              + internalTransfers.filter(t => t.transactionType === 'internal_transfer_sent' && sameDay(t.date)).reduce((sum, t) => sum + (t.amount || 0), 0)
-            return { label: day.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), incoming, outgoing }
-          })
-          const max = Math.max(1, ...days.flatMap(day => [day.incoming, day.outgoing]))
-          const totalIn = days.reduce((sum, day) => sum + day.incoming, 0)
-          const totalOut = days.reduce((sum, day) => sum + day.outgoing, 0)
-          const currency = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 }).format(value / 100)
-          return <>
-            <div className="mb-7 grid gap-4 border-y border-white/10 py-5 sm:grid-cols-2 sm:gap-8">
-              <div>
-                <p className="text-sm text-muted-foreground">Entradas confirmadas</p>
-                <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalIn) : '••••••'}</p>
-              </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Saídas e transferências</p>
-                <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalOut) : '••••••'}</p>
-              </div>
-            </div>
-            <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
-              {showBalance ? <>
-                <div className="home-chart-figure">
-                  <svg viewBox="0 0 700 192" preserveAspectRatio="none" aria-hidden="true">
-                    <defs><linearGradient id="home-income-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#e5e5e5" stopOpacity=".24"/><stop offset="100%" stopColor="#e5e5e5" stopOpacity="0"/></linearGradient></defs>
-                    {(() => {
-                      const points = (key: 'incoming' | 'outgoing') => days.map((day, index) => `${index * 116.67},${180 - day[key] / max * 160}`).join(' ')
-                      const income = points('incoming')
-                      return <>
-                        <polygon points={`0,192 ${income} 700,192`} fill="url(#home-income-fill)" />
-                        <polyline points={income} fill="none" stroke="#62a4ff" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-                        <polyline points={points('outgoing')} fill="none" stroke="#a9a9a9" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-                      </>
-                    })()}
-                  </svg>
-                </div>
-                <div className="home-chart-labels">{days.map((day, index) => <span key={`${day.label}-${index}`}>{day.label}</span>)}</div>
-                {totalIn + totalOut === 0 && <p className="home-chart-caption">Sem movimentações nos últimos 7 dias. O traçado aparece após o primeiro pagamento ou saque.</p>}
-              </> : <div className="home-chart-empty"><strong>Valores ocultos</strong><span>Mostre o saldo para ver a evolução das movimentações.</span></div>}
-            </div>
-          </>
-        })()}
-      </div>
-
-      <aside className="flex flex-col gap-5" aria-label="Resumo e atalhos">
-        <section className="dashboard-surface">
-          <h2 className="text-base font-semibold">Por método</h2>
-          <p className="mt-1 text-xs text-muted-foreground">Participação nos recebimentos confirmados.</p>
-          <div className="mt-6 home-method-row">
-            <span className="inline-flex items-center gap-2"><FontAwesomeIcon icon={faQrcode} className="text-primary" /> Pix</span>
-            <strong className="tabular-nums">{walletBalance?.statistics.completedPayments ?? 0} vendas</strong>
-          </div>
-          <div className="home-method-row"><span>Total recebido</span><strong className="tabular-nums">{showBalance ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((walletBalance?.statistics.totalReceived ?? 0) / 100) : '••••••'}</strong></div>
-        </section>
-        <section className="dashboard-surface">
-          <h2 className="text-base font-semibold">Atalhos</h2>
-          <div className="home-shortcuts">
-            <Link href="/dashboard/deposit"><FontAwesomeIcon icon={faQrcode} /> Gerar Pix</Link>
-            <Link href="/dashboard/summary"><FontAwesomeIcon icon={faChartLine} /> Financeiro</Link>
-            <Link href="/dashboard/transactions"><FontAwesomeIcon icon={faReceipt} /> Extrato</Link>
-            <Link href="/dashboard/credentials"><FontAwesomeIcon icon={faKey} /> Chaves de API</Link>
-          </div>
-        </section>
-      </aside>
-      </div>
+      <DashboardPerformance />
 
       {/* Últimas Transações */}
-      <section className="dashboard-surface home-recent">
+      <section className="dash-panel home-recent">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold">Atividade recente</h2>
           <Link href="/dashboard/transactions" className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
-            Ver extrato <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
+            Ver todas <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
           </Link>
         </div>
 
@@ -829,20 +715,25 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
             ))}
           </div>
         ) : (
-          <div className="py-12 text-center">
-            <div className="flex flex-col items-center justify-center gap-3">
-              <div className="w-16 h-16 rounded-full bg-foreground/5 flex items-center justify-center">
-                <FontAwesomeIcon icon={faInbox} className="w-6 h-6 text-muted-foreground" />
-              </div>
-              <div>
-                <p className="text-sm font-medium text-foreground">Nenhuma transação encontrada</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Suas transações aparecerão aqui quando você fizer depósitos ou transferências
-                </p>
-              </div>
-            </div>
+          <div className="dash-empty">
+            <p>Nenhuma movimentação ainda</p>
+            <button type="button" className="text-xs font-semibold" onClick={() => setPixModalOpen(true)}>Gerar primeira cobrança</button>
           </div>
         )}
+      </section>
+
+      <section className="dash-panel home-quicklinks">
+        <h2>Atalhos</h2>
+        <div className="home-shortcuts">
+          {[
+            { icon: Link2, href: '/dashboard/links-pagamento', title: 'Criar link' },
+            { icon: PiggyBank, href: '/dashboard/financeiro', title: 'Financeiro' },
+            { icon: Wallet, href: '/dashboard/transactions', title: 'Transações' },
+            { icon: Zap, href: '/dashboard/deposit', title: 'Gerar Pix' },
+            { icon: KeyRound, href: '/dashboard/credentials', title: 'Chaves de API' },
+            { icon: CircleHelp, href: '/suporte', title: 'Suporte' },
+          ].map(({ icon: Icon, href, title }) => <Link key={href} href={href}><span><Icon size={12} /></span>{title}</Link>)}
+        </div>
       </section>
 
       <PixModal

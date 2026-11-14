@@ -1,8 +1,6 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -37,7 +35,6 @@ const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
 })
 
 export default function CredentialsPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([])
   const [permissions, setPermissions] = useState<Record<string, string>>({})
   const [authorizedIPs, setAuthorizedIPs] = useState<AuthorizedIP[]>([])
@@ -382,15 +379,10 @@ export default function CredentialsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-background">
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        <main data-dashboard data-screen="credentials" className="flex-1 overflow-auto">
+    <>
+        <main data-dashboard data-screen="credentials">
           <div className="p-6 lg:p-8 w-full">
-            <DashboardHeader loading={loading} />
+            <DashboardHeader />
             <span role="status" aria-live="polite" className="sr-only">{copiedKey ? 'Chave copiada' : ''}</span>
 
             <div className="mx-auto max-w-6xl space-y-8 pb-12">
@@ -497,7 +489,6 @@ export default function CredentialsPage() {
 
           </div>
         </main>
-      </div>
 
       {/* Dialog de criação */}
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
@@ -784,6 +775,6 @@ export default function CredentialsPage() {
           </DialogContent>
         </Dialog>
       )}
-    </div>
+    </>
   )
 }

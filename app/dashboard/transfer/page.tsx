@@ -1,8 +1,8 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
+
 import { useState, useEffect, useRef } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faQrcode, faSpinner, faWallet, faArrowUp, faEnvelope, faExchangeAlt, faKey, faDollarSign, faAlignLeft, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
@@ -26,14 +26,14 @@ export default function TransferPage() {
   const [withdrawalPin, setWithdrawalPin] = useState('')
   const [pinModalOpen, setPinModalOpen] = useState(false)
   const { user } = useAuth() // Usar useAuth para manter estado do usuário sincronizado
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const submitting = useRef(false)
   const [pageLoading, setPageLoading] = useState(true)
   const [transferType, setTransferType] = useState<'pix' | 'internal'>('pix')
+  const mode = useSearchParams().get('mode')
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('mode') === 'internal') setTransferType('internal')
-  }, [])
+    setTransferType(mode === 'internal' ? 'internal' : 'pix')
+  }, [mode])
   const [recipientEmail, setRecipientEmail] = useState('')
   const [pixKey, setPixKey] = useState('')
   const [pixKeyType, setPixKeyType] = useState<'CPF' | 'CNPJ' | 'EMAIL' | 'PHONE' | 'RANDOM'>('CPF')
@@ -287,7 +287,7 @@ export default function TransferPage() {
   }
 
   return (
-    <div className="flex h-screen bg-background">
+    <>
       <Dialog open={pinModalOpen} onOpenChange={(open) => { setPinModalOpen(open); if (!open) setWithdrawalPin('') }}>
         <DialogContent className="sm:max-w-md border border-border bg-card p-6">
           <DialogHeader>
@@ -359,14 +359,9 @@ export default function TransferPage() {
           recipientEmail: withdrawData.recipient?.email
         } : undefined}
       />
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        <main data-dashboard data-screen="transfer" className="flex-1 overflow-auto">
+        <main data-dashboard data-screen="transfer">
           <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
-            <DashboardHeader loading={pageLoading} titleOverride={transferType === 'internal' ? 'Transferência interna' : undefined} descriptionOverride={transferType === 'internal' ? 'Envie saldo para outra conta da plataforma com segurança.' : undefined} />
+            <DashboardHeader titleOverride={transferType === 'internal' ? 'Transferência interna' : undefined} descriptionOverride={transferType === 'internal' ? 'Envie saldo para outra conta da plataforma com segurança.' : undefined} />
 
             {pageLoading ? (
               <div className="space-y-5">
@@ -718,7 +713,6 @@ export default function TransferPage() {
             )}
           </div>
         </main>
-      </div>
-    </div>
+    </>
   )
 }

@@ -1,8 +1,8 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
+
 import { useState, useEffect, useMemo, useCallback } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCalendar, faFileExcel, faChevronLeft, faChevronRight, faArrowDown, faArrowUp } from '@fortawesome/free-solid-svg-icons'
@@ -57,13 +57,16 @@ const getStatusBadge = (status: string) => {
 }
 
 export default function TransactionsPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [startDate, setStartDate] = useState<Date>(new Date(new Date().getFullYear(), 0, 1))
   const [endDate, setEndDate] = useState<Date>(new Date())
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [typeFilter, setTypeFilter] = useState<string>('all')
   const [category, setCategory] = useState<'payment' | 'withdraw' | 'transfer'>('payment')
+  const requestedCategory = useSearchParams().get('category')
+  useEffect(() => {
+    if (requestedCategory === 'payment') setCategory('payment')
+  }, [requestedCategory])
   const [search, setSearch] = useState('')
   const [detailsModalOpen, setDetailsModalOpen] = useState(false)
   const [selectedTransactionId, setSelectedTransactionId] = useState<string>('')
@@ -259,19 +262,14 @@ export default function TransactionsPage() {
   }
 
   return (
-    <div className="flex h-screen bg-background">
-      <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-
-        <main data-dashboard data-screen="transactions" className="flex-1 overflow-auto">
+    <>
+        <main data-dashboard data-screen="transactions">
           <div className="mx-auto max-w-6xl p-5 sm:p-6 lg:p-8">
             <DashboardHeader />
-            <div className="transaction-category-tabs" role="tablist" aria-label="Tipo de transação">
+            <div className="dash-segments transaction-category-tabs" role="tablist" aria-label="Tipo de transação">
               {([['payment','Vendas'],['withdraw','Saques'],['transfer','Transferências']] as const).map(([value,label]) => <button key={value} type="button" role="tab" aria-selected={category === value} onClick={() => setCategory(value)}>{label}</button>)}
             </div>
-            <div className="transaction-metrics grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Resumo das transações">
+            <div className="dash-metric-grid dash-metric-compact" aria-label="Resumo das transações">
               {(() => {
                 const approved = filteredTransactions.filter(t => t.transactionType === 'payment' && ['COMPLETED', 'PAID'].includes(t.status.toUpperCase()))
                 const pending = filteredTransactions.filter(t => t.transactionType === 'payment' && ['PENDING', 'ACTIVE', 'PROCESSING'].includes(t.status.toUpperCase()))
@@ -281,7 +279,7 @@ export default function TransactionsPage() {
                   { title: 'Saques', value: filteredTransactions.filter(t => t.transactionType === 'withdraw').length.toLocaleString('pt-BR'), description: 'no período selecionado' },
                   { title: 'Transações', value: filteredTransactions.length.toLocaleString('pt-BR'), description: 'nos filtros atuais' },
                 ]
-                return metrics.map(metric => <div key={metric.title} className="rounded-xl border border-[#2a2a2a] bg-[#121212] p-5">
+                return metrics.map(metric => <div key={metric.title} className="dash-panel">
                   <p className="text-xs text-muted-foreground">{metric.title}</p>
                   <p className="mt-2 text-[22px] font-semibold tracking-tight tabular-nums text-white">{loading ? '…' : metric.value}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{metric.description}</p>
@@ -298,7 +296,7 @@ export default function TransactionsPage() {
               <p className="text-sm tabular-nums text-muted-foreground" aria-live="polite">{loading ? 'Carregando movimentações' : `${filteredTransactions.length} ${filteredTransactions.length === 1 ? 'lançamento' : 'lançamentos'}`}</p>
             </div>
 
-            <div className="transaction-filter mt-6 rounded-xl border border-border bg-card p-4 sm:p-6">
+            <div className="dash-panel transaction-filter mt-4">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-foreground">Filtrar extrato</h3>
               </div>
@@ -588,7 +586,6 @@ export default function TransactionsPage() {
 
           </div>
         </main>
-      </div >
 
       <TransactionDetailsModal
         open={detailsModalOpen}
@@ -596,6 +593,6 @@ export default function TransactionsPage() {
         transactionId={selectedTransactionId}
         transactionType={selectedTransactionType}
       />
-    </div >
+    </>
   )
 }

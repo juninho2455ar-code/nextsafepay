@@ -1,14 +1,11 @@
 'use client'
 
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { SidebarDashboard } from '@/components/sidebar-dashboard'
-import { DashboardTopbar } from '@/components/dashboard-topbar'
-import { DashboardHeader } from '@/components/dashboard-header'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { RippleButton } from '@/components/ripple-button'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
-  Plus, Search, Link2, Copy, Trash2, Power, PowerOff, X, Check,
+  Plus, Search, Link2, Copy, Trash2, ToggleRight, ToggleLeft, ExternalLink, X, Check,
 } from 'lucide-react'
 import {
   listPaymentLinks, createPaymentLink, updatePaymentLinkStatus, deletePaymentLink,
@@ -39,11 +36,11 @@ function StatusBadge({ status }: { status: PaymentLink['status'] }) {
 }
 
 export default function LinksPagamentoPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [links, setLinks] = useState<PaymentLink[]>([])
   const [totals, setTotals] = useState({ count: 0, active: 0, revenue: 0 })
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
+  const [sort, setSort] = useState<'recent' | 'oldest'>('recent')
   const [statusFilter, setStatusFilter] = useState<'all' | 'ACTIVE' | 'PAUSED' | 'EXPIRED'>('all')
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
@@ -71,7 +68,10 @@ export default function LinksPagamentoPage() {
 
   useEffect(() => { fetchLinks() }, [fetchLinks])
 
-  const filteredCount = useMemo(() => links.length, [links])
+  const sortedLinks = useMemo(() => [...links].sort((a, b) => {
+    const difference = new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    return sort === 'recent' ? difference : -difference
+  }), [links, sort])
 
   const openModal = () => {
     setForm({ name: '', slug: '', value: '', description: '' })
@@ -136,18 +136,14 @@ export default function LinksPagamentoPage() {
 
   return (
     <ErrorBoundary>
-      <div className="flex h-screen bg-background">
-        <SidebarDashboard open={sidebarOpen} onOpenChange={setSidebarOpen} />
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <DashboardTopbar onOpenSidebar={() => setSidebarOpen(!sidebarOpen)} />
-          <main data-dashboard data-screen="links-pagamento" className="flex-1 overflow-auto">
+      <>
+          <main data-dashboard data-screen="links-pagamento">
             <div className="mx-auto w-full max-w-6xl p-5 sm:p-6 lg:p-8">
-              <ErrorBoundary><DashboardHeader /></ErrorBoundary>
 
               <div className="lp-head">
                 <div>
                   <h1 className="lp-title">Links de Pagamento</h1>
-                  <p className="lp-subtitle">Crie links para receber por PIX, boleto e cartão.</p>
+                  <p className="lp-subtitle">Crie links para receber pagamentos por Pix.</p>
                 </div>
                 <RippleButton onClick={openModal} className="lp-btn-primary">
                   <Plus size={16} /> Criar link
@@ -179,21 +175,25 @@ export default function LinksPagamentoPage() {
                     value={search}
                     onChange={e => setSearch(e.target.value)}
                     placeholder="Buscar por nome ou slug"
-                    className="lp-search-input"
+                    className="lp-search-input" aria-label="Buscar por nome ou slug"
                   />
                 </div>
-                <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as any)} className="lp-select">
+                <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as any)} className="lp-select" aria-label="Status do link">
                   <option value="all">Status: Todos</option>
                   <option value="ACTIVE">Ativos</option>
                   <option value="PAUSED">Pausados</option>
                   <option value="EXPIRED">Expirados</option>
+                </select>
+                <select value={sort} onChange={event => setSort(event.target.value === 'oldest' ? 'oldest' : 'recent')} className="lp-select" aria-label="Ordenar links">
+                  <option value="recent">Mais recentes</option>
+                  <option value="oldest">Mais antigos</option>
                 </select>
               </div>
 
               <div className="lp-list">
                 {loading ? (
                   Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-[108px] w-full rounded-2xl" />)
-                ) : filteredCount === 0 ? (
+                ) : sortedLinks.length === 0 ? (
                   <div className="lp-card lp-empty">
                     <Link2 size={26} className="lp-empty-icon" />
                     <p className="lp-empty-title">Nenhum link por aqui ainda</p>
@@ -203,13 +203,13 @@ export default function LinksPagamentoPage() {
                     </RippleButton>
                   </div>
                 ) : (
-                  links.map(link => (
+                  sortedLinks.map(link => (
                     <div key={link.id} className="lp-card lp-link-row">
                       <div className="lp-link-main">
                         <div className="lp-link-icon"><Link2 size={16} /></div>
                         <div className="lp-link-info">
                           <div className="lp-link-name">{link.name}</div>
-                          <a href={`/pagar/${link.slug}`} target="_blank" rel="noreferrer" className="lp-link-slug">/{link.slug}</a>
+                          <a href={`/pagar/${link.slug}`} target="_blank" rel="noreferrer" className="lp-link-slug">/{link.slug} <ExternalLink size={11} /></a>
                         </div>
                       </div>
                       <div className="lp-link-values">
@@ -219,7 +219,7 @@ export default function LinksPagamentoPage() {
                       </div>
                       <div className="lp-link-actions">
                         <button type="button" onClick={() => handleToggleStatus(link)} className="lp-icon-btn" title={link.status === 'ACTIVE' ? 'Pausar link' : 'Reativar link'} aria-label={link.status === 'ACTIVE' ? 'Pausar link' : 'Reativar link'}>
-                          {link.status === 'ACTIVE' ? <Power size={15} /> : <PowerOff size={15} />}
+                          {link.status === 'ACTIVE' ? <ToggleRight size={17} /> : <ToggleLeft size={17} />}
                         </button>
                         <button type="button" onClick={() => handleCopy(link)} className="lp-icon-btn" title="Copiar link" aria-label="Copiar link">
                           {copiedId === link.id ? <Check size={15} className="lp-copied" /> : <Copy size={15} />}
@@ -234,8 +234,7 @@ export default function LinksPagamentoPage() {
               </div>
             </div>
           </main>
-        </div>
-      </div>
+    </>
 
       {modalOpen && (
         <div className="lp-modal-overlay" onClick={() => !saving && setModalOpen(false)}>
