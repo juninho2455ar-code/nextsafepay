@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { CirclePlus, House, ReceiptText, ArrowUpRight, UserRound } from 'lucide-react'
+import { CirclePlus, LayoutGrid, Wallet, Settings, ReceiptText } from 'lucide-react'
 
 const links = [
-  { href: '/dashboard', label: 'Início', icon: House },
+  { href: '/dashboard', label: 'Início', icon: LayoutGrid },
   { href: '/dashboard/transactions', label: 'Extrato', icon: ReceiptText },
   { href: '/dashboard/deposit', label: 'Gerar Pix', icon: CirclePlus },
-  { href: '/dashboard/transfer', label: 'Sacar', icon: ArrowUpRight },
-  { href: '/dashboard/settings', label: 'Conta', icon: UserRound },
+  { href: '/dashboard/transfer', label: 'Sacar', icon: Wallet },
+  { href: '/dashboard/settings', label: 'Conta', icon: Settings },
 ]
 
 export function DashboardQuickNav() {
