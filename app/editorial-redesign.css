@@ -173,3 +173,12 @@
  .nsp-home .nsp-flow-detail{grid-column:2;margin:7px 0 0;font-size:.72rem}
  .nsp-home .nsp-flow-foot{padding-top:20px;font-size:.73rem}
 }
+
+/* Restore readable ink on the dark trust section and round every public CTA. */
+.nsp-home .nsp-assurance{color:#f3f5f8}
+.nsp-home .nsp-assurance h2,.nsp-home .nsp-assurance-list h3{color:#f3f5f8}
+.nsp-home .nsp-assurance-list p{color:#b7c0ca}
+.nsp-home .nsp-assurance-list{border-color:#38404a}
+.nsp-home .nsp-assurance-list article{border-color:#38404a}
+.nsp-home .nsp-assurance-list a{color:#8bbdff}
+.nsp-home :is(.nsp-button,.nsp-button-blue,.nsp-button-white,.nsp-button-outline-light){border-radius:999px!important}

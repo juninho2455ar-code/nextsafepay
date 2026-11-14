@@ -31,8 +31,8 @@
 [data-dashboard-shell] [data-dashboard] :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea,.field){background:#131313!important;border:1px solid #3a3a3a!important;color:#f1f3f4!important;border-radius:7px!important;min-height:44px}
 [data-dashboard-shell] [data-dashboard] :is(input,textarea)::placeholder{color:#a3a3a3!important}
 [data-dashboard-shell] :is([data-dashboard],[data-dashboard-nav],[data-dashboard-topbar]) :is(button,a,input,select,textarea):focus-visible{outline:2px solid #e5e5e5!important;outline-offset:2px}
-[data-dashboard-shell] [data-dashboard] :is(button[class*="bg-primary"],button[class*="bg-foreground"],.primary-button){background:#f0f0f0!important;color:#111111!important;border-radius:8px!important;font-weight:650}
-[data-dashboard-shell] [data-dashboard] :is(button[class*="bg-primary"],button[class*="bg-foreground"],.primary-button):hover:not(:disabled){background:#fff!important}
+[data-dashboard-shell] [data-dashboard] :is(button[class~="bg-primary"],button[class~="bg-foreground"],.primary-button){background:#f0f0f0!important;color:#111111!important;border-radius:8px!important;font-weight:650}
+[data-dashboard-shell] [data-dashboard] :is(button[class~="bg-primary"],button[class~="bg-foreground"],.primary-button):hover:not(:disabled){background:#fff!important}
 [data-dashboard-shell] [data-dashboard] .text-primary,
 [data-dashboard-shell] [data-dashboard] a[class*="text-primary"]{color:#e0e0e0!important}
 [data-dashboard-shell] [data-dashboard] .bg-primary{background-color:#c0c0c0!important}
@@ -257,7 +257,7 @@
 [data-dashboard-shell] :is([data-dashboard],[data-dashboard-nav],[data-dashboard-topbar]) :is(button,a,input,select,textarea):focus-visible{outline-color:#62a4ff!important}
 [data-dashboard-shell] [data-dashboard] .text-primary,[data-dashboard-shell] [data-dashboard] a[class*="text-primary"]{color:#8bbdff!important}
 [data-dashboard-shell] [data-dashboard] .bg-primary{background-color:#62a4ff!important}
-[data-dashboard-shell] [data-dashboard] :is(button[class*="bg-primary"],button[class*="bg-foreground"],.primary-button){background:#f4f4f4!important;color:#111!important;border-radius:5px!important}
+[data-dashboard-shell] [data-dashboard] :is(button[class~="bg-primary"],button[class~="bg-foreground"],.primary-button){background:#f4f4f4!important;color:#111!important;border-radius:5px!important}
 [data-dashboard-shell] [data-dashboard] :is(button[class*="rounded"],a[class*="rounded"],.dashboard-header-action){border-radius:5px!important}
 [data-dashboard-shell] [data-dashboard] :is(section,article)[class*="rounded"][class*="border"],
 [data-dashboard-shell] [data-dashboard] div[class*="rounded-xl"][class*="border"]:not([role="progressbar"]):not([data-radix-popper-content-wrapper]){border-radius:7px!important}
@@ -298,4 +298,53 @@
  [data-screen="home"] .home-chart-figure polygon{animation:chart-fill .7s .25s ease-out both}
  [data-screen="home"] .home-widgets{animation:dashboard-enter .42s .18s cubic-bezier(.2,.8,.2,1) both}
  @keyframes chart-fill{from{opacity:0}to{opacity:1}}
+}
+
+/* Rounded controls without recoloring translucent buttons. The earlier substring selector
+   treated bg-foreground/5 as a solid white primary button. */
+[data-dashboard-shell] [data-dashboard] :is(button[class~="bg-primary"],button[class~="bg-foreground"],.primary-button){border-radius:999px!important}
+[data-dashboard-shell] [data-dashboard] :is(button[class*="rounded"],a[class*="rounded"],.dashboard-header-action){border-radius:999px!important}
+[data-dashboard-shell] [data-dashboard] .home-overview > :last-child > div > :is(a,button),
+[data-dashboard-shell] [data-dashboard] .home-shortcuts a{border-radius:999px!important}
+[data-dashboard-shell] [data-dashboard-nav] :is(a,button),[data-dashboard-shell] [data-dashboard-topbar] :is(a,button){border-radius:999px!important}
+.dashboard-quick-nav a,.dashboard-quick-nav a[aria-current="page"]{border-radius:16px!important}
+[data-screen="transactions"] .transaction-category-tabs{gap:8px;border:0;margin-bottom:20px}
+[data-screen="transactions"] .transaction-category-tabs button{padding:10px 18px;border:1px solid #373a40;border-radius:999px!important;min-height:40px;background:#141518;color:#b8bec6;font-size:13px}
+[data-screen="transactions"] .transaction-category-tabs button[aria-selected="true"]{background:#223953;border-color:#4e81bc;color:#f3f7fc}
+[data-screen="transactions"] .transaction-metrics{gap:10px}
+[data-screen="transactions"] .transaction-metrics > div{border-radius:13px!important;background:#151515!important}
+[data-screen="transactions"] .transaction-filter{padding:20px!important;border-radius:14px!important}
+[data-screen="transactions"] .transaction-filter button{background:#1d1e21!important;color:#f1f3f5!important;border:1px solid #41434a!important;border-radius:999px!important;box-shadow:none!important}
+[data-screen="transactions"] .transaction-filter button:hover{background:#292b30!important;border-color:#75aaff!important}
+[data-screen="transactions"] .transaction-filter button span{color:inherit!important}
+[data-screen="transactions"] .transaction-filter .transaction-export button{min-width:44px}
+[data-screen="transactions"] .transaction-filter .transaction-export svg{color:#73d2a5!important}
+[data-screen="transactions"] .transaction-filter button[data-state="open"]{border-color:#75aaff!important}
+[data-screen="transactions"] .transaction-table{border-radius:14px!important;background:#141414!important;border-color:#303238!important}
+[data-screen="transactions"] .transaction-table > div:first-child{background:#161719}
+[data-screen="transactions"] .transaction-table input{border-radius:999px!important;background:#101112!important}
+[data-screen="transactions"] .transaction-mobile-row{background:#141414!important;color:#f0f0f0!important;border-radius:0!important;min-height:86px}
+[data-screen="transactions"] .transaction-mobile-row:hover{background:#1d2023!important}
+[data-screen="transactions"] .transaction-mobile-row + .transaction-mobile-row{border-top:1px solid #303238}
+[data-screen="transactions"] .transaction-mobile-row .text-foreground{color:#f2f3f5!important}
+[data-screen="transactions"] .transaction-direction-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#25272b;color:#aeb7c4}
+[data-screen="transactions"] .transaction-direction-icon.is-income{background:#153a2b;color:#7de0ad}
+[data-screen="transactions"] .transaction-direction-icon.is-expense{background:#202f44;color:#8bbdff}
+[data-screen="transactions"] .transaction-table [class*="border-emerald"],
+[data-screen="transactions"] .transaction-table [class*="border-amber"],
+[data-screen="transactions"] .transaction-table [class*="border-rose"]{border-radius:999px}
+@media(max-width:680px){
+ [data-screen="transactions"] .transaction-filter{padding:16px!important}
+ [data-screen="transactions"] .transaction-period-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+ [data-screen="transactions"] .transaction-period-row > .relative{min-width:0}
+ [data-screen="transactions"] .transaction-period-row > .relative > button{padding:8px 10px;min-width:0}
+ [data-screen="transactions"] .transaction-period-row > .relative > button span{font-size:11px}
+ [data-screen="transactions"] .transaction-export button{width:44px;padding:0!important}
+ [data-screen="transactions"] .transaction-export button span{display:none}
+ [data-screen="transactions"] .transaction-selects{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ [data-screen="transactions"] .transaction-selects button{padding-inline:12px!important;font-size:12px!important}
+ [data-screen="transactions"] .transaction-mobile-row{padding:15px!important}
+ [data-screen="transactions"] .transaction-mobile-row > span:first-child > span:last-child{font-size:13px}
+ [data-screen="transactions"] .transaction-mobile-row > span:last-child{padding-left:47px}
+ [data-screen="transactions"] .transaction-table .border-b input{max-width:none}
 }

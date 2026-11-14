@@ -5,7 +5,7 @@ import { SidebarDashboard } from '@/components/sidebar-dashboard'
 import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCalendar, faFileExcel, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons'
+import { faCalendar, faFileExcel, faChevronLeft, faChevronRight, faArrowDown, faArrowUp } from '@fortawesome/free-solid-svg-icons'
 import { RippleButton } from '@/components/ripple-button'
 import { format, isWithinInterval, startOfDay, endOfDay, parseISO } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
@@ -301,12 +301,11 @@ export default function TransactionsPage() {
             <div className="transaction-filter mt-6 rounded-xl border border-border bg-card p-4 sm:p-6">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-foreground">Filtrar extrato</h3>
-                <span className="text-xs text-muted-foreground">A lista responde aos filtros abaixo</span>
               </div>
               {/* Primeira linha: Filtros principais */}
               <div className="flex flex-col gap-4">
                 {/* Linha 1: Período e Exportação */}
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div className="transaction-period-row flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                   {/* Filtro de Período */}
                   <div className="relative min-w-0">
                     <span className="mb-2 block text-xs font-medium text-muted-foreground">Período</span>
@@ -362,7 +361,7 @@ export default function TransactionsPage() {
                   </div>
 
                   {/* Botões de Exportação */}
-                  <div className="flex items-center gap-2 flex-shrink-0">
+                  <div className="transaction-export flex items-center gap-2 flex-shrink-0">
                     <RippleButton
                       onClick={handleExportExcel}
                       className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md border border-border px-4 py-2 hover:bg-foreground/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-initial"
@@ -374,7 +373,7 @@ export default function TransactionsPage() {
                 </div>
 
                 {/* Linha 2: Status e Tipo */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="transaction-selects grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {/* Filtro de Status */}
                   <div className="flex-1 min-w-0">
                     <span className="mb-2 block text-xs font-medium text-muted-foreground">Status</span>
@@ -508,11 +507,11 @@ export default function TransactionsPage() {
                               setSelectedTransactionType(transaction.transactionType)
                               setDetailsModalOpen(true)
                             }}
-                            className="flex w-full flex-col gap-3 px-5 py-5 text-left hover:bg-foreground/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+                            className="transaction-mobile-row flex w-full flex-col gap-3 px-5 py-5 text-left hover:bg-foreground/5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
                             aria-label={`Ver detalhes: ${transaction.description}, ${dateLabel}`}
                           >
                             <span className="flex w-full items-start justify-between gap-3">
-                              <span className="min-w-0 break-words text-sm font-semibold text-foreground">{transaction.description}</span>
+                              <span className="flex min-w-0 items-center gap-3"><span className={`transaction-direction-icon ${transaction.type === 'income' ? 'is-income' : 'is-expense'}`}><FontAwesomeIcon icon={transaction.type === 'income' ? faArrowDown : faArrowUp} aria-hidden="true" /></span><span className="min-w-0 break-words text-sm font-semibold text-foreground">{transaction.description}</span></span>
                               <span className={`shrink-0 text-sm font-semibold tabular-nums ${transaction.type === 'income' ? 'text-emerald-400' : 'text-foreground'}`}>
                                 {transaction.type === 'income' ? '+' : '-'}{money.format(Math.abs(transaction.amount) / 100)}
                               </span>
