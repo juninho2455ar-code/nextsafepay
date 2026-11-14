@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { UserPixPolicy } from './UserPixPolicy'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faSearch, faLock, faUnlock, faEye, faSpinner, faArrowLeft, faWallet, faCoins,
@@ -285,6 +286,8 @@ export function UsuariosSection() {
               </div>
             </div>
           </div>
+
+          <UserPixPolicy key={selectedUser.id} userId={selectedUser.id} />
 
           {/* API & Webhook */}
           <div className="p-6 rounded-xl bg-foreground/5 border border-foreground/10">

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Download, ReceiptText } from 'lucide-react'
 import { addDays, differenceInCalendarDays, format, startOfDay, startOfMonth, subDays } from 'date-fns'
@@ -39,7 +38,7 @@ function summarize(payments: Payment[], start: Date, end: Date) {
 }
 
 export function DashboardPerformance() {
-  const { payments: recent } = useWallet()
+  const { payments: recent, balance, loading: walletLoading } = useWallet()
   const { showBalance } = useBalanceVisibility()
   const [period, setPeriod] = useState<Period>('week')
   const [payments, setPayments] = useState<Payment[] | null>(null)
@@ -161,30 +160,20 @@ export function DashboardPerformance() {
       </div> : <div className="dash-empty">{loading ? 'Carregando volume…' : 'Valores ocultos'}</div>}
     </section>
     <div className="home-breakdown">
-      <div className="dash-card-stack">
-        <section className="dash-panel">
-          <h2>Por método</h2>
-          <div className="home-method-bar" data-paid={current.paid.length > 0} />
-          <dl>
-            <div className="dash-data-row"><dt><span className="text-foreground">Pix</span><small className="block">{current.paid.length ? '100%' : '0,0%'} · {current.paid.length} vendas</small></dt><dd>{loading ? '…' : money(current.volume)}</dd></div>
-            <div className="dash-data-row"><dt>Pix gerados que foram pagos</dt><dd>{loading ? '…' : percent.format(current.approval)}</dd></div>
-          </dl>
-        </section>
-        <section className="dash-panel">
-          <div className="dash-panel-heading"><h2>Recebíveis Pix</h2><Link href="/dashboard/financeiro">Ver financeiro →</Link></div>
-          <div className="dash-empty"><ReceiptText size={20} /><p>Consulte os valores a receber</p><Link href="/dashboard/transactions?category=payment">Ver cobranças</Link></div>
-        </section>
-      </div>
       <section className="dash-panel">
-        <div className="dash-panel-heading"><h2>Vendas por região</h2><span className="dash-caption">{periods.find(item => item.id === period)?.label}</span></div>
-        <figure className="home-region-map">
-          <Image src="/dashboard/brazil.svg" alt="Mapa do Brasil dividido por estado" width={613} height={639} unoptimized />
-        </figure>
-        <div className="dash-empty">
-          <p>{loading ? 'Carregando vendas…' : current.paid.length ? 'Região indisponível' : 'Sem vendas no período'}</p>
-          <small>A carteira ainda não disponibiliza a localização dos pagamentos Pix.</small>
-          <a className="text-muted-foreground" href="https://mapsvg.com/maps/brazil" target="_blank" rel="noreferrer">Mapa por MapSVG · CC BY 4.0</a>
+        <h2>Cobranças Pix</h2>
+        <dl className="mt-2">
+          <div className="dash-data-row"><dt>Pagamentos recebidos</dt><dd>{loading ? '…' : current.paid.length}</dd></div>
+          <div className="dash-data-row"><dt>Volume aprovado</dt><dd>{loading ? '…' : money(current.volume)}</dd></div>
+        </dl>
+      </section>
+      <section className="dash-panel">
+        <div className="dash-panel-heading"><h2>A receber</h2><Link href="/dashboard/financeiro">Ver financeiro</Link></div>
+        <div className="mt-4 flex items-center gap-3">
+          <ReceiptText size={20} className="text-muted-foreground" />
+          <strong className="text-lg tabular-nums">{walletLoading ? '…' : !showBalance ? '••••••' : balance ? money(balance.balance.pendingPayments) : '—'}</strong>
         </div>
+        <p className="dash-caption">Cobranças aguardando pagamento</p>
       </section>
     </div>
   </section>

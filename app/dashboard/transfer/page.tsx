@@ -1,5 +1,7 @@
 'use client'
 
+import { useWallet } from '@/components/providers/wallet-provider'
+
 import { useSearchParams } from 'next/navigation'
 
 import { useState, useEffect, useRef } from 'react'
@@ -22,7 +24,9 @@ import { getOperationLimits, DEFAULT_LIMITS, formatBRL, type OperationLimits } f
 import { getCommercialFeeCents, useCommercialFeeTiers } from '@/lib/commercial-fees'
 
 export default function TransferPage() {
-  useCommercialFeeTiers()
+  const { balance: feeBalance } = useWallet()
+  const publicTiers = useCommercialFeeTiers()
+  const feeTiers = feeBalance?.commercialFees ?? publicTiers
   const [withdrawalPin, setWithdrawalPin] = useState('')
   const [pinModalOpen, setPinModalOpen] = useState(false)
   const { user } = useAuth() // Usar useAuth para manter estado do usuário sincronizado
@@ -75,7 +79,7 @@ export default function TransferPage() {
 
   // Valor digitado fora dos limites definidos no painel admin (em centavos)
   const amountCents = Math.round(parseAmount(amount) * 100)
-  const transactionFee = getCommercialFeeCents('withdrawal', amountCents)
+  const transactionFee = getCommercialFeeCents('withdrawal', amountCents, feeTiers)
   const debitCents = amountCents + (transferType === 'pix' && coverFee ? (transactionFee ?? 0) : 0)
   const hasMultipleSources = sourceBalances.misticpay > 0 && sourceBalances.nakenpay > 0
   const sourceUnavailable = transferType === 'pix' && (

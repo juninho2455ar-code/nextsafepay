@@ -1,41 +1,100 @@
 'use client'
-import { useEffect, useState } from 'react'
+
+import { useEffect, useState, type FormEvent } from 'react'
 import { apiGet, apiPut } from '@/lib/api'
+import { refreshCommercialFees, type CommercialTiers, type PixOperation } from '@/lib/commercial-fees'
 import { ProvedorasSection } from './ProvedorasSection'
-import { DEFAULT_COMMERCIAL_TIERS, type CommercialTiers, getCommercialFeeCents, refreshCommercialFees } from '@/lib/commercial-fees'
-const box='admin-surface'
-const input='admin-input mt-2'
-const money=(v:number)=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
-export function TaxasSection(){
- const [tiers,setTiers]=useState<CommercialTiers>(DEFAULT_COMMERCIAL_TIERS)
- const [loading,setLoading]=useState(true)
- const [saving,setSaving]=useState(false)
- const [message,setMessage]=useState('')
- const [error,setError]=useState('')
- useEffect(()=>{let active=true;apiGet<{data:{tiers:CommercialTiers}}>('/v1/admin/fees').then(r=>{if(active)setTiers(r.data.tiers)}).catch(e=>{if(active)setError(e.message||'Não foi possível carregar tarifas')}).finally(()=>{if(active)setLoading(false)});return ()=>{active=false}},[])
- function edit(range:'above20'|'below20',kind:'receipt'|'withdrawal',field:'fixedCents'|'basisPoints',amount:number){
-  setTiers(old=>({...old,[range]:{...old[range],[kind]:{...old[range][kind],[field]:Math.round(amount*(field==='fixedCents'?100:100))}}}))
- }
- async function save(e:React.FormEvent){e.preventDefault();setSaving(true);setMessage('');setError('');try{
-  const resp=await apiPut<{message?:string}>('/v1/admin/fees',{tiers});
-  await refreshCommercialFees(true).catch(()=>{})
-  setMessage(resp.message||'Tarifas comerciais atualizadas.')
- }catch(e:any){setError(e.message||'Não foi possível salvar as tarifas')}finally{setSaving(false)}}
- return <div className="mx-auto max-w-6xl space-y-7">
-  <div><h2 className="text-xl font-bold">Tarifas comerciais Pix</h2><p className="mt-2 text-sm text-muted-foreground">Edite as cobranças realizadas aos clientes. Valores em reais e percentual. A API aplica as alterações às novas operações, sem modificar taxas históricas.</p></div>
-  <form onSubmit={save} className={`${box} space-y-5`}>
-   <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">Configuração comercial</h3><span className="text-xs text-muted-foreground">Exatamente R$ 20,00 permanece indefinido; nenhuma cobrança ocorre nessa faixa</span></div>
-   {loading?<p role="status" className="text-sm">Consultando as tarifas...</p>:(['above20','below20'] as const).map(range=><fieldset key={range} className="space-y-3 rounded-xl border border-[#4c4c4c] bg-[#1a1a1a] p-4"><legend className="px-2 font-semibold">{range==='above20'?'Acima de R$ 20,00':'Abaixo de R$ 20,00'}</legend>
-    <div className="grid gap-4 sm:grid-cols-2">{(['receipt','withdrawal'] as const).map(kind=><div key={kind} className="rounded-xl border border-[#424242] bg-[#171717] p-4 space-y-3"><h4 className="font-medium">{kind==='receipt'?'Recebimento Pix':'Saque Pix'}</h4>
-     <label className="block text-sm">Parcela fixa (R$)<input className={input} type="number" min="0" max="1000" step="0.01" required value={tiers[range][kind].fixedCents/100} onChange={e=>edit(range,kind,'fixedCents',Number(e.target.value))}/></label>
-     <label className="block text-sm">Percentual (%)<input className={input} type="number" min="0" max="100" step="0.01" required value={tiers[range][kind].basisPoints/100} onChange={e=>edit(range,kind,'basisPoints',Number(e.target.value))}/></label>
-     <p className="text-xs text-muted-foreground">Exemplo em {range==='above20'?'R$ 100,00':'R$ 12,00'}: <strong className="text-foreground">{money(getCommercialFeeCents(kind,range==='above20'?10000:1200,tiers)??0)}</strong></p>
-    </div>)}</div>
-   </fieldset>)}
-   {error&&<p role="alert" className="rounded-lg bg-red-500/10 p-3 text-sm text-red-500">{error}</p>}
-   {message&&<p role="status" className="rounded-lg border border-foreground/10 p-3 text-sm">{message}</p>}
-   <div className="flex flex-wrap items-center justify-between gap-3"><p className="max-w-xl text-xs text-muted-foreground">As taxas das provedoras são custos internos distintos. Altere-as apenas na seção abaixo, sem repassá-las automaticamente ao cliente.</p><button type="submit" disabled={loading||saving} className="admin-btn admin-btn-primary">{saving?'Salvando...':'Salvar tarifas comerciais'}</button></div>
-  </form>
-  <div><h2 className="mb-4 text-xl font-bold">Roteamento e custos das provedoras</h2><ProvedorasSection /></div>
- </div>
+
+type FeeReply = { success: boolean; data: { tiers: CommercialTiers; receiptDescription: string; withdrawalDescription: string; exactly20: string }; message?: string }
+const feeEndpoint = '/v1/admin/fees'
+const labels = { receipt: 'Recebimento Pix', withdrawal: 'Saque Pix' }
+
+function fixedInput(tiers: CommercialTiers, kind: PixOperation) {
+  const low = tiers.below20[kind]
+  const high = tiers.above20[kind]
+  return low.basisPoints === 0 && high.basisPoints === 0 && low.fixedCents === high.fixedCents
+    ? (low.fixedCents / 100).toFixed(2) : ''
+}
+
+export function TaxasSection() {
+  const [live, setLive] = useState<FeeReply['data']>()
+  const [receipt, setReceipt] = useState('')
+  const [withdrawal, setWithdrawal] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [status, setStatus] = useState('')
+  const [error, setError] = useState('')
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    apiGet<FeeReply>(feeEndpoint).then(reply => {
+      if (!active) return
+      if (!reply.success || !reply.data?.tiers) throw new Error('O servidor não retornou as tarifas.')
+      setLive(reply.data)
+      setReceipt(fixedInput(reply.data.tiers, 'receipt'))
+      setWithdrawal(fixedInput(reply.data.tiers, 'withdrawal'))
+    }).catch(reason => {
+      if (active) setError(reason instanceof Error ? reason.message : 'Não foi possível carregar as tarifas.')
+    }).finally(() => { if (active) setLoading(false) })
+    return () => { active = false }
+  }, [attempt])
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!live || saving) return
+    const receiptCents = Math.round(Number(receipt) * 100)
+    const withdrawalCents = Math.round(Number(withdrawal) * 100)
+    if (!receipt || !withdrawal || ![receiptCents, withdrawalCents].every(n => Number.isSafeInteger(n) && n >= 0 && n <= 100000)) {
+      setError('Informe as duas tarifas entre R$ 0,00 e R$ 1.000,00.')
+      return
+    }
+    const flat = { receipt: { fixedCents: receiptCents, basisPoints: 0 }, withdrawal: { fixedCents: withdrawalCents, basisPoints: 0 } }
+    setSaving(true)
+    setError('')
+    setStatus('')
+    try {
+      const reply = await apiPut<FeeReply>(feeEndpoint, { tiers: { above20: flat, below20: flat } })
+      if (!reply.success || !reply.data?.tiers) throw new Error('O servidor não confirmou a gravação.')
+      setLive(reply.data)
+      setReceipt(fixedInput(reply.data.tiers, 'receipt'))
+      setWithdrawal(fixedInput(reply.data.tiers, 'withdrawal'))
+      void refreshCommercialFees(true).catch(() => {})
+      setStatus('Tarifas gravadas no servidor.')
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Não foi possível salvar as tarifas.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return <div className="mx-auto max-w-6xl space-y-7">
+    <div><h2 className="text-xl font-bold">Tarifas comerciais Pix</h2><p className="admin-note mt-2">Taxas padrão para novas cobranças e novos saques. Configure exceções em Usuários.</p></div>
+    <form onSubmit={save} className="admin-surface space-y-4">
+      <h3 className="text-lg font-semibold">Taxas padrão</h3>
+      {loading && <p role="status">Consultando o servidor…</p>}
+      {live && <>
+        <dl className="grid gap-3 sm:grid-cols-2">
+          <div><dt className="admin-note">Recebimento vigente</dt><dd>{live.receiptDescription}</dd></div>
+          <div><dt className="admin-note">Saque vigente</dt><dd>{live.withdrawalDescription}</dd></div>
+        </dl>
+        {live.exactly20 === 'indefinido' && <p className="admin-note">O servidor em produção usa a versão antiga e ainda rejeita operações de exatamente R$ 20,00.</p>}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {([['receipt', receipt, setReceipt], ['withdrawal', withdrawal, setWithdrawal]] as const).map(([kind, value, setValue]) =>
+            <label key={kind} className="admin-label">{labels[kind]} (R$)
+              <input className="admin-input mt-2" type="number" inputMode="decimal" required min="0" max="1000" step="0.01" value={value} onChange={event => setValue(event.target.value)} />
+            </label>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" disabled={saving} className="admin-btn" onClick={() => { setReceipt('0.65'); setWithdrawal('0.65') }}>Preencher R$ 0,65 em ambas</button>
+          <button disabled={saving} className="admin-btn admin-btn-primary" type="submit">{saving ? 'Salvando…' : 'Salvar no servidor'}</button>
+        </div>
+      </>}
+      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+      {error && !live && <button type="button" className="admin-btn" onClick={() => { setLoading(true); setError(''); setAttempt(n => n + 1) }}>Tentar novamente</button>}
+      {status && <p role="status" className="text-sm text-emerald-400">{status}</p>}
+    </form>
+    <div><h2 className="mb-4 text-xl font-bold">Roteamento e custos das provedoras</h2><ProvedorasSection /></div>
+  </div>
 }
