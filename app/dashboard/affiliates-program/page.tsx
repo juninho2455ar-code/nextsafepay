@@ -117,14 +117,14 @@ export default function AffiliatesPage() {
                 <div className="h-64 animate-pulse rounded-2xl bg-white/5" />
               </div>
             ) : loadError ? (
-              <section className="rounded-2xl border border-white/10 bg-[#14171a] p-7" aria-labelledby="affiliate-error-title">
+              <section className="rounded-2xl border border-white/10 bg-[#171717] p-7" aria-labelledby="affiliate-error-title">
                 <h2 id="affiliate-error-title" className="text-lg font-semibold">Não foi possível carregar o programa</h2>
                 <p className="mt-2 text-sm text-muted-foreground">Tente consultar seus dados novamente.</p>
                 <button type="button" onClick={() => void fetchAffiliateData()} className="mt-5 min-h-11 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Tentar novamente</button>
               </section>
             ) : !isAffiliate ? (
               <>
-                <section className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#141b20] lg:grid-cols-[1.35fr_0.8fr]" aria-labelledby="affiliate-join-title">
+                <section className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#1a1a1a] lg:grid-cols-[1.35fr_0.8fr]" aria-labelledby="affiliate-join-title">
                   <div className="p-7 sm:p-9 lg:p-11">
                     <h2 id="affiliate-join-title" className="max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Seu convite começa com um link</h2>
                     <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground">Ative sua participação para criar o código de indicação e compartilhar o link gerado para sua conta.</p>
@@ -145,7 +145,7 @@ export default function AffiliatesPage() {
             ) : (
               <>
                 <section className="grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(250px,0.7fr)]" aria-labelledby="affiliate-link-title">
-                  <div className="rounded-2xl border border-white/10 bg-[#141b20] p-6 sm:p-8">
+                  <div className="rounded-2xl border border-white/10 bg-[#1a1a1a] p-6 sm:p-8">
                     <div className="flex items-center gap-3 text-primary"><Link2 size={20} aria-hidden="true" /><h2 id="affiliate-link-title" className="text-lg font-semibold text-foreground">Seu link de convite</h2></div>
                     <p className="mt-2 text-sm text-muted-foreground">Compartilhe este endereço para identificar suas indicações.</p>
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -157,7 +157,7 @@ export default function AffiliatesPage() {
                       </button>
                     </div>
                   </div>
-                  <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#14171a] p-6 sm:p-8">
+                  <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#171717] p-6 sm:p-8">
                     <p className="text-sm text-muted-foreground">Indicações registradas</p>
                     <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl">{typeof referrals === 'number' ? referrals.toLocaleString('pt-BR') : '—'}</p>
                     <p className="mt-3 text-xs leading-5 text-muted-foreground">{referrals === 0 ? 'Compartilhe seu link para começar.' : 'Total registrado para o seu código.'}</p>
@@ -166,14 +166,14 @@ export default function AffiliatesPage() {
 
                 <section aria-labelledby="affiliate-results-title">
                   <h2 id="affiliate-results-title" className="mb-5 text-xl font-semibold tracking-tight">Resultados do programa</h2>
-                  <dl className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#14171a] sm:grid-cols-3">
+                  <dl className="grid overflow-hidden rounded-2xl border border-white/10 bg-[#171717] sm:grid-cols-3">
                     <div className="border-b border-white/10 p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"><dt className="text-sm text-muted-foreground">Ganhos acumulados</dt><dd className="mt-3 break-words text-2xl font-semibold tabular-nums">{typeof earnings === 'number' ? currency(earnings) : '—'}</dd></div>
                     <div className="border-b border-white/10 p-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"><dt className="text-sm text-muted-foreground">Cliques no link</dt><dd className="mt-3 text-2xl font-semibold tabular-nums">{typeof clicks === 'number' ? clicks.toLocaleString('pt-BR') : '—'}</dd></div>
                     <div className="p-6"><dt className="text-sm text-muted-foreground">Comissão por transação</dt><dd className="mt-3 text-2xl font-semibold tabular-nums">{affiliateData?.commissionRateInReais || (typeof affiliateData?.commissionRate === 'number' ? currency(affiliateData.commissionRate) : '—')}</dd></div>
                   </dl>
                 </section>
 
-                <section className="rounded-2xl border border-white/10 bg-[#14171a] p-6 sm:p-8" aria-labelledby="affiliate-code-title">
+                <section className="rounded-2xl border border-white/10 bg-[#171717] p-6 sm:p-8" aria-labelledby="affiliate-code-title">
                   <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-end">
                     <div>
                       <h2 id="affiliate-code-title" className="text-lg font-semibold">Personalizar código</h2>

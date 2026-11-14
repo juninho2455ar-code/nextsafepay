@@ -29,7 +29,7 @@ export function DashboardTopbar({ onOpenSidebar }: DashboardTopbarProps) {
   const amount = (balance?.balance.total ?? 0) / 100
   const formatted = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
-  return <header data-dashboard-topbar className="sticky top-0 z-30 flex h-[62px] shrink-0 items-center justify-between border-b border-[#25242a] bg-[#0b0b0e] px-4 lg:px-8">
+  return <header data-dashboard-topbar className="sticky top-0 z-30 flex h-[62px] shrink-0 items-center justify-between border-b border-[#252525] bg-[#0c0c0c] px-4 lg:px-8">
     <div className="flex min-w-0 items-center gap-3">
       <button type="button" onClick={onOpenSidebar} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white lg:hidden" aria-label="Abrir menu"><Menu size={22} /></button>
       <span className="truncate text-[14px] font-semibold text-[#f5f5f7]">{title}</span>

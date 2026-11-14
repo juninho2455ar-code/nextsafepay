@@ -76,7 +76,7 @@ export default function GoalsPage() {
           <div className="mx-auto max-w-6xl space-y-8 p-5 pb-16 sm:p-8 lg:space-y-10 lg:p-10">
             <DashboardHeader />
 
-            <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#141b20]" aria-labelledby="goals-progress-title">
+            <section className="overflow-hidden rounded-2xl border border-white/10 bg-[#1a1a1a]" aria-labelledby="goals-progress-title">
               <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(230px,0.7fr)]">
                 <div className="p-6 sm:p-8 lg:p-10">
                   <h2 id="goals-progress-title" className="text-xl font-semibold tracking-tight sm:text-2xl">Seu próximo marco</h2>
@@ -118,7 +118,7 @@ export default function GoalsPage() {
                 </div>
                 {totalReceived !== null && <p className="text-sm tabular-nums text-muted-foreground">{rewards.filter((reward) => current >= reward.value).length} de {rewards.length} alcançados</p>}
               </div>
-              <ol className="overflow-hidden rounded-2xl border border-white/10 bg-[#14171a]">
+              <ol className="overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
                 {rewards.map((reward, index) => {
                   const unlocked = totalReceived !== null && current >= reward.value
                   const upcoming = totalReceived !== null && !completed && index === nextIndex
@@ -136,7 +136,7 @@ export default function GoalsPage() {
               </ol>
             </section>
 
-            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#14171a] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7" aria-labelledby="goal-support-title">
+            <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#171717] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7" aria-labelledby="goal-support-title">
               <div>
                 <h2 id="goal-support-title" className="text-base font-semibold">Já alcançou um marco?</h2>
                 <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">Fale com o suporte para consultar a disponibilidade e a solicitação do prêmio correspondente.</p>

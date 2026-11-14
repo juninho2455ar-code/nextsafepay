@@ -63,12 +63,12 @@ function AdminContent() {
   const entries=useMemo(()=>groups.flatMap(group=>group.entries),[])
   const current=entries.find(e=>e.id===section)||entries[0]
   const navigate=(next:Section)=>{setSection(next);setSidebar(false);window.scrollTo({top:0,behavior:'auto'})}
-  if(loading) return <div className="flex min-h-screen items-center justify-center bg-[#090f15] text-[#cee6f4]"><RefreshCw className="mr-3 h-5 w-5 animate-spin"/>Verificando acesso administrativo...</div>
-  if(!isAdmin||!user?.admin) return <div className="flex min-h-screen items-center justify-center bg-[#090f15] text-white">Acesso restrito a administradores.</div>
+  if(loading) return <div className="flex min-h-screen items-center justify-center bg-[#0e0e0e] text-[#eeeeee]"><RefreshCw className="mr-3 h-5 w-5 animate-spin"/>Verificando acesso administrativo...</div>
+  if(!isAdmin||!user?.admin) return <div className="flex min-h-screen items-center justify-center bg-[#0e0e0e] text-white">Acesso restrito a administradores.</div>
   return <div className="admin-workspace">
     {sidebar&&<button onClick={()=>setSidebar(false)} aria-label="Fechar menu" className="fixed inset-0 z-50 bg-black/70 lg:hidden"/>}
     <aside className="admin-sidebar" data-open={sidebar} aria-label="Menu administrativo">
-      <div className="admin-brand"><div className="admin-brand-mark"><ShieldCheck size={22}/></div><div className="min-w-0 flex-1"><p className="text-base font-extrabold tracking-tight">NextSafePay</p><p className="text-[11px] font-semibold text-[#7ea8bb]">CENTRAL ADMINISTRATIVA</p></div><button aria-label="Fechar navegação" className="lg:hidden" onClick={()=>setSidebar(false)}><X size={19}/></button></div>
+      <div className="admin-brand"><div className="admin-brand-mark"><ShieldCheck size={22}/></div><div className="min-w-0 flex-1"><p className="text-base font-extrabold tracking-tight">NextSafePay</p><p className="text-[11px] font-semibold text-[#b2b2b2]">CENTRAL ADMINISTRATIVA</p></div><button aria-label="Fechar navegação" className="lg:hidden" onClick={()=>setSidebar(false)}><X size={19}/></button></div>
       <nav className="admin-navigation">
        {groups.map(group=><div key={group.title}><p className="admin-nav-group">{group.title}</p>{group.entries.map(e=><button key={e.id} type="button" className="admin-nav-item" data-active={section===e.id} aria-current={section===e.id?'page':undefined} onClick={()=>navigate(e.id)}><e.icon size={18} strokeWidth={1.8}/><span className="flex-1">{e.label}</span>{section===e.id&&<span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sky-400"/>}</button>)}</div>)}
       </nav>
@@ -76,7 +76,7 @@ function AdminContent() {
     </aside>
     <div className="admin-main">
       <header className="admin-topbar"><div className="flex min-w-0 items-center gap-3"><button aria-label="Abrir menu de administração" className="admin-btn lg:hidden" onClick={()=>setSidebar(true)}><Menu size={19}/></button><div className="min-w-0"><div className="admin-eyebrow">ADMINISTRAÇÃO / {groups.find(g=>g.entries.some(e=>e.id===section))?.title}</div><h1 className="admin-heading truncate">{current.label}</h1></div></div><div className="flex items-center gap-3"><span className="hidden rounded-full border border-[#254b40] bg-[#122b24] px-3 py-1.5 text-xs font-bold text-[#81dcb7] sm:inline-flex">Acesso de administrador</span><Link href="/dashboard" className="admin-btn" aria-label="Ir à dashboard"><ArrowLeft size={15}/><span className="hidden sm:inline">Dashboard</span></Link></div></header>
-      <main className="admin-content" id="admin-main"><div className="admin-intro"><div><p className="admin-eyebrow text-[#6cc9f4]">PAINEL DE CONTROLE</p><h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-[29px]">{current.label}</h2><p>{current.description}. Dados consultados diretamente da plataforma; alterações sensíveis são auditadas.</p><div className="admin-shortcuts">{shortcuts.filter(s=>s!==section).slice(0,3).map(id=>{const entry=entries.find(e=>e.id===id)!;return <button type="button" key={id} onClick={()=>navigate(id)}>{entry.label} <ArrowRight className="ml-1 inline" size={12}/></button>})}</div></div><div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-[22px] border border-[#325875] bg-[#173447] text-[#75caff] sm:flex"><current.icon size={34} strokeWidth={1.5}/></div></div>
+      <main className="admin-content" id="admin-main"><div className="admin-intro"><div><p className="admin-eyebrow text-[#cacaca]">PAINEL DE CONTROLE</p><h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-[29px]">{current.label}</h2><p>{current.description}. Dados consultados diretamente da plataforma; alterações sensíveis são auditadas.</p><div className="admin-shortcuts">{shortcuts.filter(s=>s!==section).slice(0,3).map(id=>{const entry=entries.find(e=>e.id===id)!;return <button type="button" key={id} onClick={()=>navigate(id)}>{entry.label} <ArrowRight className="ml-1 inline" size={12}/></button>})}</div></div><div className="hidden h-20 w-20 shrink-0 items-center justify-center rounded-[22px] border border-[#5c5c5c] bg-[#393939] text-[#cecece] sm:flex"><current.icon size={34} strokeWidth={1.5}/></div></div>
       {section==='overview'&&<StatsSection/>}
       {(['financeiro','pagamentos','extrato-taxas','alertas'] as Section[]).includes(section)&&<FinanceiroSection key={section} initialView={section}/>}
       {section==='carteiras'&&<CarteirasSection/>}
@@ -97,4 +97,4 @@ function AdminContent() {
     </div>
   </div>
 }
-export default function AdminPage(){return <Suspense fallback={<div className="min-h-screen bg-[#090f15]"/>}><AdminContent/></Suspense>}
+export default function AdminPage(){return <Suspense fallback={<div className="min-h-screen bg-[#0e0e0e]"/>}><AdminContent/></Suspense>}
