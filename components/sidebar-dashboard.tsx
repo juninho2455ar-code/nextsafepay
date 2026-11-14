@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import {
   ArrowLeftRight, BadgeHelp, ChartColumnIncreasing, ChevronLeft,
-  ChevronRight, Code2, Gift, House, LogOut,
+  ChevronRight, Code2, Gift, House, LogOut, Link2,
   ReceiptText, ShieldCheck, Target, UserRound,
   UsersRound, Wallet, X, Bot,
 } from 'lucide-react'
@@ -32,6 +32,7 @@ const sections = [
     title: 'Vendas',
     items: [
       { label: 'Gerar Pix', href: '/dashboard/deposit', icon: Wallet },
+      { label: 'Links de Pagamento', href: '/dashboard/links-pagamento', icon: Link2 },
       { label: 'Gateway e API', href: '/dashboard/credentials', icon: Code2 },
       { label: 'Assistentes IA', href: '/dashboard/ai', icon: Bot },
     ],

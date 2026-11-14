@@ -314,6 +314,94 @@ export async function createWithdraw(data: CreateWithdrawData): Promise<CreateWi
 }
 
 /**
+ * Links de pagamento (cobrança reutilizável por slug público)
+ */
+export interface PaymentLink {
+  id: string;
+  slug: string;
+  name: string;
+  value: number; // em centavos
+  status: 'ACTIVE' | 'PAUSED' | 'EXPIRED';
+  methods: Array<'PIX' | 'CARD' | 'BOLETO'>;
+  revenue: number; // em centavos, soma de pagamentos aprovados
+  paymentsCount: number;
+  description?: string;
+  createdAt: string;
+}
+
+export interface PaymentLinkListResponse {
+  success: boolean;
+  data: {
+    links: PaymentLink[];
+    totals: { count: number; active: number; revenue: number };
+  };
+}
+
+export interface CreatePaymentLinkData {
+  name: string;
+  slug: string;
+  value: number | string;
+  description?: string;
+  methods?: Array<'PIX' | 'CARD' | 'BOLETO'>;
+}
+
+export interface CreatePaymentLinkResponse {
+  success: boolean;
+  message: string;
+  data: PaymentLink;
+}
+
+/**
+ * Listar links de pagamento do usuário
+ */
+export async function listPaymentLinks(params?: { status?: string; search?: string }): Promise<PaymentLinkListResponse> {
+  const queryParams = new URLSearchParams();
+  if (params?.status && params.status !== 'all') queryParams.append('status', params.status);
+  if (params?.search) queryParams.append('search', params.search);
+  const query = queryParams.toString();
+  return apiGet(`/v1/payment-links${query ? `?${query}` : ''}`);
+}
+
+/**
+ * Criar um novo link de pagamento
+ */
+export async function createPaymentLink(data: CreatePaymentLinkData): Promise<CreatePaymentLinkResponse> {
+  return apiPost('/v1/payment-links/create', data);
+}
+
+/**
+ * Pausar, reativar ou excluir um link de pagamento
+ */
+export async function updatePaymentLinkStatus(id: string, status: 'ACTIVE' | 'PAUSED'): Promise<{ success: boolean }> {
+  return apiPut(`/v1/payment-links/${id}`, { status });
+}
+
+export async function deletePaymentLink(id: string): Promise<{ success: boolean }> {
+  return apiDelete(`/v1/payment-links/${id}`);
+}
+
+/**
+ * Buscar link de pagamento público pelo slug (usado na página de checkout)
+ */
+export async function getPaymentLinkBySlug(slug: string): Promise<{ success: boolean; data?: PaymentLink & { merchantName: string }; error?: string }> {
+  return apiGet(`/v1/payment-links/public/${slug}`);
+}
+
+/**
+ * Gerar a cobrança PIX (QR code + copia e cola) para um link público, sem exigir login
+ */
+export async function createPaymentLinkCharge(slug: string, payer?: { name?: string; document?: string; email?: string }): Promise<CreatePaymentResponse> {
+  return apiPost(`/v1/payment-links/public/${slug}/charge`, payer);
+}
+
+/**
+ * Consultar status de uma cobrança pública gerada a partir de um link (para polling no checkout)
+ */
+export async function getPaymentLinkChargeStatus(slug: string, paymentId: string): Promise<{ success: boolean; data: { status: string } }> {
+  return apiGet(`/v1/payment-links/public/${slug}/status/${paymentId}`);
+}
+
+/**
  * Dados para transferência interna
  */
 export interface InternalTransferData {
