@@ -13,6 +13,7 @@ export default function AiPage() {
   const [sidebar, setSidebar] = useState(false)
   const [data, setData] = useState<AiOverview | null>(null)
   const [loading, setLoading] = useState(true)
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [tab, setTab] = useState('connections')
@@ -28,7 +29,7 @@ export default function AiPage() {
   const [code, setCode] = useState('')
   const [copied, setCopied] = useState('')
   const load = useCallback(async () => {
-    try { setData(await apiGet<AiOverview>('/v1/ai')); setError('') }
+    try { setData(await apiGet<AiOverview>('/v1/ai')); setError(''); setLastUpdated(new Date()) }
     catch (e) { setError(e instanceof Error ? e.message : 'Não foi possível carregar. Tente novamente.') }
     finally { setLoading(false) }
   }, [])
@@ -62,7 +63,8 @@ export default function AiPage() {
               <button className="ai-btn ai-btn-primary" disabled={busy || !scopes.length || !name.trim()}><KeyRound size={16}/>{busy ? 'Criando…' : 'Criar token de acesso'}</button>
             </form>}
           </details><button className="ai-btn ai-revoke" onClick={() => { setForm(false); setToken('') }}>Fechar</button></section>}
-          <div className="ai-tabs" role="group" aria-label="Integrações com IA">{[['connections', `Conexões (${active.length})`], ['approvals', `Aprovações (${pending.length})`], ['activity', 'Atividade']].map(([id, label]) => <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}<button aria-label="Atualizar conexões" disabled={busy} onClick={() => void run(load)}><RefreshCw size={16}/></button></div>
+          <dl className="ai-metrics" aria-label="Resumo das integrações"><div><dt>Conexões ativas</dt><dd>{active.length}</dd></div><div><dt>Aprovações pendentes</dt><dd>{pending.length}</dd></div><div><dt>Solicitações registradas</dt><dd>{data.actions.length}</dd></div></dl>
+          <div className="ai-tabs" role="group" aria-label="Integrações com IA">{[['connections', `Conexões (${active.length})`], ['approvals', `Aprovações (${pending.length})`], ['activity', 'Atividade']].map(([id, label]) => <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>{label}</button>)}<button className="ai-refresh" aria-label="Atualizar conexões" disabled={busy} onClick={() => void run(load)}><RefreshCw size={16} className={busy ? 'animate-spin' : ''}/><span>{busy ? 'Atualizando…' : 'Atualizar'}</span></button></div>{lastUpdated && <p className="ai-update-time" role="status">Atualizado às {lastUpdated.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</p>}
           <div className="ai-grid"><section id="ai-content" aria-label="Conteúdo da seção selecionada">
             {tab === 'connections' && (data.grants.length ? data.grants.map(g => {
               const live = !g.revokedAt && new Date(g.expiresAt) > new Date()

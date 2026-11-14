@@ -220,3 +220,34 @@
 [data-dashboard-shell] [data-dashboard] [class*="text-blue-"],
 [data-dashboard-shell] [data-dashboard] [class*="text-sky-"],
 [data-dashboard-shell] [data-dashboard] [class*="text-cyan-"]{color:#e0e0e0!important}
+
+/* Compact data, real zero state and app-level shortcuts on small screens. */
+.home-chart-zero{position:relative;display:flex;flex-direction:column;justify-content:end;min-height:112px;gap:3px;padding:0 0 5px;color:#dedede}
+.home-chart-zero svg{position:absolute;inset:0;width:100%;height:70px;pointer-events:none}
+.home-chart-zero svg path{stroke:#555;stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.home-chart-zero strong{font-size:13px;font-weight:600}
+.home-chart-zero span{font-size:12px;color:#a5a5a5}
+.dashboard-quick-nav{display:none}
+@media(max-width:767px){
+ [data-dashboard-shell] main[data-dashboard]{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ [data-dashboard-shell] .ai-page{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .dashboard-quick-nav{position:fixed;z-index:35;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 8px calc(6px + env(safe-area-inset-bottom));background:#0c0c0c;border-top:1px solid #303030;box-shadow:0 -10px 25px #0005}
+ .dashboard-quick-nav a{position:relative;display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:6px;color:#a6a6a6;font-size:10px;font-weight:560;text-decoration:none;white-space:nowrap}
+ .dashboard-quick-nav a[aria-current="page"]{color:#f3f3f3;background:#262626}
+ .dashboard-quick-nav a[aria-current="page"]::before{content:'';position:absolute;top:-5px;width:21px;height:2px;background:#ececec}
+ .dashboard-quick-nav a:focus-visible{outline:2px solid white;outline-offset:-2px}
+ [data-screen="home"] .home-activity .mb-7.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;padding:12px 0}
+ [data-screen="home"] .home-activity .mb-7.grid p:first-child{font-size:11px}
+ [data-screen="home"] .home-activity .mb-7.grid p:nth-child(2){font-size:17px}
+ [data-screen="home"] .home-overview > :last-child > div > :is(a,button){font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-screen="home"] .home-chart-figure polyline{stroke-dasharray:1100;stroke-dashoffset:1100;animation:chart-draw .85s .18s ease-out forwards}
+ @keyframes chart-draw{to{stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){[data-screen="home"] .home-chart-figure polyline{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+/* Profile tabs use a single quiet navigation row rather than large white pills. */
+[data-dashboard-shell] [data-dashboard] .settings-section-nav{display:flex;flex-wrap:nowrap;gap:20px;border-bottom:1px solid #2a2a2a;scrollbar-width:thin}
+[data-dashboard-shell] [data-dashboard] .settings-section-nav button{min-height:44px;padding:9px 2px;border:0;border-bottom:2px solid transparent;border-radius:0!important;background:transparent!important;color:#a9a9a9!important;white-space:nowrap;font-size:13px}
+[data-dashboard-shell] [data-dashboard] .settings-section-nav button[aria-pressed="true"]{border-bottom-color:#d8b08b;background:transparent!important;color:#f3f3f3!important}
+@media(max-width:680px){[data-dashboard-shell] [data-dashboard] .settings-section-nav{gap:18px;margin-top:22px;margin-bottom:18px;padding-bottom:0}[data-dashboard-shell] [data-dashboard] .settings-section-nav button{font-size:12px}}

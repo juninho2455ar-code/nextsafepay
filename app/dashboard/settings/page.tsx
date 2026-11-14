@@ -5,7 +5,7 @@ import { SidebarDashboard } from '@/components/sidebar-dashboard'
 import { DashboardTopbar } from '@/components/dashboard-topbar'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPhone, faEnvelope, faUser, faImage, faLock, faSpinner, faCheck, faArrowRight, faArrowLeft, faCalendar, faBell, faDownload, faShieldAlt, faCreditCard, faIdCard, faDesktop, faMobile, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faPhone, faEnvelope, faUser, faImage, faLock, faSpinner, faCheck, faArrowRight, faArrowLeft, faCalendar, faBell, faDownload, faShieldAlt, faIdCard, faDesktop, faMobile, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { RippleButton } from '@/components/ripple-button'
 import { useAuth } from '@/hooks/useAuth'
 import { changePhone, requestEmailChangeCode, changeEmail, changeName, changeAvatar, requestPasswordChangeCode, changePassword, getTrustedDevices, removeTrustedDevice, removeAllTrustedDevices, TrustedDevice, getSessions, revokeSession, revokeAllSessions, Session } from '@/lib/auth'
@@ -18,7 +18,6 @@ import { usePWA } from '@/hooks/usePWA'
 import { Checkbox } from '@/components/ui/checkbox'
 import { getSecurityStatus, enableTransferSecurity, requestDisableSecurityCode, disableTransferSecurity } from '@/lib/security'
 import { getUserData } from '@/lib/wallet'
-import { PlanSettings } from './PlanSettings'
 import { toastSuccess, toastError } from '@/lib/toast'
 import { WithdrawalPinSetup } from '@/components/withdrawal-pin-setup'
 
@@ -39,12 +38,12 @@ export default function SettingsPage() {
   const { isInstallable, isInstalled, install: installPWA } = usePWA()
 
   // Estado para controlar aba ativa
-  type SettingsTab = 'info' | 'plans' | 'security' | 'notifications'
+  type SettingsTab = 'info' | 'security' | 'notifications'
   const [activeTab, setActiveTab] = useState<SettingsTab>('info')
   // Permite que links já existentes abram diretamente uma aba existente.
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('tab')
-    if (requested === 'info' || requested === 'plans' || requested === 'security' || requested === 'notifications') {
+    if (requested === 'info' || requested === 'security' || requested === 'notifications') {
       setActiveTab(requested)
     }
   }, [])
@@ -519,17 +518,6 @@ export default function SettingsPage() {
                 Informações
               </button>
               <button
-                onClick={() => setActiveTab('plans')}
-                aria-pressed={activeTab === 'plans'}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'plans'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-foreground/5 text-foreground/70 hover:bg-foreground/10 hover:text-foreground'
-                  }`}
-              >
-                <FontAwesomeIcon icon={faCreditCard} className="h-4 w-4" />
-                Taxas e Planos
-              </button>
-              <button
                 onClick={() => setActiveTab('security')}
                 aria-pressed={activeTab === 'security'}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === 'security'
@@ -935,19 +923,6 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-              )}
-
-              {/* Aba: Taxas e Planos */}
-              {activeTab === 'plans' && (
-                <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
-                  <div className="p-4 sm:p-6 border-b border-foreground/10">
-                    <h2 className="text-lg font-bold text-foreground">Taxas e Planos</h2>
-                    <p className="text-sm text-foreground/60 mt-1">Gerencie seu plano e configurações automáticas</p>
-                  </div>
-                  <div className="p-4 sm:p-6">
-                    <PlanSettings />
-                  </div>
-                </div>
               )}
 
               {/* Aba: Notificações */}

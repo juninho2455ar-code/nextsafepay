@@ -704,7 +704,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                 <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalOut) : '••••••'}</p>
               </div>
             </div>
-            {totalIn + totalOut === 0 ? <div className="home-chart-empty" role="status"><strong>Sem movimentações nos últimos 7 dias</strong><span>Quando houver pagamentos ou saques, a evolução aparecerá aqui.</span></div> : <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
+            {totalIn + totalOut === 0 ? <div className="home-chart-zero" role="status"><svg viewBox="0 0 680 65" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 H680" /></svg><strong>Sem movimentações nos últimos 7 dias</strong><span>O histórico aparecerá aqui após o primeiro pagamento ou saque.</span></div> : <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
               {showBalance ? <>
                 <div className="home-chart-figure">
                   <svg viewBox="0 0 700 192" preserveAspectRatio="none" aria-hidden="true">

@@ -300,7 +300,7 @@ export default function TransferPage() {
               <p className="mt-2 text-3xl font-semibold tabular-nums">{formatBRL(amountCents)}</p>
               <p className="mt-4 border-t border-border pt-4 break-all text-sm text-foreground">{transferType === 'pix' ? `Chave PIX: ${pixKey}` : `Destinatário: ${recipientEmail}`}</p>
               {transferType === 'pix' && <p className="mt-2 text-sm font-semibold">Provedora de saque: {withdrawSource === 'misticpay' ? 'Mistic Pay' : withdrawSource === 'nakenpay' ? 'NakenPay' : 'não selecionada'}</p>}
-              {transferType === 'pix' && <p className="mt-2 text-sm text-muted-foreground">{coverFee ? 'Taxa adicional' : 'Taxa descontada do valor enviado'}: {transactionFee === null ? 'Taxa não definida para R$ 20,00' : formatBRL(transactionFee)}</p>}
+              {transferType === 'pix' && <p className="mt-2 text-sm text-muted-foreground">{coverFee ? 'Taxa adicional' : 'Taxa descontada do valor enviado'}: {transactionFee === null ? 'Consulte a tarifa no servidor' : formatBRL(transactionFee)}</p>}
               {transferType === 'pix' && coverFee && transactionFee !== null && <p className="mt-2 text-sm font-semibold tabular-nums">Total a debitar: {formatBRL(amountCents + transactionFee)}</p>}
             </div>
             <label className="block text-sm font-medium">PIN de transferência
@@ -468,7 +468,7 @@ export default function TransferPage() {
                   <dl className="mt-5 divide-y divide-border/70 text-sm">
                     <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Destino</dt><dd className="max-w-[65%] break-all text-right font-medium text-foreground">{transferType === 'pix' ? (pixKey ? `${pixKeyType}: ${pixKey}` : 'Informe uma chave PIX') : (recipientEmail || 'Informe um e-mail')}</dd></div>
                     <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Valor informado</dt><dd className="font-medium tabular-nums text-foreground">{formatBRL(Math.max(0, amountCents))}</dd></div>
-                    {transferType === 'pix' && <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Taxa de saque Pix</dt><dd className="font-medium tabular-nums text-foreground">{transactionFee === null ? 'Taxa não definida para R$ 20,00' : formatBRL(transactionFee)}</dd></div>}
+                    {transferType === 'pix' && <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Taxa de saque Pix</dt><dd className="font-medium tabular-nums text-foreground">{transactionFee === null ? 'Consulte a tarifa no servidor' : formatBRL(transactionFee)}</dd></div>}
                     {transferType === 'pix' && !coverFee && <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Valor enviado estimado</dt><dd className="font-medium tabular-nums text-foreground">{transactionFee === null ? 'A calcular' : formatBRL(Math.max(0, amountCents - transactionFee))}</dd></div>}
                     <div className="flex justify-between gap-4 py-3 font-semibold"><dt>Total a debitar</dt><dd className="tabular-nums">{transferType === 'pix' && coverFee && transactionFee === null ? 'A calcular' : formatBRL(Math.max(0, amountCents) + (transferType === 'pix' && coverFee && transactionFee !== null ? transactionFee : 0))}</dd></div>
                   </dl>
@@ -599,7 +599,7 @@ export default function TransferPage() {
 
                     {/* Valor e descrição */}
                     <section className="space-y-4" aria-labelledby="transfer-amount-title">
-                      <div className="border-b border-border/70 pb-3"><h3 id="transfer-amount-title" className="text-base font-semibold">Valor e custos</h3><p className="mt-1 text-sm text-muted-foreground">A taxa estimada depende da provedora de origem selecionada.</p></div>
+                      <div className="border-b border-border/70 pb-3"><h3 id="transfer-amount-title" className="text-base font-semibold">Valor e custos</h3><p className="mt-1 text-sm text-muted-foreground">Confira o valor final do saque antes de confirmar.</p></div>
                       <div className="space-y-2">
                         <label htmlFor="transfer-amount" className="text-sm font-medium text-foreground flex items-center gap-2">
                           <FontAwesomeIcon icon={faDollarSign} className="w-3.5 h-3.5 text-muted-foreground" />
@@ -629,7 +629,6 @@ export default function TransferPage() {
                             : `Valor mínimo: ${formatBRL(limits.minWithdraw)}${limits.maxWithdraw > 0 ? ` • Máximo: ${formatBRL(limits.maxWithdraw)}` : ''}`}
                         </p>
                         {isOutOfLimits && <p role="alert" className="text-sm text-amber-400">O valor está fora dos limites permitidos para esta transferência.</p>}
-                        {transferType === 'pix' && amountCents === 2000 && <p role="alert" className="text-sm text-amber-400">A tarifa Pix para exatamente R$ 20,00 ainda não foi definida. Esta operação está indisponível.</p>}
                         {balance !== null && amountCents > 0 && (transferType === 'internal' ? parseAmount(amount) > balance : (coverFee && transactionFee !== null ? parseAmount(amount) + transactionFee / 100 > balance : parseAmount(amount) > balance)) && <p role="alert" className="text-sm text-amber-400">Saldo insuficiente para este valor.</p>}
                         {transferType === 'internal' && (
                           <p className="text-xs text-green-400 !mt-0">Sem taxa • Instantânea</p>
