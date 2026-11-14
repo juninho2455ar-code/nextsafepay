@@ -69,7 +69,7 @@ export function SidebarDashboard({ open, onOpenChange }: SidebarDashboardProps) 
       {open && (
         <button type="button" className="fixed inset-0 z-40 bg-black/75 lg:hidden" aria-label="Fechar menu" onClick={close} />
       )}
-      <aside data-dashboard-nav data-collapsed={collapsed ? 'true' : 'false'} className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] shrink-0 flex-col border-r border-white/10 bg-[#0a0a0d] transition-transform duration-200 lg:static lg:translate-x-0 ${collapsed ? 'lg:w-[64px]' : 'lg:w-[172px]'} ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside data-dashboard-nav data-collapsed={collapsed ? 'true' : 'false'} className={`fixed inset-y-0 left-0 z-50 flex w-[min(86vw,300px)] shrink-0 flex-col border-r border-white/10 bg-[#0a0a0d] transition-transform duration-200 lg:static lg:translate-x-0 ${collapsed ? 'lg:w-[68px]' : 'lg:w-[232px]'} ${open ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="flex h-[62px] shrink-0 items-center justify-between border-b border-white/10 px-4">
           <Link href="/dashboard" onClick={close} className="flex min-w-0 items-center gap-2.5" aria-label="Início da NextSafePay">
             <Logo size={30} />

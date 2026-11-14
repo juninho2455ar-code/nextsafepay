@@ -3,7 +3,6 @@
 import { Suspense } from 'react'
 import { ProtectedRoute } from '@/components/protected-route'
 import { GlobalAnnouncement } from '@/components/global-announcement'
-import './midnight.css'
 import './dashboard-polish.css'
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

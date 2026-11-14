@@ -52,3 +52,31 @@
 @media(max-width:1023px){.admin-workspace .admin-sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .2s ease;box-shadow:12px 0 40px rgba(0,0,0,.5);}.admin-workspace .admin-sidebar[data-open="true"]{transform:translateX(0);}.admin-workspace .admin-main{width:100%;}.admin-workspace .admin-topbar{min-height:70px;}.admin-workspace .admin-intro{align-items:flex-start;}}
 @media(max-width:639px){.admin-workspace .admin-intro{padding:20px;flex-direction:column;}.admin-workspace .admin-kpi{min-height:124px;padding:16px;}.admin-workspace .admin-kpi-value{font-size:23px;}.admin-workspace .admin-content{padding:16px 13px 90px;}.admin-workspace .admin-topbar{padding:13px 16px;}.admin-workspace .admin-btn{font-size:12px;}}
 @media(prefers-reduced-motion:reduce){.admin-workspace *, .admin-workspace *::before{transition:none!important;scroll-behavior:auto!important;}}
+
+/* Admin console follows the same quiet financial workspace language. */
+.admin-workspace{--admin-blue:#9fc7ff;--admin-border:#2b3239;--admin-panel:#15191d;--admin-soft:#aab6bf;background:#0c0e10;color:#f1f3f4}
+.admin-workspace .admin-sidebar{width:232px;flex-basis:232px;background:#101316;border-color:#2a3036}
+.admin-workspace .admin-brand{min-height:66px;padding:12px 18px}
+.admin-workspace .admin-brand-mark{border-radius:8px;background:#263549;border-color:#3b516b;color:#c3dcff}
+.admin-workspace .admin-nav-group{color:#8996a2;letter-spacing:.1em}
+.admin-workspace .admin-nav-item{border-radius:6px;min-height:40px}
+.admin-workspace .admin-nav-item:hover{background:#22282e}
+.admin-workspace .admin-nav-item[data-active="true"]{background:#2a3036;border-color:transparent;color:#f2f5f7;box-shadow:inset 2px 0 #c9ddf8}
+.admin-workspace .admin-topbar{min-height:66px;background:#111519;border-color:#2a3036;backdrop-filter:none}
+.admin-workspace .admin-content{max-width:1550px;padding:clamp(18px,3vw,46px)}
+.admin-workspace .admin-intro{border-radius:10px;background:#191e23;border-color:#36414b;padding:24px 28px}
+.admin-workspace .admin-intro p{color:#aab5bf}
+.admin-workspace :is(.admin-surface,.admin-kpi){background:#15191d;border:1px solid #2a3036;border-radius:10px;box-shadow:none}
+.admin-workspace .admin-kpi{min-height:122px}
+.admin-workspace .admin-kpi::before{display:none}
+.admin-workspace .admin-kpi-value{letter-spacing:-.045em}
+.admin-workspace :is(.admin-input,.admin-select,.admin-textarea){background:#101418;border-color:#39424b;border-radius:7px;color:#f1f3f4}
+.admin-workspace :is(.admin-btn,.admin-tab,.admin-back){border-radius:7px}
+.admin-workspace .admin-btn-primary{background:#d8e8ff;border-color:#d8e8ff;color:#101a25}
+.admin-workspace .admin-btn-primary:hover:not(:disabled){background:white}
+.admin-workspace .admin-tab[aria-pressed="true"]{background:#283746;border-color:#667f98;color:#f3f7fb}
+.admin-workspace th{background:#191e23;color:#aeb9c2}
+.admin-workspace td,.admin-workspace th{border-color:#2a3036}
+.admin-workspace tr:hover td{background:#1e252b}
+.admin-workspace :is(button,a,input,select,textarea):focus-visible{outline-color:#9cc5ff}
+@media(max-width:639px){.admin-workspace .admin-content{padding:18px 16px 64px}.admin-workspace .admin-intro{padding:20px}.admin-workspace .admin-topbar{min-height:58px}}

@@ -704,18 +704,24 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
                 <p className="mt-1 text-xl font-semibold tabular-nums">{showBalance ? currency(totalOut) : '••••••'}</p>
               </div>
             </div>
-            {totalIn + totalOut === 0 ? <div className="home-chart-empty" role="status"><strong>Sem movimentações nos últimos 7 dias</strong><span>Quando houver pagamentos ou saques, a evolução aparecerá aqui.</span></div> : <div className="grid grid-cols-7 gap-2 md:gap-4 items-end h-36 md:h-48" role="img" aria-label="Gráfico de entradas e saídas por dia nos últimos sete dias">
-              {days.map((day, index) => {
-                const inHeight = day.incoming ? Math.max(4, day.incoming / max * 100) : 2
-                const outHeight = day.outgoing ? Math.max(4, day.outgoing / max * 100) : 2
-                return <div key={`${day.label}-${index}`} className="flex h-full flex-col items-center justify-end gap-2 min-w-0">
-                  <div className="flex h-full w-full max-w-12 items-end justify-center gap-1">
-                    <div tabIndex={0} aria-label={showBalance ? `${day.label}, entradas: ${currency(day.incoming)}` : 'Entradas ocultas'} title={showBalance ? `Entradas: ${currency(day.incoming)}` : 'Valor oculto'} className="h-full w-1/2 origin-bottom rounded-t-md bg-emerald-500/90 transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleY(${inHeight / 100})` }} />
-                    <div tabIndex={0} aria-label={showBalance ? `${day.label}, saídas: ${currency(day.outgoing)}` : 'Saídas ocultas'} title={showBalance ? `Saídas: ${currency(day.outgoing)}` : 'Valor oculto'} className="h-full w-1/2 origin-bottom rounded-t-md bg-primary/90 transition-transform duration-200 motion-reduce:transition-none" style={{ transform: `scaleY(${outHeight / 100})` }} />
-                  </div>
-                  <span className="text-[10px] md:text-xs capitalize text-muted-foreground">{day.label}</span>
+            {totalIn + totalOut === 0 ? <div className="home-chart-empty" role="status"><strong>Sem movimentações nos últimos 7 dias</strong><span>Quando houver pagamentos ou saques, a evolução aparecerá aqui.</span></div> : <div role="img" aria-label={showBalance ? `Entradas e saídas nos últimos sete dias. ${days.map(day => `${day.label}: entradas ${currency(day.incoming)}, saídas ${currency(day.outgoing)}`).join('; ')}` : 'Gráfico de entradas e saídas oculto'}>
+              {showBalance ? <>
+                <div className="home-chart-figure">
+                  <svg viewBox="0 0 700 192" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="home-income-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#35cba1" stopOpacity=".24"/><stop offset="100%" stopColor="#35cba1" stopOpacity="0"/></linearGradient></defs>
+                    {(() => {
+                      const points = (key: 'incoming' | 'outgoing') => days.map((day, index) => `${index * 116.67},${180 - day[key] / max * 160}`).join(' ')
+                      const income = points('incoming')
+                      return <>
+                        <polygon points={`0,192 ${income} 700,192`} fill="url(#home-income-fill)" />
+                        <polyline points={income} fill="none" stroke="#35cba1" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                        <polyline points={points('outgoing')} fill="none" stroke="#77aeff" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                      </>
+                    })()}
+                  </svg>
                 </div>
-              })}
+                <div className="home-chart-labels">{days.map((day, index) => <span key={`${day.label}-${index}`}>{day.label}</span>)}</div>
+              </> : <div className="home-chart-empty"><strong>Valores ocultos</strong><span>Mostre o saldo para ver a evolução das movimentações.</span></div>}
             </div>}
           </>
         })()}
