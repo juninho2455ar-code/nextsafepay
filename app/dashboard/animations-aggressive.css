@@ -1,0 +1,82 @@
+/*
+  Camada de animação "Agressiva" — mesma cobertura da versão suave
+  ([data-dashboard] em todas as páginas do dashboard), mas com movimento
+  mais marcante: entrada com overshoot, cards "saltando", glow nos hovers.
+  Para usar, troque em dashboard/layout.tsx:
+  import './animations-smooth.css'  →  import './animations-aggressive.css'
+*/
+
+[data-dashboard] { animation: nspPageInAgg .5s cubic-bezier(.34,1.56,.64,1) both; }
+
+[data-dashboard] > div > * { animation: nspSectionInAgg .55s cubic-bezier(.34,1.56,.64,1) both; }
+[data-dashboard] > div > *:nth-child(1) { animation-delay: .00s; }
+[data-dashboard] > div > *:nth-child(2) { animation-delay: .06s; }
+[data-dashboard] > div > *:nth-child(3) { animation-delay: .12s; }
+[data-dashboard] > div > *:nth-child(4) { animation-delay: .18s; }
+[data-dashboard] > div > *:nth-child(5) { animation-delay: .24s; }
+[data-dashboard] > div > *:nth-child(6) { animation-delay: .30s; }
+
+[data-dashboard] [class*="rounded-2xl"][class*="border"],
+[data-dashboard] [class*="rounded-xl"][class*="border"] {
+  transition: border-color .2s ease, transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+}
+[data-dashboard] [class*="rounded-2xl"][class*="border"]:hover,
+[data-dashboard] [class*="rounded-xl"][class*="border"]:hover {
+  transform: translateY(-5px) scale(1.012);
+  box-shadow: 0 16px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08);
+}
+
+[data-dashboard] button,
+[data-dashboard] a {
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), opacity .15s ease, background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .2s ease;
+}
+[data-dashboard] button:hover,
+[data-dashboard] a:hover { transform: translateY(-1px); }
+[data-dashboard] button:active,
+[data-dashboard] a:active { transform: scale(.94); }
+
+[data-dashboard] input:focus,
+[data-dashboard] select:focus,
+[data-dashboard] textarea:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,.12);
+}
+
+[data-dashboard] [class*="text-2xl"],
+[data-dashboard] [class*="text-3xl"] {
+  animation: nspValueInAgg .55s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* Badges/pontos de status "vivos" em toda a dashboard */
+[data-dashboard] [class*="rounded-full"][class*="bg-emerald"],
+[data-dashboard] .lp-dot {
+  animation: nspGlowPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nspPageInAgg {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nspSectionInAgg {
+  from { opacity: 0; transform: translateY(22px) scale(.97); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nspValueInAgg {
+  from { opacity: 0; transform: translateY(8px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nspGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(62,207,142,.55); }
+  50% { box-shadow: 0 0 0 7px rgba(62,207,142,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-dashboard],
+  [data-dashboard] > div > *,
+  [data-dashboard] [class*="text-2xl"],
+  [data-dashboard] [class*="text-3xl"],
+  [data-dashboard] [class*="rounded-full"][class*="bg-emerald"],
+  [data-dashboard] .lp-dot { animation: none !important; }
+  [data-dashboard] [class*="rounded-2xl"][class*="border"]:hover,
+  [data-dashboard] [class*="rounded-xl"][class*="border"]:hover { transform: none; }
+}
