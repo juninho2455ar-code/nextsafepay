@@ -27,6 +27,6 @@ export function DashboardHeader({ loading = false, titleOverride, descriptionOve
         <p className="mt-1.5 max-w-2xl text-[13px] leading-6 text-[#a19fab]">{descriptionOverride ?? page.description}</p>
       </>}
     </div>
-    {!loading && page.action && page.actionHref && <Link href={page.actionHref} className="dashboard-header-action inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-[#34303d] px-4 text-[13px] font-semibold text-[#efeaf6] transition-colors hover:bg-[#211a2b]"><span>{page.action}</span><ArrowUpRight size={16}/></Link>}
+    {!loading && page.action && page.actionHref && <Link href={page.actionHref} className="dashboard-header-action inline-flex min-h-10 items-center justify-center gap-2 self-start rounded-xl border border-[#3c3c3c] px-4 text-[13px] font-semibold text-[#efeaf6] transition-colors hover:bg-[#211a2b]"><span>{page.action}</span><ArrowUpRight size={16}/></Link>}
   </div>
 }

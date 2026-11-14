@@ -427,11 +427,11 @@ export default function SummaryPage() {
                       <Area
                         type="monotone"
                         dataKey="runningBalance"
-                        stroke="#3b82f6"
+                        stroke="#9b9b9b"
                         fillOpacity={0}
                         strokeWidth={2.5}
                         dot={false}
-                        activeDot={{ r: 4, fill: '#3b82f6' }}
+                        activeDot={{ r: 4, fill: '#9b9b9b' }}
                       />
                       {/* Entradas */}
                       <Area

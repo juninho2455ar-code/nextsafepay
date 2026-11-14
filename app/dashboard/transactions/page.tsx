@@ -281,7 +281,7 @@ export default function TransactionsPage() {
                   { title: 'Saques', value: filteredTransactions.filter(t => t.transactionType === 'withdraw').length.toLocaleString('pt-BR'), description: 'no período selecionado' },
                   { title: 'Transações', value: filteredTransactions.length.toLocaleString('pt-BR'), description: 'nos filtros atuais' },
                 ]
-                return metrics.map(metric => <div key={metric.title} className="rounded-xl border border-[#2b2931] bg-[#121116] p-5">
+                return metrics.map(metric => <div key={metric.title} className="rounded-xl border border-[#2a2a2a] bg-[#121212] p-5">
                   <p className="text-xs text-muted-foreground">{metric.title}</p>
                   <p className="mt-2 text-[22px] font-semibold tracking-tight tabular-nums text-white">{loading ? '…' : metric.value}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{metric.description}</p>

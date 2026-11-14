@@ -600,7 +600,7 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
       )}
 
       <section className="home-overview grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(260px,.7fr)]" aria-label="Carteira e ações">
-        <div className="dashboard-surface flex min-h-[290px] flex-col justify-between bg-[#172126]">
+        <div className="dashboard-surface flex min-h-[290px] flex-col justify-between bg-[#1f1f1f]">
           <div className="flex items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-medium text-foreground">Saldo disponível</h2>
@@ -708,14 +708,14 @@ export function DashboardInicio({ loading: externalLoading }: DashboardInicioPro
               {showBalance ? <>
                 <div className="home-chart-figure">
                   <svg viewBox="0 0 700 192" preserveAspectRatio="none" aria-hidden="true">
-                    <defs><linearGradient id="home-income-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#35cba1" stopOpacity=".24"/><stop offset="100%" stopColor="#35cba1" stopOpacity="0"/></linearGradient></defs>
+                    <defs><linearGradient id="home-income-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#e5e5e5" stopOpacity=".24"/><stop offset="100%" stopColor="#e5e5e5" stopOpacity="0"/></linearGradient></defs>
                     {(() => {
                       const points = (key: 'incoming' | 'outgoing') => days.map((day, index) => `${index * 116.67},${180 - day[key] / max * 160}`).join(' ')
                       const income = points('incoming')
                       return <>
                         <polygon points={`0,192 ${income} 700,192`} fill="url(#home-income-fill)" />
-                        <polyline points={income} fill="none" stroke="#35cba1" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-                        <polyline points={points('outgoing')} fill="none" stroke="#77aeff" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                        <polyline points={income} fill="none" stroke="#e5e5e5" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
+                        <polyline points={points('outgoing')} fill="none" stroke="#a9a9a9" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
                       </>
                     })()}
                   </svg>
