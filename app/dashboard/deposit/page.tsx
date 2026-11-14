@@ -411,7 +411,7 @@ export default function DepositPage() {
 
                 <div className="rounded-xl border border-border/70 bg-card p-5 sm:p-6">
                   <h2 className="text-base font-semibold text-foreground">Prévia da cobrança</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">Valores estimados com a tarifa Pix válida para a faixa do valor informado.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Tarifa Pix estimada para o valor informado.</p>
                   <dl className="mt-5 divide-y divide-border/70 text-sm">
                     <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Valor informado</dt><dd className="font-medium tabular-nums">{formatBRL(Math.round(parseAmount(amount) * 100))}</dd></div>
                     <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">Taxa Pix ({getCommercialFeeLabel('receipt', depositAmountCents)})</dt><dd className="font-medium tabular-nums">{transactionFee === null ? 'A calcular' : formatBRL(transactionFee)}</dd></div>
@@ -458,7 +458,6 @@ export default function DepositPage() {
                           Valor mínimo: {formatBRL(limits.minDeposit)} | Valor máximo: {limits.maxDeposit > 0 ? formatBRL(limits.maxDeposit) : 'sem limite'}
                         </p>
                         {depositOutOfLimits && <p role="alert" className="text-sm text-amber-400">O valor está fora dos limites permitidos para depósitos.</p>}
-                        {depositAmountCents === 2000 && <p role="alert" className="text-sm text-amber-400">A taxa para R$ 20,00 ainda não foi definida.</p>}
 
                       </div>
 

@@ -26,7 +26,7 @@ export default function UsuarioObterPage() {
     <span style="color:#93c5fd">"plan"</span>: {
       <span style="color:#93c5fd">"name"</span>: <span style="color:#86efac">"FREE"</span>,
       <span style="color:#93c5fd">"transactionFee"</span>: <span style="color:#f0abfc">null</span>,
-      <span style="color:#93c5fd">"transactionFeeInReais"</span>: <span style="color:#86efac">"Acima de R$ 20,00: R$ 0,55 + 1,5%; abaixo de R$ 20,00: R$ 0,35 + 0,25%"</span>,
+      <span style="color:#93c5fd">"transactionFeeInReais"</span>: <span style="color:#86efac">"R$ 0,65 fixos por recebimento Pix"</span>,
       <span style="color:#93c5fd">"monthlyFee"</span>: <span style="color:#fde68a">0</span>
     },
     <span style="color:#93c5fd">"planDates"</span>: {

@@ -6,8 +6,8 @@ export type PixOperation = 'receipt' | 'withdrawal'
 export type FeePart = { fixedCents: number; basisPoints: number }
 export type CommercialTiers = { above20: Record<PixOperation, FeePart>; below20: Record<PixOperation, FeePart> }
 export const DEFAULT_COMMERCIAL_TIERS: CommercialTiers = {
-  above20:{receipt:{fixedCents:55,basisPoints:150},withdrawal:{fixedCents:55,basisPoints:100}},
-  below20:{receipt:{fixedCents:35,basisPoints:25},withdrawal:{fixedCents:60,basisPoints:25}},
+  above20:{receipt:{fixedCents:65,basisPoints:0},withdrawal:{fixedCents:65,basisPoints:0}},
+  below20:{receipt:{fixedCents:65,basisPoints:0},withdrawal:{fixedCents:65,basisPoints:0}},
 }
 let current: CommercialTiers = DEFAULT_COMMERCIAL_TIERS
 let loadingPromise: Promise<void> | null = null
@@ -41,14 +41,14 @@ export function useCommercialFeeTiers(): CommercialTiers {
   return tiers
 }
 export function getCommercialFeeCents(operation: PixOperation, amountCents: number, tiers:CommercialTiers=current):number|null {
-  if (!Number.isSafeInteger(amountCents) || amountCents<=0 || amountCents===2000) return null
+  if (!Number.isSafeInteger(amountCents) || amountCents<=0) return null
   const part=tiers[amountCents>2000?'above20':'below20'][operation]
   return part.fixedCents + Math.floor((amountCents*part.basisPoints+5000)/10000)
 }
 export function getCommercialFeeLabel(operation: PixOperation, amountCents:number, tiers:CommercialTiers=current):string {
-  if (amountCents===2000) return 'Taxa não definida para R$ 20,00'
   const part=tiers[amountCents>2000?'above20':'below20'][operation]
   const fixed=(part.fixedCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+  if (part.basisPoints === 0) return `${fixed} fixos`
   const percent=(part.basisPoints/100).toLocaleString('pt-BR',{maximumFractionDigits:2})
   return `${fixed} + ${percent}%`
 }

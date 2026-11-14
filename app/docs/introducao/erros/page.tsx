@@ -9,7 +9,7 @@ const codes = [
   { code: '401', meaning: 'Unauthorized', desc: 'API Key ausente ou inválida' },
   { code: '403', meaning: 'Forbidden', desc: 'Sem permissão para o recurso' },
   { code: '404', meaning: 'Not Found', desc: 'Recurso não encontrado' },
-  { code: '422', meaning: 'Unprocessable Entity', desc: 'Tarifa Pix para exatamente R$ 20,00 não definida' },
+  { code: '422', meaning: 'Unprocessable Entity', desc: 'Valor ou dados da operação inválidos' },
   { code: '429', meaning: 'Too Many Requests', desc: 'Rate limit atingido' },
   { code: '500', meaning: 'Server Error', desc: 'Erro interno — tente novamente' },
 ]
@@ -50,7 +50,7 @@ export default function ErrosPage() {
         <h2 className="text-[17px] font-semibold text-foreground mb-4">Estrutura de erro</h2>
         <CodeBlock lang="json — Exemplo de erro" copyable={false}>{`{
   <span style="color:#93c5fd">"error"</span>: <span style="color:#86efac">"Saldo insuficiente"</span>,
-  <span style="color:#93c5fd">"message"</span>: <span style="color:#86efac">"A tarifa para exatamente R$ 20,00 ainda não foi definida"</span>
+  <span style="color:#93c5fd">"message"</span>: <span style="color:#86efac">"Valor ou dados da operação inválidos"</span>
 }`}</CodeBlock>
       </div>
     </div>

@@ -1,17 +1,15 @@
 'use client'
 
 import { useState } from 'react'
-import { getCommercialFeeCents, getCommercialFeeLabel, useCommercialFeeTiers } from '@/lib/commercial-fees'
+import { DEFAULT_COMMERCIAL_TIERS, getCommercialFeeCents, getCommercialFeeLabel } from '@/lib/commercial-fees'
 
 const money = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 export function FeeCalculator() {
-  useCommercialFeeTiers()
   const [amount, setAmount] = useState(150)
   const [operation, setOperation] = useState<'receipt' | 'withdrawal'>('receipt')
-  const isBoundary = amount === 20
   const cents = Math.round(amount * 100)
-  const calculatedFee = getCommercialFeeCents(operation, cents)
+  const calculatedFee = getCommercialFeeCents(operation, cents, DEFAULT_COMMERCIAL_TIERS)
   const fee = (calculatedFee ?? 0) / 100
   const net = (cents - (calculatedFee ?? 0)) / 100
   return (
@@ -29,16 +27,10 @@ export function FeeCalculator() {
           </div>
         </div>
         <div className="nsp-calculator-result">
-          {isBoundary ? (
-            <div className="nsp-boundary-message"><strong>Valor de R$ 20,00</strong><p>A regra comercial para operações exatamente nesse valor ainda depende de confirmação. Consulte as tarifas da sua conta.</p></div>
-          ) : (
-            <>
-              <span>{operation === 'receipt' ? 'Estimativa do valor líquido' : 'Estimativa após a tarifa'}</span>
-              <strong aria-live="polite">{money(net)}</strong>
-              <div className="nsp-calculator-line"><span>Valor da operação</span><b>{money(amount)}</b></div>
-              <div className="nsp-calculator-line"><span>Tarifa ({getCommercialFeeLabel(operation, cents)})</span><b>− {money(fee)}</b></div>
-            </>
-          )}
+          <span>{operation === 'receipt' ? 'Estimativa do valor líquido' : 'Estimativa após a tarifa'}</span>
+          <strong aria-live="polite">{money(net)}</strong>
+          <div className="nsp-calculator-line"><span>Valor da operação</span><b>{money(amount)}</b></div>
+          <div className="nsp-calculator-line"><span>Tarifa ({getCommercialFeeLabel(operation, cents, DEFAULT_COMMERCIAL_TIERS)})</span><b>− {money(fee)}</b></div>
           <small>Simulação informativa. A tarifa efetiva e o total são calculados e confirmados pelo sistema antes da operação.</small>
         </div>
       </div>

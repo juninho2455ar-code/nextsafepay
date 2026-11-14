@@ -27,17 +27,13 @@ test('analíticos não são montados automaticamente', () => {
   assert.match(text('components/cookie-consent.tsx'), /Aceitar analíticos/)
 })
 
-test('simulador protege faixa de exatamente R$ 20 e só usa Pix', () => {
+test('simulador usa Pix e tarifa fixa para todo valor', () => {
   const calculator = text('components/home/fee-calculator.tsx')
-  assert.match(calculator, /isBoundary = amount === 20/)
-  assert.match(calculator, /getCommercialFeeCents/)
   const feeSource = text('lib/commercial-fees.ts')
-  assert.match(feeSource, /DEFAULT_COMMERCIAL_TIERS/)
-  assert.match(feeSource, /useCommercialFeeTiers/)
-  assert.match(feeSource, /basisPoints:150/)
-  assert.match(feeSource, /basisPoints:100/)
-  assert.match(feeSource, /amountCents\s*===\s*2000/)
-  assert.doesNotMatch(calculator, /cartão|boleto|crypto/i)
+  assert.match(calculator, /getCommercialFeeCents/)
+  assert.match(calculator, /DEFAULT_COMMERCIAL_TIERS/)
+  assert.match(feeSource, /fixedCents:65,basisPoints:0/g)
+  assert.doesNotMatch(calculator, /isBoundary|cartão|boleto|crypto/i)
 })
 
 test('navegação do admin não foi modificada por este redesenho', () => {

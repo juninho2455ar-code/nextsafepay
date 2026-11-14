@@ -101,7 +101,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
     }
 
     const preview = calcFees(parsedValue, feePayer)
-    if (!preview) { setError('A tarifa para exatamente R$ 20,00 não foi definida. Escolha outro valor.'); return }
+    if (!preview) { setError('Não foi possível calcular a tarifa. Confira o valor e tente novamente.'); return }
     const { coverFee } = preview
 
     setStep('loading')
@@ -268,7 +268,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
               {/* Preview de taxas (só mostra se tiver valor) */}
               {parsedValue > 0 && (() => {
                 const preview = calcFees(parsedValue, feePayer)
-                if (!preview) return <p className="text-amber-500 text-xs">Taxa não definida para R$ 20,00.</p>
+                if (!preview) return <p className="text-amber-500 text-xs">Tarifa indisponível no momento.</p>
                 const { qrValue, youReceive, feeAmount } = preview
                 return (
                   <div className="rounded-lg bg-foreground/5 border border-foreground/10 px-3 py-2.5 space-y-1.5">
