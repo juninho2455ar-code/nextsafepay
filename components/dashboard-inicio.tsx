@@ -12,7 +12,7 @@ import { ptBR } from 'date-fns/locale'
 import { TransactionDetailsModal } from './transaction-details-modal'
 import { PixModal } from './pix-modal'
 import { useNotifications } from '@/hooks/useNotifications'
-import { sendAIMessage, parseAIAction, buildSystemContext, cleanContentForDisplay } from '@/lib/ai'
+import { sendAIMessage, parseAIAction, buildSystemContext, cleanContentForDisplay } from '@/lib/ai-chat'
 import { useAuth } from '@/hooks/useAuth'
 import { useWallet } from '@/components/providers/wallet-provider'
 
