@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+!.env.mcp.example
+node_modules/
+.next/
