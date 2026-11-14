@@ -59,7 +59,7 @@ export interface User {
 export async function requestSignupCode(
   email: string,
   password?: string
-): Promise<{ success: boolean; message: string }> {
+): Promise<{ success: boolean; message: string; registrationVersion?: number }> {
   return apiPost('/v1/auth/signup/request-code', { email, password })
 }
 
