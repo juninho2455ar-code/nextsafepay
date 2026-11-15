@@ -33,7 +33,7 @@ export function WithdrawVisual() {
 }
 
 export function CheckoutVisual() {
-  return <div className="sp-card-art sp-checkout-art"><div className="sp-checkout-window"><div className="sp-checkout-top"><i/><i/><i/><span>checkout.nextsafepay.online</span></div><div className="sp-checkout-content"><div><b>Seu pedido</b><small>Cobrança Pix</small></div><strong>R$ 49,90</strong><div className="sp-checkout-qr"><span/><span/><span/><span/><span/><span/><span/><span/><span/></div><div className="sp-checkout-pill"><Zap size={14}/> Pagar com Pix</div></div></div></div>
+  return <div className="sp-card-art sp-checkout-art"><div className="sp-checkout-window"><div className="sp-checkout-top"><i/><i/><i/><span>checkout.nextsafepay.online</span></div><div className="sp-checkout-content"><div><b>Seu pedido</b><small>Cobrança Pix</small></div><strong>R$ 49,90</strong><div className="sp-checkout-qr sp-checkout-qr-label"><Zap size={21}/><small>QR Pix gerado para cada cobrança real</small></div><div className="sp-checkout-pill"><Zap size={14}/> Pagar com Pix</div></div></div></div>
 }
 
 export function CodeVisual() {

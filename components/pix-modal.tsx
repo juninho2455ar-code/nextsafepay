@@ -1,6 +1,7 @@
 'use client'
 
 import { useWallet } from '@/components/providers/wallet-provider'
+import { PixQrImage } from '@/components/pix-qr-image'
 
 import { useState, useEffect } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -120,7 +121,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
 
       setCopyPaste(response.data?.copyPaste || null)
       // A API retorna qrcodeUrl (não qrCodeImage)
-      setQrCodeImage(response.data?.qrcodeUrl || (response.data?.copyPaste ? `https://quickchart.io/qr?size=260&text=${encodeURIComponent(response.data.copyPaste)}` : null))
+      setQrCodeImage(response.data?.qrcodeUrl || null)
       setGeneratedValue(response.data?.valueInReais ?? preview.qrValue)
       setStep('result')
       onSuccess?.()
@@ -336,14 +337,10 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
           {step === 'result' && (
             <>
               {/* QR Code se disponível */}
-              {qrCodeImage && (
+              {(copyPaste || qrCodeImage) && (
                 <div className="flex justify-center">
                   <div className="p-3 rounded-xl bg-white border border-foreground/10">
-                    <img
-                      src={qrCodeImage}
-                      alt="QR Code PIX"
-                      className="w-44 h-44 object-contain"
-                    />
+                    <PixQrImage payload={copyPaste || ''} fallbackUrl={qrCodeImage || undefined} className="w-44 h-44 object-contain" />
                   </div>
                 </div>
               )}

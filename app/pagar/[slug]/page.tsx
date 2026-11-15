@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import { ShieldCheck, Copy, Check, Loader2, Clock, CircleCheck, CircleAlert } from 'lucide-react'
 import { Logo } from '@/components/icons'
+import { PixQrImage } from '@/components/pix-qr-image'
 import {
   getPaymentLinkBySlug, createPaymentLinkCharge, getPaymentLinkChargeStatus,
   type PaymentLink,
@@ -152,10 +153,9 @@ export default function CheckoutPage() {
             {step === 'pix' && (
               <div className="ckt-pix">
                 <div className="ckt-timer"><Clock size={13} /> Expira em {mm}:{ss}</div>
-                {qrcodeUrl && (
+                {(copyPaste || qrcodeUrl) && (
                   <div className="ckt-qr-wrap">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={qrcodeUrl} alt="QR Code PIX" className="ckt-qr" />
+                    <PixQrImage payload={copyPaste} fallbackUrl={qrcodeUrl} className="ckt-qr" />
                   </div>
                 )}
                 <p className="ckt-muted ckt-small">Escaneie o QR Code ou copie o código abaixo no app do seu banco.</p>
