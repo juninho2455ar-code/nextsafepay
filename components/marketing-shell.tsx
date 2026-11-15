@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Moon, Sun } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
 const links = [
@@ -25,7 +25,7 @@ export function MarketingNav() {
     <nav className="sp-nav" aria-label="Navegação principal">
       <Link href="/" className="sp-brand" onClick={() => setOpen(false)}><Image src="/nextsafe-mark.png" alt="" width={36} height={36} priority /><span>NextSafePay</span></Link>
       <div className="sp-nav-links">{links.map(link => <Link key={link.label} href={link.href} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}</div>
-      <div className="sp-nav-actions"><button type="button" className="sp-icon-button" aria-label={light ? 'Usar visual escuro' : 'Usar visual claro'} onClick={() => setLight(!light)}>{light ? <Moon size={18}/> : <Sun size={18}/>}</button><Link href="/login" className="sp-nav-login">Entrar</Link><Link href="/signup" className="sp-nav-signup">Criar conta <ArrowUpRight size={16}/></Link><button type="button" className="sp-icon-button sp-menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={21}/> : <Menu size={21}/>}</button></div>
+      <div className="sp-nav-actions"><button type="button" className="sp-icon-button" aria-label={light ? 'Usar visual escuro' : 'Usar visual claro'} onClick={() => setLight(!light)}>{light ? <Moon size={18}/> : <Sun size={18}/>}</button><Link href="/login" className="sp-nav-login">Entrar</Link><Link href="/signup" className="sp-nav-signup">Criar conta <ArrowUpRight size={16}/></Link><button type="button" className="sp-icon-button sp-menu-toggle" aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}><span className="sp-menu-strokes" aria-hidden="true"><i/><i/><i/></span></button></div>
     </nav>
     {open && <div className="sp-mobile-menu">{links.map(link => <Link key={link.label} href={link.href} onClick={() => setOpen(false)}>{link.label}<ArrowUpRight size={15}/></Link>)}<Link href="/docs" onClick={() => setOpen(false)}>Documentação<ArrowUpRight size={15}/></Link><div className="sp-mobile-menu-actions"><Link href="/login" onClick={() => setOpen(false)}>Entrar</Link><Link href="/signup" onClick={() => setOpen(false)}>Criar conta</Link></div></div>}
   </div>

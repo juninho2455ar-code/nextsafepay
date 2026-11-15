@@ -102,3 +102,6 @@
 @media(max-width:640px){.ai-metrics>div{padding:12px 10px}.ai-metrics dt{font-size:10px}.ai-metrics dd{font-size:20px}.ai-tabs{gap:8px}.ai-tabs button{font-size:12px}.ai-tabs .ai-refresh{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.ai-page .ai-refresh:not(:disabled):hover svg{transform:rotate(40deg);transition:transform .2s ease}.ai-page .ai-refresh svg.animate-spin{animation:spin 1s linear infinite}}
 @media(prefers-reduced-motion:reduce){.ai-page .ai-refresh svg{animation:none!important;transform:none!important}}
+.ai-permission-bit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 0;border-bottom:1px solid #ffffff15}
+.ai-permission-bit small{color:#9ca3af;margin-left:36px;line-height:1.5}
+.ai-actions-slide{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
