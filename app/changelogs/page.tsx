@@ -53,8 +53,9 @@ export default function ChangelogsPage() {
               transition={{ delay: index * 0.1 }}
               className="relative"
             >
-              <Link href={`/changelogs/${changelog.version}`} className="block group cursor-pointer">
-                <div className="flex flex-col md:flex-row gap-8 items-start p-4 -mx-4 rounded-2xl transition-colors hover:bg-foreground/5">
+              <Link href={`/changelogs/${changelog.version}`} className="block group cursor-pointer overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111313] transition-all hover:-translate-y-1 hover:border-emerald-300/25 hover:shadow-[0_18px_55px_rgba(0,0,0,.28)]">
+                {changelog.banner && <img src={changelog.banner} alt={`Banner: ${changelog.title}`} className="block aspect-[2.65/1] w-full object-cover" />}
+                <div className="flex flex-col md:flex-row gap-6 items-start p-5 md:p-7">
 
                   {/* Date Column */}
                   <div className="md:w-32 flex-shrink-0 pt-2">

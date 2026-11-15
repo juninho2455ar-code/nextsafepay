@@ -3,3 +3,5 @@
 .ns-feed-list .swipe-row{margin:2px 6px;border-bottom:1px solid #282d30}
 .ns-feed-list .ns-feed-item{height:100%;border:0;align-items:center;padding:10px 12px;background:#141719}
 .ns-feed-list .ns-feed-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ns-feed-delete{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid transparent;border-radius:9px;background:transparent;color:#777f84;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.ns-feed-delete:hover{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.22);color:#fb7185}
