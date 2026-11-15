@@ -260,3 +260,8 @@
 @media(min-width:1021px){.dashboard-dock-nav{display:none!important}}
 .dash-metric-count{display:none}
 @media(max-width:700px){.dash-metric-static:has(+ .dash-metric-count){display:none}.dash-metric-count{display:inline}}
+@media(max-width:700px){
+ .dashboard-mobile-dock .dock-label{opacity:1!important;bottom:-13px!important;padding:0;background:transparent;box-shadow:none;color:#a3a5a9;transform:translateX(-50%)!important;transition:color .2s ease}
+ .dashboard-mobile-dock .dock-item:has(.dock-dot) .dock-label{color:#f5f5f5}
+ .dashboard-mobile-dock .dock-item{touch-action:manipulation}
+}
