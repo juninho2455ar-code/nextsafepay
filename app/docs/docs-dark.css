@@ -1,0 +1,8 @@
+.nsp-docs{--background:#0b0c0e;--foreground:#f3f4f4;--card:#15171b;--card-foreground:#f3f4f4;--muted:#27292e;--muted-foreground:#a3a7ad;--border:#303238;--primary:#55bdb5;--primary-foreground:#080e0e;background:#0b0c0e!important;color:#f3f4f4;font-family:Manrope,Arial,sans-serif}
+.nsp-docs aside,.nsp-docs header{background:#101114!important;color:#f3f4f4}
+.nsp-docs h1,.nsp-docs h2,.nsp-docs h3{font-family:'Space Grotesk',Manrope,sans-serif}
+.nsp-docs :is(pre,code){font-family:var(--font-geist-mono),ui-monospace,monospace}
+.nsp-docs-landing>a,.nsp-docs-landing .group{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.nsp-docs-landing .group:hover{transform:translateY(-4px);box-shadow:0 24px 48px #0006}
+.nsp-docs [class*=bg-white]{background:#15171b!important}
+.nsp-branched-menu{margin:34px 0 0;padding:22px;border:1px solid #303238;border-radius:20px;background:#141619}

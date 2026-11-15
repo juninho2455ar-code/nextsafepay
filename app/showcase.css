@@ -35,3 +35,25 @@
 @media(max-width:410px){.sp-dashboard-content{height:375px}.sp-preview-performance>div span:last-child{display:none}.sp-preview-wallet-actions span{font-size:6px}.sp-preview-metric strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sp-pix-art:before,.sp-pix-orbit,.sp-pix-notification,.sp-pix-symbol{animation:none!important}}
 .sp-checkout-qr.sp-checkout-qr-label{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:#74d0c7;background:repeating-linear-gradient(45deg,#15312f 0 5px,#132321 5px 10px);border:1px solid #285651}.sp-checkout-qr-label small{color:#b7c7c7;font-size:7px;line-height:1.2;text-align:center;max-width:100px}
+/* Editorial type and motion */
+.sp-site{font-family:Manrope,Arial,sans-serif}
+.sp-site h1,.sp-site h2,.sp-site h3,.sp-brand{font-family:'Space Grotesk',Manrope,sans-serif}
+.sp-menu-strokes{width:20px;height:18px;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0}
+.sp-menu-strokes i{display:block;height:1.6px;width:100%;border-radius:3px;background:currentColor;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .2s,width .38s}
+.sp-menu-strokes i:nth-child(2){width:70%}
+.sp-menu-toggle[aria-expanded=true] .sp-menu-strokes i:first-child{transform:translateY(6.2px) rotate(45deg)}
+.sp-menu-toggle[aria-expanded=true] .sp-menu-strokes i:nth-child(2){opacity:0;transform:translateX(-7px)}
+.sp-menu-toggle[aria-expanded=true] .sp-menu-strokes i:last-child{transform:translateY(-6.2px) rotate(-45deg)}
+.sp-mobile-menu{transform-origin:top right;animation:sp-menu-open .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes sp-menu-open{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sp-site [data-reveal]{opacity:0;transform:translate3d(0,34px,0);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.sp-site [data-reveal=left]{transform:translate3d(-35px,12px,0)}
+.sp-site [data-reveal=scale]{transform:translate3d(0,22px,0) scale(.94)}
+.sp-site [data-reveal].sp-revealed{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.sp-scroll-stage{background:#0d0e10;overflow:hidden}
+.sp-scroll-message{text-align:center;padding:24px;max-width:680px;margin:auto}
+.sp-scroll-message h2{font-size:clamp(2.3rem,5vw,5rem);color:#fff}
+.sp-scroll-message p{margin:12px 0 24px;color:#d2d5d7;font-size:clamp(1rem,2vw,1.25rem)}
+.sp-scroll-message .sp-pill-button{display:inline-flex}
+@media(prefers-reduced-motion:reduce){.sp-site [data-reveal]{opacity:1;transform:none;transition:none}.sp-mobile-menu{animation:none}}
+.sp-focus-line{color:#dcebea;font-size:clamp(16px,2vw,22px);margin:22px 0 28px}

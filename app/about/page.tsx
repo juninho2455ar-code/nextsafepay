@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { ArrowUpRight, Check, Code2, LifeBuoy, ReceiptText, ShieldCheck, Wallet } from 'lucide-react'
 import { MarketingNav, MarketingFooter, SectionEyebrow } from '@/components/marketing-shell'
 import { DashboardPreview, PixVisual, CodeVisual } from '@/components/marketing-visuals'
+import { ScrollReveal } from '@/components/scroll-reveal'
 import '../showcase.css'
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  return <main id="main-content" tabIndex={-1} className="sp-site sp-about"><MarketingNav/>
+  return <main id="main-content" tabIndex={-1} className="sp-site sp-about"><ScrollReveal/><MarketingNav/>
     <section className="sp-about-hero"><div className="sp-about-mosaic" aria-hidden="true"/><div className="sp-wrap"><div className="sp-about-kicker"><Image src="/nextsafe-mark.png" alt="" width={46} height={46}/><span>NextSafePay</span></div><SectionEyebrow>SOBRE A PLATAFORMA</SectionEyebrow><h1>Um jeito mais claro<br/>de cuidar dos seus <em>pagamentos.</em></h1><p>Você cria a cobrança. A NextSafePay reúne o status, as movimentações e as ferramentas para acompanhar o que acontece depois.</p><div className="sp-about-hero-actions"><Link href="/signup" className="sp-pill-button sp-pill-white">Criar minha conta <span><ArrowUpRight size={17}/></span></Link><Link href="#como-funciona" className="sp-pill-button sp-pill-dark">Conheça a plataforma <span><ArrowUpRight size={17}/></span></Link></div></div></section>
 
     <section className="sp-about-statement sp-wrap"><SectionEyebrow>NOSSA PROPOSTA</SectionEyebrow><div><h2>Uma cobrança é mais do que um QR Code.</h2><p>Quem vende precisa saber o que foi pago, o que ainda está pendente e quanto está disponível. Criamos uma experiência em que essas respostas ficam perto de quem toma as decisões.</p></div></section>

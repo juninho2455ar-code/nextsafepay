@@ -13,6 +13,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { Logo } from '@/components/icons'
 import '../marketing.css'
+import './docs-dark.css'
 
 interface NavItem {
   label: string

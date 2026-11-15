@@ -71,8 +71,15 @@ export default function CheckoutPage() {
     try {
       const res = await createPaymentLinkCharge(slug, { name, document, email })
       if (res.success) {
-        setCopyPaste(res.data.copyPaste || '')
-        setQrcodeUrl(res.data.qrcodeUrl || '')
+        const pixPayload = /^000201/.test(String(res.data.copyPaste || '').trim()) ? String(res.data.copyPaste).trim() : ''
+        const qrImage = res.data.qrcodeUrl || ''
+        if (!pixPayload && !qrImage) {
+          setErrorMsg('A provedora não entregou um QR Pix válido. Não faça o pagamento; tente novamente ou contate o suporte.')
+          setStep('error')
+          return
+        }
+        setCopyPaste(pixPayload)
+        setQrcodeUrl(qrImage)
         setPaymentId(res.data.id)
         setStep('pix')
       } else {
@@ -159,12 +166,12 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <p className="ckt-muted ckt-small">Escaneie o QR Code ou copie o código abaixo no app do seu banco.</p>
-                <div className="ckt-copypaste">
+                {copyPaste && <div className="ckt-copypaste">
                   <span className="ckt-copypaste-text">{copyPaste || '••••••••••••••••••••••••••••••••'}</span>
                   <button type="button" onClick={handleCopy} className="ckt-copy-btn" aria-label="Copiar código PIX">
                     {copied ? <Check size={15} className="ckt-copied" /> : <Copy size={15} />}
                   </button>
-                </div>
+                </div>}
                 <div className="ckt-waiting"><span className="ckt-waiting-dot" />Aguardando confirmação do pagamento...</div>
               </div>
             )}
