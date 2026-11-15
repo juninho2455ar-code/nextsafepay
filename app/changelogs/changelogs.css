@@ -1,0 +1,49 @@
+/* Dark changelog theme, scoped so the rest of the marketing pages keep their own palette. */
+body:has(.nsp-changelog-page) { background:#080909; color:#f3f5f4; }
+body:has(.nsp-changelog-page) .ns-changelog-navbar { background:rgba(11,12,12,.94)!important; border-color:#242727!important; color:#f5f7f6; }
+body:has(.nsp-changelog-page) .ns-changelog-navbar .ns-marketing-wordmark { color:#f5f7f6!important; }
+body:has(.nsp-changelog-page) .ns-changelog-navbar .text-foreground,
+body:has(.nsp-changelog-page) .ns-changelog-navbar .text-foreground\/90,
+body:has(.nsp-changelog-page) .ns-changelog-navbar .text-foreground\/75,
+body:has(.nsp-changelog-page) .ns-changelog-navbar .text-foreground\/60 { color:#e9edeb!important; }
+body:has(.nsp-changelog-page) .ns-changelog-navbar #public-mobile-nav { background:#101212!important; border-color:#292d2d!important; }
+body:has(.nsp-changelog-page) .ns-changelog-navbar #public-mobile-nav a { color:#d8ddda!important; }
+body:has(.nsp-changelog-page) .ns-changelog-footer { background:#0d0f0f!important; border-color:#242727!important; color:#f1f4f2; }
+body:has(.nsp-changelog-page) .ns-changelog-footer .text-foreground\/90,
+body:has(.nsp-changelog-page) .ns-changelog-footer .text-foreground\/70,
+body:has(.nsp-changelog-page) .ns-changelog-footer .text-foreground\/60 { color:#aab1ae!important; }
+.nsp-site.nsp-interior.nsp-changelog-page { --nsp-ink:#f3f5f4; --nsp-muted:#a4aaa7; --nsp-line:#282c2a; --nsp-blue:#4ad5a5; --nsp-soft:#111414; --nsp-white:#fff; min-height:calc(100vh - 70px); background:#080909!important; color:#f3f5f4!important; }
+.nsp-site.nsp-interior.nsp-changelog-page h1,
+.nsp-site.nsp-interior.nsp-changelog-page h2,
+.nsp-site.nsp-interior.nsp-changelog-page h3 { color:#f5f7f6!important; }
+.nsp-site.nsp-interior.nsp-changelog-page p { color:#a7adab!important; }
+.nsp-site.nsp-interior.nsp-changelog-page .text-foreground { color:#f3f5f4!important; }
+.nsp-site.nsp-interior.nsp-changelog-page .text-foreground\/70 { color:#c1c6c4!important; }
+.nsp-site.nsp-interior.nsp-changelog-page .text-foreground\/60 { color:#a7adab!important; }
+.nsp-site.nsp-interior.nsp-changelog-page .text-foreground\/50,
+.nsp-site.nsp-interior.nsp-changelog-page .text-foreground\/40 { color:#858d89!important; }
+.nsp-site.nsp-interior.nsp-changelog-page .text-primary { color:#48d4a4!important; }
+.nsp-changelog-page .max-w-4xl { max-width:900px; }
+.nsp-changelog-page .max-w-4xl > .text-center { margin-bottom:clamp(42px,7vw,74px); }
+.nsp-changelog-page .max-w-4xl > .text-center h1 { font-size:clamp(2.35rem,7vw,4rem); letter-spacing:-.055em; }
+.nsp-changelog-page .max-w-4xl > .text-center p { max-width:610px; margin-inline:auto; font-size:clamp(1rem,2.4vw,1.16rem); }
+.nsp-changelog-page .space-y-12 > .relative > a { border-color:#272b29; background:linear-gradient(145deg,#121515,#0f1111 68%); }
+.nsp-changelog-page .space-y-12 > .relative > a:hover { border-color:rgba(72,212,164,.34); box-shadow:0 24px 65px rgba(0,0,0,.35); }
+.nsp-changelog-page .space-y-12 > .relative > a > img { max-height:320px; object-fit:cover; }
+.nsp-changelog-page .space-y-12 > .relative > a h3 { font-size:clamp(1.25rem,3.4vw,1.75rem); line-height:1.2; }
+.nsp-changelog-page .space-y-12 > .relative > a .text-primary { color:#4bd7a7!important; }
+.nsp-changelog-page .space-y-12 > .relative > a .text-foreground\/60 { color:#aeb5b1!important; }
+.nsp-changelog-page .space-y-12 > .relative > a .text-foreground\/40 { color:#858d89!important; }
+.nsp-changelog-page .space-y-12 > .relative > a .text-foreground\/70 { color:#b8bfbb!important; }
+.nsp-changelog-page .space-y-12 > .relative > a .border-foreground\/5 { border-color:#252a28!important; }
+.nsp-changelog-page .max-w-3xl { max-width:820px; }
+.nsp-changelog-page .max-w-3xl > div > img { max-height:390px; object-fit:cover; }
+@media(max-width:640px){
+  .nsp-site.nsp-interior.nsp-changelog-page { padding-top:clamp(52px,14vw,78px); padding-bottom:70px; }
+  .nsp-changelog-page .space-y-12 { gap:22px; }
+  .nsp-changelog-page .space-y-12 > .relative > a > div { gap:14px; padding:20px!important; }
+  .nsp-changelog-page .space-y-12 > .relative > a h3 { font-size:1.25rem; }
+  .nsp-changelog-page .space-y-12 > .relative > div.mt-12 { margin-top:22px; }
+  .nsp-changelog-page .max-w-4xl > .text-center { margin-bottom:38px; }
+  .nsp-changelog-page .max-w-4xl > .text-center h1 { font-size:2.5rem; }
+}

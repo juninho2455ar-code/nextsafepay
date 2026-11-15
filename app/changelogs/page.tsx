@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWandSparkles, faArrowRight, faCheck } from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from 'react'
 import { fetchChangelogs, getTypeColor, getTypeLabel, formatDate, type Changelog } from '@/lib/changelogs'
+import './changelogs.css'
 
 export default function ChangelogsPage() {
   const [changelogs, setChangelogs] = useState<Changelog[]>([])
@@ -20,7 +21,7 @@ export default function ChangelogsPage() {
   }, [])
 
   return (
-    <main className="nsp-site nsp-interior min-h-screen py-20 px-4 md:px-6 relative overflow-hidden">
+    <main className="nsp-site nsp-interior nsp-changelog-page min-h-screen py-20 px-4 md:px-6 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
