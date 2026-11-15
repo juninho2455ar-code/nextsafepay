@@ -64,6 +64,7 @@ export default function ChangelogDetailPage() {
                     className="space-y-8"
                 >
                     {/* Header */}
+                    {changelog.banner && <img src={changelog.banner} alt={`Banner: ${changelog.title}`} className="w-full max-h-[420px] rounded-2xl border border-white/10 object-cover" />}
                     <div className="space-y-4">
                         <div className="flex items-center gap-3 flex-wrap">
                             <span className="text-sm font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">

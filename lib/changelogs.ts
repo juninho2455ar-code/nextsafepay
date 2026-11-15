@@ -8,6 +8,7 @@ export interface Changelog {
     date: string
     title: string
     description: string
+    banner?: string
     type: ChangelogType | 'rocket'
     changes: string[]
 }

@@ -160,6 +160,44 @@
 .lp-head > button { position: absolute; top: 0; right: 0; min-height: 39px; background: #262626; color: #fafafa; padding-inline: 11px; white-space: nowrap; }
 .lp-head h1 { padding-right: 93px; }
 .lp-head .lp-subtitle { margin-top: 7px; }
+.lp-feedback{margin:-8px 0 16px;padding:11px 14px;border:1px solid rgba(62,207,142,.2);border-radius:12px;background:rgba(62,207,142,.07);color:#b7e8d0;font-size:13px;animation:lpFadeUp .2s ease both}
+.lp-list-hint{display:flex;align-items:center;gap:7px;margin-top:16px;color:#858b8d;font-size:12px}
+.lp-back{display:inline-flex;align-items:center;gap:8px;margin:4px 0 22px;color:#a8adaf;font-size:13px;text-decoration:none;transition:color .2s,transform .2s}
+.lp-back:hover{color:#f5f5f7;transform:translateX(-2px)}
+.lp-create-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:18px;align-items:start}
+.lp-create-card,.lp-preview-card{border:1px solid #282b2c;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,rgba(44,83,70,.11),transparent 38%),#121414;padding:clamp(18px,3vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.16)}
+.lp-create-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px}
+.lp-create-icon,.lp-preview-logo{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid rgba(62,207,142,.24);border-radius:15px;background:rgba(62,207,142,.09);color:#4ed9a0}
+.lp-eyebrow{display:block;color:#62c9a1;font-size:10px;font-weight:750;letter-spacing:.18em}
+.lp-create-heading .lp-title{margin-top:5px;font-size:24px}
+.lp-create-heading .lp-subtitle{max-width:470px;line-height:1.6}
+.lp-create-form{gap:17px}
+.lp-field small{color:#7e8586;font-size:11px;font-weight:400}
+.lp-create-form .lp-input{width:100%;min-height:48px;border-radius:13px;background:#0d0f0f;padding:12px 14px}
+.lp-create-form .lp-textarea{min-height:88px}
+.lp-create-form .lp-slug-wrap{min-height:48px;border-radius:13px;background:#0d0f0f}
+.lp-create-form .lp-slug-prefix{overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.lp-create-form .lp-slug-input{min-width:0}
+.lp-amount-field{position:relative}
+.lp-amount-field>span{position:absolute;left:14px;top:50%;z-index:1;transform:translateY(-50%);color:#858b8d;font-size:13px}
+.lp-amount-field .lp-input{padding-left:42px}
+.lp-secure-note{display:flex;align-items:flex-start;gap:9px;padding:12px 13px;border:1px solid rgba(62,207,142,.13);border-radius:12px;background:rgba(62,207,142,.045);color:#9fb4aa;font-size:12px;line-height:1.55}
+.lp-secure-note svg{flex:none;color:#4ed9a0}
+.lp-create-form .lp-btn-primary{min-height:48px;justify-content:center;border-radius:999px;background:#f4f5f3;color:#111;font-weight:700}
+.lp-preview-card{position:sticky;top:20px;padding:20px}
+.lp-preview-top{display:flex;align-items:center;gap:10px;margin-top:20px;padding-bottom:16px;border-bottom:1px solid #282b2c;color:#f3f4f3;font-size:13px;font-weight:650}
+.lp-preview-logo{width:34px;height:34px;border-radius:11px}
+.lp-preview-live{display:flex;align-items:center;gap:6px;margin-left:auto;color:#8da399;font-size:10px;font-weight:500}
+.lp-preview-live i{width:6px;height:6px;border-radius:50%;background:#48d39a;box-shadow:0 0 10px rgba(72,211,154,.55)}
+.lp-preview-product{display:grid;gap:9px;padding:20px 0 16px}
+.lp-preview-product>span,.lp-preview-price>span{color:#89918e;font-size:11px}
+.lp-preview-product strong{color:#f5f7f5;font-size:18px;letter-spacing:-.02em}
+.lp-preview-product p{margin:0;color:#929a97;font-size:12px;line-height:1.5}
+.lp-preview-price{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #282b2c;color:#f5f7f5}
+.lp-preview-price strong{font-size:19px;font-variant-numeric:tabular-nums}
+.lp-preview-pay{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;padding:13px;border-radius:999px;background:#f4f5f3;color:#121414;font-size:13px;font-weight:700}
+.lp-preview-url{margin-top:12px;overflow-wrap:anywhere;text-align:center;color:#717977;font-family:monospace;font-size:10px}
+@media(max-width:760px){.lp-create-layout{grid-template-columns:1fr}.lp-preview-card{position:static}.lp-create-heading .lp-title{font-size:21px}}
 .lp-link-slug { display: inline-flex; align-items: center; gap: 4px; overflow-wrap: anywhere; }
 .lp-stat-label { color: #a3a3a3; }
 .lp-stat-value-green, .lp-link-revenue { color: #00df88; }

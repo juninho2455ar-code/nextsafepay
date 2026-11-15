@@ -12,16 +12,17 @@ type Row = {
   date: string
   title: string
   description: string
+  banner?: string
   type: ChangelogType | 'rocket'
   changes: string[]
   published: boolean
 }
 
-type FormState = { id: string | null; version: string; date: string; title: string; description: string; type: string; changes: string; published: boolean }
+type FormState = { id: string | null; version: string; date: string; title: string; description: string; banner: string; type: string; changes: string; published: boolean }
 
 const TYPES = ['feature', 'improvement', 'fix', 'security', 'style', 'rocket'] as const
 const today = () => new Date().toISOString().slice(0, 10)
-const empty = (): FormState => ({ id: null, version: '', date: today(), title: '', description: '', type: 'feature', changes: '', published: true })
+const empty = (): FormState => ({ id: null, version: '', date: today(), title: '', description: '', banner: '', type: 'feature', changes: '', published: true })
 
 const field = 'w-full rounded-lg border border-foreground/10 bg-background px-3 py-3 text-foreground outline-none focus:border-primary'
 
@@ -46,7 +47,7 @@ export function ChangelogsSection() {
 
   const edit = (r: Row) => {
     setSuccess(''); setError('')
-    setForm({ id: r._id, version: r.version, date: r.date.slice(0, 10), title: r.title, description: r.description || '', type: r.type, changes: (r.changes || []).join('\n'), published: r.published !== false })
+    setForm({ id: r._id, version: r.version, date: r.date.slice(0, 10), title: r.title, description: r.description || '', banner: r.banner || '', type: r.type, changes: (r.changes || []).join('\n'), published: r.published !== false })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -59,6 +60,7 @@ export function ChangelogsSection() {
       date: form.date,
       title: form.title.trim(),
       description: form.description.trim(),
+      banner: form.banner,
       type: form.type,
       published: form.published,
       changes: form.changes.split('\n').map((l) => l.trim()).filter(Boolean),
@@ -115,6 +117,7 @@ export function ChangelogsSection() {
       </div>
       <label className="block space-y-2"><span className="block text-sm font-medium text-foreground">Título</span><input className={field} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} maxLength={140} required /></label>
       <label className="block space-y-2"><span className="block text-sm font-medium text-foreground">Resumo</span><textarea className={field + ' resize-y'} rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} maxLength={1000} /></label>
+      <label className="block space-y-2"><span className="block text-sm font-medium text-foreground">Banner da atualização</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" className={field + ' file:mr-3 file:rounded-lg file:border-0 file:bg-foreground/10 file:px-3 file:py-2'} onChange={(e) => { const input=e.currentTarget; const file=input.files?.[0]; if (!file) return; if (file.size > 2_500_000) { setError('O banner precisa ter até 2,5 MB.'); input.value=''; return } const reader=new FileReader(); reader.onload=()=>{setForm(current=>current?{...current,banner:String(reader.result||'')}:current);setError('')}; reader.readAsDataURL(file) }} /><span className="block text-xs text-muted-foreground">Imagem horizontal, PNG/JPG/WebP/GIF, até 2,5 MB.</span>{form.banner && <div className="overflow-hidden rounded-xl border border-foreground/10"><img src={form.banner} alt="Prévia do banner do changelog" className="max-h-56 w-full object-cover"/><button type="button" onClick={()=>setForm({...form,banner:''})} className="px-3 py-2 text-xs text-muted-foreground">Remover banner</button></div>}</label>
       <label className="block space-y-2"><span className="block text-sm font-medium text-foreground">O que mudou (uma linha por item)</span><textarea className={field + ' resize-y'} rows={6} value={form.changes} onChange={(e) => setForm({ ...form, changes: e.target.value })} placeholder={'Novo painel de limites\nCorreção na tela de transferir'} /></label>
       <label className="flex items-center gap-2 text-sm text-foreground"><input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} /> Publicado (visível no site)</label>
       <div className="flex justify-end gap-3">
@@ -127,7 +130,7 @@ export function ChangelogsSection() {
       <div className="space-y-3">
         {rows.map((r) => (
           <div key={r._id} className="flex flex-col gap-3 rounded-xl border border-foreground/10 bg-card p-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0 space-y-1">
+            <div className="min-w-0 space-y-1">{r.banner && <img src={r.banner} alt="Banner do changelog" className="mb-3 max-h-32 w-full rounded-lg object-cover"/>}
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-bold text-primary">v{r.version}</span>
                 <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${getTypeColor(r.type)}`}>{getTypeLabel(r.type)}</span>
