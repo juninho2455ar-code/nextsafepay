@@ -301,3 +301,19 @@ html { -webkit-tap-highlight-color: transparent; }
   .ns-public-page-enter { animation:ns-public-page-enter .28s ease-out both; }
   @keyframes ns-public-page-enter { from { opacity:.75; transform:translateY(5px); } to { opacity:1; transform:none; } }
 }
+ .global-update-banner{position:relative;z-index:40;margin:10px auto 0;width:min(1280px,calc(100% - 32px));overflow:hidden;border:1px solid rgba(92,205,170,.2);border-radius:16px;background:#101311;color:#f4f6f5;box-shadow:0 10px 34px rgba(0,0,0,.22);animation:update-banner-in .45s cubic-bezier(.2,.75,.25,1) both}
+.global-update-banner__image{display:block;width:100%;max-height:150px;object-fit:cover}
+.global-update-banner__body{display:flex;align-items:center;gap:16px;padding:12px 14px}
+.global-update-banner__copy{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.global-update-banner__copy>svg{flex:none;color:#5bd2ad}
+.global-update-banner__copy strong{display:block;font-size:14px;font-weight:700;line-height:1.35}
+.global-update-banner__copy p{margin:3px 0 0;color:#a5aba8;font-size:12px;line-height:1.45}
+.global-update-banner__timer{display:flex;align-items:center;gap:5px;color:#eafbf5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.global-update-banner__timer>div{display:flex;align-items:baseline;gap:3px}
+.global-update-banner__timer small{color:#9aa7a2;font-size:9px}
+.global-update-banner__timer>span{color:#5bd2ad}
+.global-update-banner__live{color:#5bd2ad;font-size:12px;white-space:nowrap}
+.global-update-banner__body>button{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;color:#9ba5a1;transition:background .2s,color .2s}
+.global-update-banner__body>button:hover{background:#202824;color:white}
+@keyframes update-banner-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.global-update-banner{width:calc(100% - 20px);margin-top:8px;border-radius:13px}.global-update-banner__body{align-items:flex-start;flex-wrap:wrap;gap:8px;padding:11px}.global-update-banner__copy{flex-basis:calc(100% - 38px)}.global-update-banner__body>button{order:2;margin-left:auto}.global-update-banner__timer{margin-left:29px;gap:4px}.global-update-banner__timer>div{gap:2px}.global-update-banner__timer small{font-size:8px}.global-update-banner__timer .counter{font-size:18px!important}}
