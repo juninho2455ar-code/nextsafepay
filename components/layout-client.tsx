@@ -35,6 +35,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   const isLogin = pathname === '/login'
   const isSignup = pathname === '/signup'
   const isAuth = isLogin || isSignup
+  const isMarketingRedesign = isHome || isAbout
 
   return (
     <ErrorBoundary>
@@ -42,7 +43,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
         {showIntro && <><noscript><style>{'.nsp-brand-intro { display: none }'}</style></noscript><BrandIntro onDismiss={dismissIntro} /></>}
         <div className={`nsp-intro-content relative flex flex-col ${hideLayout ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
           {!hideLayout && <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:font-semibold focus:text-primary-foreground">Pular para o conteúdo</a>}
-          {!hideLayout && !isDocs && !isAuth && <Navbar />}
+          {!hideLayout && !isDocs && !isAuth && !isMarketingRedesign && <Navbar />}
           <div className={`${isHome ? 'overflow-x-clip' : 'overflow-x-hidden'} flex-grow flex flex-col`}>
             {hideLayout ? children : isAuth ? (
               <div key={pathname} className="flex-grow">{children}</div>
@@ -53,7 +54,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
                 {children}
               </main>
             )}
-            {!hideLayout && !isDocs && !isAuth && <Footer />}
+            {!hideLayout && !isDocs && !isAuth && !isMarketingRedesign && <Footer />}
           </div>
         </div>
         {!showIntro && <CookieConsent />}
