@@ -30,8 +30,10 @@ export function Navbar() {
 
   const isExternalLink = (href: string) => href.startsWith('http://') || href.startsWith('https://')
 
+  const isChangelog = !!pathname?.startsWith('/changelogs')
+
   return (
-    <header className={`py-4 sticky top-0 z-50 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/85 border-b border-foreground/10 ${isMarketing ? 'ns-marketing-navbar' : ''}`}>
+    <header className={`py-4 sticky top-0 z-50 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/85 border-b border-foreground/10 ${isMarketing ? 'ns-marketing-navbar' : ''} ${isChangelog ? 'ns-changelog-navbar' : ''}`}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between w-full">
           {/* Logo - Left */}

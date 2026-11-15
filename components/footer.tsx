@@ -26,7 +26,7 @@ export function Footer() {
   const isExternalLink = (href: string) => href.startsWith('http://') || href.startsWith('https://')
 
   return (
-    <footer className={`flex flex-col py-10 border-t border-foreground/10 w-full ${isMarketing ? 'ns-marketing-footer' : ''}`}>
+    <footer className={`flex flex-col py-10 border-t border-foreground/10 w-full ${isMarketing ? 'ns-marketing-footer' : ''} ${pathname?.startsWith('/changelogs') ? 'ns-changelog-footer' : ''}`}>
       <section className="flex w-full flex-col md:flex-row gap-5 md:gap-20 max-w-7xl mx-auto px-6 md:justify-between">
         <div className="flex flex-col gap-2 md:justify-center">
           <div className="flex items-center justify-start gap-3">
