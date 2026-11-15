@@ -1,68 +1,41 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, Check, CheckCircle2, Code2, LifeBuoy, LockKeyhole, QrCode, ReceiptText, Shield } from 'lucide-react'
-import { FeeCalculator } from '@/components/home/fee-calculator'
-import { BlueScrollExperience } from '@/components/home/blue-scroll-experience'
-import { HomeMotion } from '@/components/home/home-motion'
-import { PhonePreview } from '@/components/home/phone-preview'
-import { Logo } from '@/components/icons'
-import { SUPPORT_EMAIL } from '@/lib/site-info'
-import './marketing.css'
-import './brand-refinement.css'
-import './editorial-redesign.css'
+import { ArrowUpRight, Check, Code2, Copy, LifeBuoy, LockKeyhole, ReceiptText, ShieldCheck, Wallet } from 'lucide-react'
+import { DashboardPreview, PixVisual, WithdrawVisual, CheckoutVisual, CodeVisual } from '@/components/marketing-visuals'
+import { MarketingNav, MarketingFooter, SectionEyebrow } from '@/components/marketing-shell'
+import { MarketingFees } from '@/components/marketing-fees'
+import './showcase.css'
 
 export const metadata: Metadata = {
-  title: 'NextSafePay | Pix que acompanha o ritmo do seu negócio',
-  description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix. Crie cobranças, acompanhe confirmações e consulte seu extrato.',
+  title: 'NextSafePay | Pix e gestão de pagamentos para o seu negócio',
+  description: 'Receba por Pix, crie links de pagamento e acompanhe cada movimentação. Conheça a NextSafePay.',
   alternates: { canonical: '/' },
-  openGraph: { title: 'NextSafePay | Pagamentos online para o seu negócio', description: 'Receba por Pix com ferramentas de cobrança, gestão financeira e integração.', images: [{ url: '/nextsafe-social-banner.png', width: 1536, height: 807 }] },
-  twitter: { card: 'summary_large_image', images: ['/nextsafe-social-banner.png'] },
+  openGraph: { title: 'NextSafePay | Seu Pix, mais claro', description: 'Cobranças Pix, extrato e integração em uma plataforma para o seu negócio.', images: [{ url: '/nextsafe-social-banner.png', width: 1536, height: 807 }] },
 }
 
 const faqs = [
-  ['Preciso pagar mensalidade?', 'Não há mensalidade para manter uma conta. As cobranças de taxas dependem das operações realizadas; consulte a página de taxas e as condições da sua conta.'],
-  ['A NextSafePay aceita cartão e boleto?', 'Não. Atualmente, o meio de pagamento oferecido é Pix.'],
-  ['Como uma cobrança é confirmada?', 'A confirmação depende do processamento das provedoras e da validação no servidor. Consulte o status da operação no painel, e não apenas a mensagem na tela do pagador.'],
-  ['Posso integrar em outro site?', 'Sim. Use as rotas de cobrança e consulta disponíveis na documentação da API. As credenciais devem permanecer no servidor.'],
-  ['Como funcionam os saques?', 'O saque depende do saldo disponível e das regras da conta e da provedora que recebeu o valor. Valores de origens diferentes podem exigir saques separados.'],
-  ['Onde posso falar com o suporte?', `Use a página de suporte ou escreva para ${SUPPORT_EMAIL}.`],
+  ['Tem mensalidade?', 'Não há mensalidade para manter a conta. As tarifas são aplicadas conforme a operação e as condições da sua conta.'],
+  ['Aceita cartão ou boleto?', 'Atualmente, a NextSafePay trabalha com pagamentos Pix.'],
+  ['Como sei se o Pix foi pago?', 'Consulte o status da cobrança no painel ou pela API. A confirmação depende da validação da operação no servidor.'],
+  ['Posso integrar ao meu site?', 'Sim. A documentação apresenta as rotas de criação e consulta de cobranças. Guarde suas credenciais no servidor.'],
+  ['Como funcionam os saques?', 'O saque depende do saldo disponível, da origem do pagamento e das regras aplicáveis à sua conta.'],
 ]
 
 export default function Home() {
-  return (
-    <main id="main-content" tabIndex={-1} className="nsp-site nsp-home">
-      <section className="nsp-hero" aria-labelledby="nsp-title">
-        <Image src="/nextsafe-home-hero.png" alt="" fill priority sizes="100vw" quality={90} className="nsp-hero-wallpaper" />
-        <div className="nsp-hero-grid nsp-container">
-          <div className="nsp-hero-content">
-            
-            <h1 id="nsp-title">Sua operação cresce.<br /><em>A NextSafePay acompanha.</em></h1>
-            <p>Cobre por Pix, veja o que foi pago e saiba para onde cada valor vai. Sem telas confusas. Sem precisar adivinhar o status de uma venda.</p>
-            <div className="nsp-hero-actions"><Link className="nsp-button nsp-button-blue" href="/signup">Criar conta grátis <ArrowUpRight size={17}/></Link><Link className="nsp-button-text" href="#produto">Conhecer o produto <ArrowDown size={17}/></Link></div>
-            <div className="nsp-hero-micro"><span><Check size={15}/> Apenas Pix</span><span><Check size={15}/> Sem mensalidade</span><span><Check size={15}/> API para integrar</span></div>
-          </div>
-          <PhonePreview />
-        </div>
-        <div className="nsp-hero-bottom nsp-container"><a href="#produto">DESÇA PARA EXPLORAR ↓</a></div>
-      </section>
+  return <main id="main-content" tabIndex={-1} className="sp-site sp-home"><MarketingNav/>
+    <section className="sp-hero" aria-labelledby="sp-home-title"><div className="sp-hero-mosaic" aria-hidden="true"/><div className="sp-wrap sp-hero-inner"><div className="sp-hero-copy"><span className="sp-hero-pill"><span/> NEXTSAFE PAYMENTS</span><h1 id="sp-home-title">NextSafePay<span className="sp-hero-dot">.</span></h1><p>Receba, acompanhe e gerencie seus pagamentos Pix em um só lugar.</p><div className="sp-hero-points"><span><Check size={16}/> Sem mensalidade</span><span><Check size={16}/> Cobranças Pix</span><span><Check size={16}/> Integração por API</span></div><div className="sp-hero-actions"><Link href="/signup" className="sp-pill-button sp-pill-white">Criar minha conta <span><ArrowUpRight size={18}/></span></Link><Link href="#produtos" className="sp-pill-button sp-pill-dark">Conhecer a plataforma <span><ArrowUpRight size={17}/></span></Link></div></div><DashboardPreview/></div></section>
 
-      <section className="nsp-story" id="produto" aria-labelledby="nsp-story-title"><div className="nsp-container nsp-story-grid"><div className="nsp-story-head"><h2 id="nsp-story-title">Você vende.<br/><em>O Pix não pode virar bagunça.</em></h2></div><div className="nsp-story-copy"><p>Uma venda tem começo, meio e confirmação. A NextSafePay deixa essas etapas visíveis para que o seu negócio avance com contexto, não com suposições.</p><Link className="nsp-editorial-link" href="/about">O que a plataforma faz <ArrowUpRight size={18}/></Link></div></div><div className="nsp-container nsp-story-rail"><div><strong>Crie uma cobrança</strong><p>Valor, QR Code e Pix copia e cola no mesmo fluxo.</p></div><div><strong>Aguarde a confirmação</strong><p>O pagamento aparece conforme a validação da operação.</p></div><div><strong>Acompanhe o saldo</strong><p>Consulte entradas, taxas e movimentações no painel.</p></div></div></section>
+    <section id="produtos" className="sp-section sp-products sp-wrap" aria-labelledby="sp-products-title"><SectionEyebrow>PRODUTOS</SectionEyebrow><h2 id="sp-products-title">Mais clareza. Mais controle.</h2><p className="sp-section-lede">Do primeiro QR Code à conferência do extrato, cada etapa fica no seu alcance.</p><div className="sp-products-grid"><article className="sp-product-card"><PixVisual/><div className="sp-product-copy"><div className="sp-product-icon"><Wallet size={19}/></div><h3>Receba por Pix</h3><p>Gere cobranças e acompanhe a confirmação de cada pagamento no painel.</p></div></article><article className="sp-product-card"><WithdrawVisual/><div className="sp-product-copy"><div className="sp-product-icon"><ReceiptText size={19}/></div><h3>Saques e extrato</h3><p>Consulte saldo, taxas e movimentações antes de solicitar um saque.</p></div></article><article className="sp-product-card"><CheckoutVisual/><div className="sp-product-copy"><div className="sp-product-icon"><Copy size={19}/></div><h3>Links de pagamento</h3><p>Compartilhe uma página de cobrança Pix com o seu cliente e confira o resultado.</p></div></article></div></section>
 
-      <BlueScrollExperience />
-      <HomeMotion />
+    <MarketingFees/>
 
-      <section className="nsp-services" aria-labelledby="nsp-services-title"><div className="nsp-container"><div className="nsp-section-head"><h2 id="nsp-services-title">Pagamentos no centro.<br/><em>O resto, no seu controle.</em></h2><p>Sem uma lista interminável de promessas. Os recursos que você realmente usa para receber.</p></div><div className="nsp-services-layout"><article className="nsp-service-feature"><div className="nsp-service-fig"><QrCode size={42} strokeWidth={1.4}/><div className="nsp-service-brand"><Logo size={76} width={76} height={76}/></div></div><div className="nsp-service-bottom"><h3>Pix criado em poucos passos.</h3><p>Gere o valor, compartilhe o código e acompanhe a cobrança na área de transações.</p><Link href="/signup">Criar conta <ArrowUpRight size={17}/></Link></div></article><div className="nsp-service-stack"><article><div><ReceiptText size={23}/></div><h3>Cada movimentação tem um registro.</h3><p>Entradas, saídas e operações organizadas para facilitar a conferência.</p></article><article className="nsp-service-dark"><div><Code2 size={23}/></div><h3>Seu site conversa com o Pix.</h3><p>Integre cobranças e consultas ao seu sistema, sem expor sua chave no navegador.</p><Link href="/docs">Abrir documentação <ArrowUpRight size={17}/></Link></article></div></div></div></section>
+    <section id="integracao" className="sp-section sp-integration sp-wrap" aria-labelledby="sp-integrate-title"><SectionEyebrow>RECURSOS</SectionEyebrow><h2 id="sp-integrate-title">Integre do seu jeito.</h2><p className="sp-section-lede">Documentação e exemplos para conectar as cobranças ao fluxo do seu negócio.</p><div className="sp-resource-grid"><article className="sp-resource-card"><CodeVisual/><div className="sp-resource-copy"><h3>Documentação da API</h3><p>Rotas de cobrança e consulta, autenticação e respostas explicadas para quem vai integrar.</p><Link href="/docs">Abrir documentação <ArrowUpRight size={17}/></Link></div></article><article className="sp-resource-card"><div className="sp-webhook-art"><div className="sp-webhook-line"/><div><Code2 size={19}/><span>Seu sistema</span></div><div><ShieldCheck size={19}/><span>Webhook assinado</span></div><div><Check size={19}/><span>Status atualizado</span></div></div><div className="sp-resource-copy"><h3>Atualizações no seu sistema</h3><p>Receba eventos de pagamento e confira a assinatura antes de processar cada aviso.</p><Link href="/docs/introducao/webhooks">Entender os webhooks <ArrowUpRight size={17}/></Link></div></article></div></section>
 
-      <section className="nsp-api" aria-labelledby="nsp-api-title"><div className="nsp-container nsp-api-grid"><div className="nsp-api-copy"><h2 id="nsp-api-title">Do seu código<br/><em>para o seu caixa.</em></h2><p>Crie cobranças Pix por API, acompanhe o retorno das operações e conecte o financeiro ao fluxo que você já tem.</p><Link className="nsp-button nsp-button-outline-light" href="/docs">Explorar documentação <ArrowUpRight size={17}/></Link></div><div className="nsp-code-window" aria-label="Exemplo ilustrativo de integração com a API"><div className="nsp-code-top"><span><i/><i/><i/></span><b className="nsp-api-brand"><Logo size={18}/> NextSafePay API</b><small>REST API</small></div><pre><code><span className="nsp-code-comment">// Exemplo ilustrativo. Confira a API antes de integrar.</span>{'\n'}<span className="nsp-code-method">POST</span> /payment/create{'\n'}<span className="nsp-code-comment">Authorization: credencial no servidor</span>{'\n'}{'\n'}<span className="nsp-code-brace">{'{'}</span>{'\n'}  <span className="nsp-code-key">"amount"</span>: <span className="nsp-code-num">49.90</span>{'\n'}<span className="nsp-code-brace">{'}'}</span></code></pre><div className="nsp-code-foot"><span className="nsp-live-dot"/> AUTENTICAÇÃO E RESPOSTAS NA DOCUMENTAÇÃO</div></div></div></section>
+    <section className="sp-why sp-wrap" aria-labelledby="sp-why-title"><div><SectionEyebrow>POR QUE A NEXTSAFE</SectionEyebrow><h2 id="sp-why-title">Menos suposição.<br/>Mais informação.</h2><p>Uma cobrança só termina quando o status foi confirmado. O painel reúne o que importa para você conferir antes de agir.</p><Link href="/about">Conheça a NextSafePay <ArrowUpRight size={17}/></Link></div><div className="sp-why-list"><article><span><ShieldCheck size={21}/></span><div><h3>Confirmação com contexto</h3><p>Acompanhe o status da operação no sistema.</p></div></article><article><span><LockKeyhole size={21}/></span><div><h3>Controle da conta</h3><p>Credenciais e configurações sob o seu acesso.</p></div></article><article><span><LifeBuoy size={21}/></span><div><h3>Ajuda quando precisar</h3><p>Atendimento pelos canais oficiais de suporte.</p></div></article></div></section>
 
-      <section className="nsp-fees" id="taxas" aria-labelledby="nsp-fees-title"><div className="nsp-container"><div className="nsp-fees-intro"><div><h2 id="nsp-fees-title">Taxa na mesa.<br/><em>Conta na ponta do lápis.</em></h2></div><p>Escolha um valor e veja uma estimativa. A tarifa Pix informada é fixa. Confira o valor final no sistema antes da operação.</p></div><FeeCalculator/><div className="nsp-fees-more"><Link href="/taxas">Ver tarifas Pix <ArrowUpRight size={17}/></Link><span>As provedoras e o saldo de origem determinam como o saque é processado.</span></div></div></section>
+    <section id="perguntas" className="sp-section sp-faq sp-wrap"><SectionEyebrow>DÚVIDAS</SectionEyebrow><h2>Perguntas frequentes</h2><div className="sp-faq-list">{faqs.map(([q,a])=><details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div></section>
 
-      <section className="nsp-assurance" aria-labelledby="nsp-assurance-title"><div className="nsp-container nsp-assurance-grid"><div><h2 id="nsp-assurance-title">Seu dinheiro exige<br/><em>mais do que um botão bonito.</em></h2></div><div className="nsp-assurance-list"><article><Shield size={21}/><div><h3>Verificação de operações</h3><p>O status é consultado com base no processamento da transação, não em uma mensagem isolada do navegador.</p></div></article><article><LockKeyhole size={21}/><div><h3>Acesso e segurança</h3><p>Credenciais, configurações de conta e recursos de proteção ficam no painel.</p></div></article><article><LifeBuoy size={21}/><div><h3>Quando precisar, fale com a equipe</h3><p>Atendimento pelos canais oficiais. Sem prometer resposta instantânea quando ela não puder ser garantida.</p><Link href="/suporte">Ver suporte <ArrowUpRight size={15}/></Link></div></article></div></div></section>
-
-      <section className="nsp-faq" aria-labelledby="nsp-faq-title"><div className="nsp-container nsp-faq-grid"><div><h2 id="nsp-faq-title">Perguntas diretas.<br/><em>Respostas claras.</em></h2><p>Não encontrou a informação? <Link href="/suporte">Converse com o suporte ↗</Link></p></div><div className="nsp-faq-items">{faqs.map(([q,a])=><details key={q}><summary>{q}<i>+</i></summary><p>{a}</p></details>)}</div></div></section>
-
-      <section className="nsp-end" aria-labelledby="nsp-end-title"><div className="nsp-container nsp-end-inner"><div className="nsp-end-brand"><span><Logo size={36}/></span><strong>NextSafePay</strong></div><h2 id="nsp-end-title">Sua próxima cobrança<br/><em>começa por aqui.</em></h2><Link href="/signup" className="nsp-button nsp-button-white">Criar minha conta <ArrowUpRight size={18}/></Link><div className="nsp-end-legal"><Link href="/terms">Termos</Link><Link href="/privacidade">Privacidade</Link><Link href="/politica-de-cookies">Cookies</Link></div></div></section>
-    </main>
-  )
+    <section className="sp-final sp-wrap"><div className="sp-final-mosaic" aria-hidden="true"/><div><SectionEyebrow>COMECE AGORA</SectionEyebrow><h2>Seu próximo Pix começa aqui.</h2><p>Uma conta para receber, conferir e seguir em frente.</p><div><Link href="/signup" className="sp-pill-button sp-pill-white">Criar minha conta <span><ArrowUpRight size={18}/></span></Link><Link href="/suporte" className="sp-pill-button sp-pill-dark">Falar com suporte <span><LifeBuoy size={17}/></span></Link></div></div></section>
+    <MarketingFooter/>
+  </main>
 }
