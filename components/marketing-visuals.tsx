@@ -1,10 +1,26 @@
 import Image from 'next/image'
-import { Activity, Check, CreditCard, LayoutGrid, Link2, Send, Settings2, Wallet, Zap } from 'lucide-react'
+import { Activity, ArrowLeftRight, ArrowUpRight, Check, Eye, LayoutGrid, Link2, ReceiptText, Send, Settings2, Wallet, Zap } from 'lucide-react'
 
 export function DashboardPreview() {
-  return <div className="sp-dashboard-frame" aria-label="Prévia ilustrativa do painel NextSafePay">
-    <div className="sp-dashboard-browser"><span/><span/><span/><b>painel.nextsafepay.online</b></div>
-    <div className="sp-dashboard-content"><aside className="sp-preview-side"><div className="sp-preview-brand"><Image src="/nextsafe-mark.png" alt="" width={25} height={25}/> NextSafePay</div><div className="sp-preview-selected"><LayoutGrid size={13}/> Dashboard</div><div><Wallet size={13}/> Cobranças</div><div><Link2 size={13}/> Links</div><div><Activity size={13}/> Financeiro</div><div><Settings2 size={13}/> Configurações</div></aside><div className="sp-preview-main"><div className="sp-preview-toolbar"><strong>Visão geral</strong><span>Prévia ilustrativa <i/></span></div><div className="sp-preview-grid"><div className="sp-preview-card sp-preview-balance"><small>Saldo disponível</small><strong>R$ 0,00</strong><span>Seus recebimentos, em um só lugar.</span></div><div className="sp-preview-card"><small>Recebido / Sacado</small><div className="sp-preview-two"><strong>R$ 0,00</strong><strong>R$ 0,00</strong></div><span>Acompanhe cada movimentação.</span></div><div className="sp-preview-card sp-preview-kpis"><small>Transações</small><strong>0</strong><span>Informações organizadas.</span></div><div className="sp-preview-card sp-preview-chart"><div className="sp-preview-chart-head"><div><b>Desempenho</b><span>Volume das cobranças</span></div><small>Últimos 7 dias</small></div><div className="sp-chart-bars">{[20,31,25,48,36,59,41].map((h,i)=><div key={i}><span style={{height:`${h}%`}}/><small>{['S','T','Q','Q','S','S','D'][i]}</small></div>)}</div></div><div className="sp-preview-card sp-preview-ring"><small>Acompanhamento</small><div><span>Pix</span></div><b>Do primeiro QR ao extrato.</b></div></div></div></div>
+  const metrics = [
+    ['Volume total', 'R$ 0,00', '— vs 7 dias antes'],
+    ['Taxa de aprovação', '0,0%', '— vs 7 dias antes'],
+    ['Ticket médio', 'R$ 0,00', '— vs 7 dias antes'],
+    ['Custo total', 'R$ 0,00', '0,0% do volume'],
+  ]
+  return <div className="sp-dashboard-frame" aria-label="Demonstração visual do painel NextSafePay, com dados de exemplo zerados">
+    <div className="sp-dashboard-browser"><span/><span/><span/><b>painel.nextsafepay.online/dashboard</b></div>
+    <div className="sp-dashboard-content">
+      <aside className="sp-preview-side"><div className="sp-preview-brand"><Image src="/nextsafe-mark.png" alt="" width={25} height={25}/> NextSafePay</div><div className="sp-preview-selected"><LayoutGrid size={13}/> Dashboard</div><div><Wallet size={13}/> Cobranças</div><div><Zap size={13}/> Gerar Pix</div><div><Link2 size={13}/> Links de pagamento</div><div><Activity size={13}/> Financeiro</div><div><Settings2 size={13}/> Configurações</div></aside>
+      <div className="sp-preview-main">
+        <div className="sp-preview-toolbar"><strong>Dashboard</strong><span>Demonstração visual <i/></span></div>
+        <div className="sp-preview-wallet"><small>SALDO DISPONÍVEL <Eye size={11}/></small><strong>R$ 0,00</strong><div className="sp-preview-wallet-actions"><span><Zap size={12}/> Gerar Pix</span><span><ArrowLeftRight size={12}/> Transferir</span><span><ReceiptText size={12}/> Recebíveis</span><span className="sp-preview-action-primary">Sacar <ArrowUpRight size={12}/></span></div></div>
+        <div className="sp-preview-activation"><span>0 de 4 passos da ativação</span><b>0%</b><span>Configurar chave Pix</span><div/></div>
+        <div className="sp-preview-performance"><h3>Desempenho <small><i/> Atualizado agora</small></h3><div><span>Hoje</span><b>7 dias</b><span>30 dias</span><span>Este mês</span></div></div>
+        <div className="sp-preview-metric-grid">{metrics.map(([label,value,detail])=><div className="sp-preview-metric" key={label}><small>{label}</small><strong>{value}</strong><span>{detail}</span></div>)}</div>
+        <div className="sp-preview-volume"><div><b>Volume</b><small>― Pix &nbsp;&nbsp; ┄ período anterior</small></div><div className="sp-preview-volume-chart"><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span><i/></div></div>
+      </div>
+    </div>
   </div>
 }
 
