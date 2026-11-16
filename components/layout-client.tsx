@@ -36,7 +36,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
   const isLogin = pathname === '/login'
   const isSignup = pathname === '/signup'
   const isAuth = isLogin || isSignup
-  const isMarketingRedesign = isHome || isAbout
+  const isMarketingRedesign = isHome || isAbout || pathname === '/suporte' || pathname?.startsWith('/changelogs')
 
   return (
     <ErrorBoundary>
