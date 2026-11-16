@@ -2,122 +2,38 @@
 
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
-import { motion } from 'framer-motion'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowLeft, faCheck, faCalendar, faTag } from '@fortawesome/free-solid-svg-icons'
+import { ArrowLeft, ArrowUpRight, CalendarDays, Check, Tag } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { fetchChangelog, getTypeColor, getTypeLabel, formatDate, type Changelog } from '@/lib/changelogs'
+import { MarketingNav, MarketingFooter, SectionEyebrow } from '@/components/marketing-shell'
+import { ScrollReveal } from '@/components/scroll-reveal'
+import '../../showcase.css'
 import '../changelogs.css'
 
 export default function ChangelogDetailPage() {
-    const params = useParams()
-    const id = params?.id as string
-    const [changelog, setChangelog] = useState<Changelog | null>(null)
-    const [loading, setLoading] = useState(true)
+  const params = useParams()
+  const id = params?.id as string
+  const [changelog, setChangelog] = useState<Changelog | null>(null)
+  const [loading, setLoading] = useState(true)
+  useEffect(() => { if (id) fetchChangelog(id).then(setChangelog).catch(() => setChangelog(null)).finally(() => setLoading(false)) }, [id])
 
-    useEffect(() => {
-        if (!id) return
-        fetchChangelog(id).then(setChangelog).finally(() => setLoading(false))
-    }, [id])
-
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center text-foreground/60">
-                Carregando...
-            </div>
-        )
-    }
-
-    if (!changelog) {
-        return (
-            <div className="min-h-screen flex items-center justify-center text-foreground/60">
-                Changelog não encontrado.
-            </div>
-        )
-    }
-
-    return (
-        <main className="nsp-site nsp-interior nsp-changelog-page min-h-screen py-20 px-4 md:px-6 relative overflow-hidden">
-            {/* Background Glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-
-            <div className="max-w-3xl mx-auto relative z-10">
-                {/* Back Button */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="mb-8"
-                >
-                    <Link
-                        href="/changelogs"
-                        className="inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-primary transition-colors group"
-                    >
-                        <FontAwesomeIcon icon={faArrowLeft} className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                        Voltar para lista
-                    </Link>
-                </motion.div>
-
-                {/* Content */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 }}
-                    className="space-y-8"
-                >
-                    {/* Header */}
-                    {changelog.banner && <img src={changelog.banner} alt={`Banner: ${changelog.title}`} className="w-full max-h-[420px] rounded-2xl border border-white/10 object-cover" />}
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-3 flex-wrap">
-                            <span className="text-sm font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                                v{changelog.version}
-                            </span>
-                            <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider ${getTypeColor(changelog.type)}`}>
-                                {getTypeLabel(changelog.type)}
-                            </span>
-                        </div>
-
-                        <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-                            {changelog.title}
-                        </h1>
-
-                        <div className="flex items-center gap-4 text-sm text-foreground/60">
-                            <div className="flex items-center gap-2">
-                                <FontAwesomeIcon icon={faCalendar} className="w-4 h-4" />
-                                <span>{formatDate(changelog.date)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="h-px w-full bg-foreground/10" />
-
-                    {/* Description */}
-                    <div className="prose prose-invert max-w-none">
-                        <p className="text-lg text-foreground/80 leading-relaxed">
-                            {changelog.description}
-                        </p>
-                    </div>
-
-                    {/* Changes */}
-                    <div className="space-y-4">
-                        <h3 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                            <FontAwesomeIcon icon={faTag} className="w-4 h-4 text-primary" />
-                            Alterações Realizadas
-                        </h3>
-                        <div className="bg-card/50 backdrop-blur-sm border border-foreground/5 rounded-2xl p-6">
-                            <ul className="space-y-4">
-                                {changelog.changes.map((change, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-foreground/70">
-                                        <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                                            <FontAwesomeIcon icon={faCheck} className="w-3 h-3 text-primary" />
-                                        </div>
-                                        <span className="leading-relaxed">{change}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                </motion.div>
-            </div>
-        </main>
-    )
+  return <main id="main-content" tabIndex={-1} className="sp-site sp-updates-page">
+    <ScrollReveal/><MarketingNav/>
+    <article className="sp-update-detail sp-wrap">
+      <Link href="/changelogs" className="sp-update-back"><ArrowLeft size={16}/> Todas as atualizações</Link>
+      {loading ? <div className="sp-updates-state">Carregando atualização...</div> : !changelog ? <div className="sp-updates-state">Atualização não encontrada.</div> : <>
+        {changelog.banner ? <div className="sp-update-detail-banner"><img src={changelog.banner} alt={`Banner: ${changelog.title}`}/></div> : <div className="sp-update-banner sp-update-banner-art"><div className="sp-update-mark" aria-hidden="true">N</div><span>NEXTSAFEPAY <b>UPDATES</b></span><small>Novidades para o seu negócio</small></div>}
+        <div className="sp-update-detail-body">
+          <SectionEyebrow>ATUALIZAÇÃO DA PLATAFORMA</SectionEyebrow>
+          <div className="sp-update-meta"><span className={`sp-update-type ${getTypeColor(changelog.type)}`}>{getTypeLabel(changelog.type)}</span><span className="sp-update-version">v{changelog.version}</span><time><CalendarDays size={14}/>{formatDate(changelog.date)}</time></div>
+          <h1>{changelog.title}</h1><p className="sp-update-detail-description">{changelog.description}</p>
+          <div className="sp-update-detail-rule"/>
+          <h2><Tag size={18}/> O que mudou</h2>
+          <ul className="sp-update-detail-changes">{changelog.changes.map((change, index) => <li key={index}><span><Check size={16}/></span>{change}</li>)}</ul>
+          <Link href="/changelogs" className="sp-update-read">Voltar às atualizações <ArrowUpRight size={16}/></Link>
+        </div>
+      </>}
+    </article>
+    <MarketingFooter/>
+  </main>
 }
