@@ -11,6 +11,7 @@ const links = [
   { label: 'Taxas', href: '/#taxas' },
   { label: 'Integração', href: '/#integracao' },
   { label: 'Sobre', href: '/about' },
+  { label: 'Atualizações', href: '/changelogs' },
 ]
 
 export function MarketingNav() {
