@@ -1,0 +1,17 @@
+/* Home editorial layer */
+.sp-home .sp-hero{min-height:min(900px,100svh);display:flex;align-items:center;padding-block:110px 80px}
+.sp-home .sp-hero-inner{width:100%}
+.sp-home .sp-hero h1{font-size:clamp(4.2rem,10vw,9rem);line-height:.94;max-width:1080px;margin-inline:auto;text-wrap:balance}
+.sp-home .sp-hero-copy>p{max-width:650px;margin-inline:auto;color:#d0d4d7}
+.sp-home .sp-products,.sp-home .sp-integration,.sp-home .sp-faq{position:relative}
+.sp-home .sp-products h2,.sp-home .sp-integration h2,.sp-home .sp-faq h2{text-wrap:balance}
+.sp-home .sp-product-card,.sp-home .sp-resource-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.sp-home .sp-product-card:hover,.sp-home .sp-resource-card:hover{transform:translateY(-4px);border-color:#4b7776;box-shadow:0 24px 55px #0004}
+.sp-home .sp-pill-button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.sp-home .sp-pill-button:hover{transform:translateY(-3px);box-shadow:0 14px 35px #0005}
+.sp-home .sp-pill-button:active{transform:translateY(0) scale(.98)}
+.sp-home .sp-resource-copy a,.sp-home .sp-why a{display:inline-flex;align-items:center;gap:8px;text-underline-offset:6px}
+.sp-home .sp-resource-copy a:hover,.sp-home .sp-why a:hover{text-decoration:underline}
+.sp-home .sp-final h2{max-width:850px;text-wrap:balance}
+@media(max-width:700px){.sp-home .sp-hero{min-height:auto;padding-block:110px 70px}.sp-home .sp-hero h1{font-size:clamp(3.8rem,15vw,6rem)}.sp-home .sp-hero-copy>p{font-size:1.05rem}.sp-home .sp-hero-actions{flex-direction:column;align-items:stretch}.sp-home .sp-hero-actions a{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.sp-home .sp-product-card,.sp-home .sp-resource-card,.sp-home .sp-pill-button{transition:none!important}.sp-home .sp-product-card:hover,.sp-home .sp-resource-card:hover,.sp-home .sp-pill-button:hover,.sp-home .sp-pill-button:active{transform:none!important}}
