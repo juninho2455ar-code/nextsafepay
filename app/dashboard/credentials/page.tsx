@@ -45,14 +45,14 @@ export default function CredentialsPage() {
   const [showEditDialog, setShowEditDialog] = useState<ApiKey | null>(null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
-  // Estados do formulário de criação
+
   const [newKeyName, setNewKeyName] = useState('')
   const [newKeyPermissions, setNewKeyPermissions] = useState<string[]>([])
   const [newKeyWebhookUrl, setNewKeyWebhookUrl] = useState('')
   const [newKeyPlan, setNewKeyPlan] = useState<'WHITE' | 'BLACK'>('WHITE')
   const [creating, setCreating] = useState(false)
 
-  // Estados do formulário de edição
+
   const [editKeyName, setEditKeyName] = useState('')
   const [editKeyPermissions, setEditKeyPermissions] = useState<string[]>([])
   const [editKeyWebhookUrl, setEditKeyWebhookUrl] = useState('')
@@ -60,7 +60,7 @@ export default function CredentialsPage() {
   const [editKeyPlan, setEditKeyPlan] = useState<'WHITE' | 'BLACK'>('WHITE')
   const [updating, setUpdating] = useState(false)
 
-  // Estados para IPs
+
   const [newIP, setNewIP] = useState('')
   const [addingIP, setAddingIP] = useState(false)
 
@@ -84,11 +84,11 @@ export default function CredentialsPage() {
           setIpLoadError(true)
           return { success: true, data: { authorizedIPs: [], total: 0, hasRestriction: false } }
         }),
-        // Buscar a chave da API key principal para poder copiar
+
         import('@/lib/apiKeys').then(m => m.getMainApiKey()).catch(() => ({ success: true, data: { apiKey: '', webhookUrl: null } }))
       ])
 
-      // Adicionar a chave à API key principal se não tiver
+
       const keys = keysRes.data.apiKeys.map(key => {
         if (key.type === 'main' && !key.key) {
           return { ...key, key: mainKeyRes.data.apiKey }
@@ -124,7 +124,7 @@ export default function CredentialsPage() {
       if (key.type === 'main') {
         response = await resetApiKey()
       } else {
-        // Resetar API key secundária pelo índice
+
         if (key.id === undefined) {
           alert('Não é possível resetar esta chave')
           return
@@ -183,7 +183,7 @@ export default function CredentialsPage() {
     if (!showEditDialog) return
 
     if (showEditDialog.type === 'main') {
-      // Atualizar apenas webhook da principal
+
       try {
         setUpdating(true)
         const { updateMainApiKey } = await import('@/lib/apiKeys')
@@ -235,7 +235,7 @@ export default function CredentialsPage() {
       if (!confirm('Tem certeza que deseja resetar esta API Key? Uma nova chave será gerada e a anterior será invalidada.')) {
         return
       }
-      // Para a principal, apenas resetar (não deletar completamente)
+
       try {
         setLoading(true)
         await resetApiKey()
@@ -287,7 +287,7 @@ export default function CredentialsPage() {
 
   const openEditDialog = async (key: ApiKey) => {
     if (key.type === 'main') {
-      // Para a principal, buscar a chave atual e webhook
+
       try {
         const { getMainApiKey } = await import('@/lib/apiKeys')
         const mainKeyRes = await getMainApiKey()
@@ -319,7 +319,7 @@ export default function CredentialsPage() {
       setAddingIP(true)
       const response = await addAuthorizedIP(newIP.trim())
       setNewIP('')
-      // Atualizar estado imediatamente sem esperar loadData
+
       if (response.data) {
         setAuthorizedIPs(prev => [...prev, {
           ip: response.data.ip,
@@ -327,7 +327,7 @@ export default function CredentialsPage() {
           createdAt: response.data.createdAt
         }])
       }
-      // Recarregar dados para garantir sincronização
+
       await loadData()
     } catch (error) {
       alert(error instanceof Error ? error.message : 'Erro ao adicionar IP')
@@ -343,9 +343,9 @@ export default function CredentialsPage() {
 
     try {
       await removeAuthorizedIP(ip)
-      // Atualizar estado imediatamente
+
       setAuthorizedIPs(prev => prev.filter(ipData => ipData.ip !== ip))
-      // Recarregar dados para garantir sincronização
+
       await loadData()
     } catch (error) {
       alert(error instanceof Error ? error.message : 'Erro ao remover IP')
@@ -353,14 +353,14 @@ export default function CredentialsPage() {
   }
 
   const handleClearAllIPs = async () => {
-    // Adicionar IP 0.0.0.0 que libera todos os IPs
+
     if (!confirm('Permitir requisições de qualquer IP? Isso remove a proteção por origem das suas chaves.')) return
     try {
-      // Verificar se já existe
+
       const hasWildcard = authorizedIPs.some(ip => ip.ip === '0.0.0.0')
       if (!hasWildcard) {
         const response = await addAuthorizedIP('0.0.0.0')
-        // Atualizar estado imediatamente
+
         if (response.data) {
           setAuthorizedIPs(prev => [...prev, {
             ip: response.data.ip,
@@ -368,7 +368,7 @@ export default function CredentialsPage() {
             createdAt: response.data.createdAt
           }])
         }
-        // Recarregar dados para garantir sincronização
+
         await loadData()
       } else {
         alert('O IP 0.0.0.0 já está na lista. Ele permite requisições de qualquer IP.')
@@ -490,7 +490,7 @@ export default function CredentialsPage() {
           </div>
         </main>
 
-      {/* Dialog de criação */}
+
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
         <DialogContent className="max-h-[90dvh] w-[calc(100vw-2rem)] max-w-2xl overflow-y-auto rounded-xl border border-foreground/15 bg-background p-5 sm:p-7">
           <DialogHeader>
@@ -597,7 +597,7 @@ export default function CredentialsPage() {
         </DialogContent>
       </Dialog>
 
-      {/* Dialog de reset */}
+
       {showResetDialog && (
         <Dialog open={!!showResetDialog} onOpenChange={() => setShowResetDialog(null)}>
           <DialogContent className="w-[calc(100vw-2rem)] max-w-lg rounded-xl border border-foreground/15 bg-background p-5 sm:p-7">
@@ -638,7 +638,7 @@ export default function CredentialsPage() {
         </Dialog>
       )}
 
-      {/* Dialog de edição */}
+
       {showEditDialog && (
         <Dialog open={!!showEditDialog} onOpenChange={() => setShowEditDialog(null)}>
           <DialogContent className="max-h-[90dvh] w-[calc(100vw-2rem)] max-w-2xl overflow-y-auto rounded-xl border border-foreground/15 bg-background p-5 sm:p-7">
@@ -651,7 +651,7 @@ export default function CredentialsPage() {
 
             <div className="mt-5 space-y-6">
               {showEditDialog.type === 'main' ? (
-                // Para API Key principal, mostrar apenas webhook
+
                 <div className="space-y-2">
                   <Label htmlFor="editWebhookUrl">URL do webhook <span className="font-normal text-muted-foreground">(opcional)</span></Label>
                   <Input
