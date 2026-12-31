@@ -29,7 +29,7 @@ export default function TransferPage() {
   const feeTiers = feeBalance?.commercialFees ?? publicTiers
   const [withdrawalPin, setWithdrawalPin] = useState('')
   const [pinModalOpen, setPinModalOpen] = useState(false)
-  const { user } = useAuth() // Usar useAuth para manter estado do usuário sincronizado
+  const { user } = useAuth()
   const [loading, setLoading] = useState(false)
   const submitting = useRef(false)
   const [pageLoading, setPageLoading] = useState(true)
@@ -71,13 +71,12 @@ export default function TransferPage() {
 
   const parseAmount = (value: string) => {
     if (!value) return 0
-    // Remover separadores de milhar e normalizar vírgula para ponto
+
     const cleaned = value.replace(/\./g, '').replace(',', '.')
     const num = parseFloat(cleaned)
     return Number.isFinite(num) ? num : 0
   }
 
-  // Valor digitado fora dos limites definidos no painel admin (em centavos)
   const amountCents = Math.round(parseAmount(amount) * 100)
   const transactionFee = getCommercialFeeCents('withdrawal', amountCents, feeTiers)
   const debitCents = amountCents + (transferType === 'pix' && coverFee ? (transactionFee ?? 0) : 0)
@@ -92,7 +91,7 @@ export default function TransferPage() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        // Verificar se há código PIX salvo do chat da IA (apenas no cliente)
+
         if (typeof window !== 'undefined') {
           const savedPixKey = localStorage.getItem('nextsafe_pix_key_to_transfer')
           const savedPixKeyType = localStorage.getItem('nextsafe_pix_key_type_to_transfer')
@@ -102,12 +101,12 @@ export default function TransferPage() {
             if (savedPixKeyType) {
               setPixKeyType(savedPixKeyType as 'CPF' | 'CNPJ' | 'EMAIL' | 'PHONE' | 'RANDOM')
             } else {
-              // Detectar tipo automaticamente se for chave aleatória (32 caracteres)
+
               if (savedPixKey.length === 32 && /^[a-zA-Z0-9]+$/.test(savedPixKey)) {
                 setPixKeyType('RANDOM')
               }
             }
-            // Limpar após usar
+
             localStorage.removeItem('nextsafe_pix_key_to_transfer')
             localStorage.removeItem('nextsafe_pix_key_type_to_transfer')
           }
@@ -134,7 +133,7 @@ export default function TransferPage() {
       } catch (error) {
         console.error('Erro ao carregar dados:', error)
       } finally {
-        // Sincronizar com tempo de loading da página
+
         setTimeout(() => {
           setPageLoading(false)
         }, 800)
@@ -159,13 +158,13 @@ export default function TransferPage() {
     setModalStatus('loading')
 
     try {
-      // Garantir valor em número
+
       const amountNumber = parseAmount(amount)
 
       let response: any
 
       if (transferType === 'internal') {
-        // Transferência interna (sem taxa, sem limite)
+
         response = await createInternalTransfer({
           email: recipientEmail,
           amount: amountNumber,
@@ -173,7 +172,7 @@ export default function TransferPage() {
           description: description || undefined
         })
       } else {
-        // Transferência PIX
+
         let keyToSend = pixKey
         if (pixKeyType === 'CPF' || pixKeyType === 'CNPJ' || pixKeyType === 'PHONE') {
           keyToSend = pixKey.replace(/\D/g, '')
@@ -217,10 +216,9 @@ export default function TransferPage() {
       setVerificationCode(null)
       setPendingWithdraw(null)
 
-      // Recarregar saldo
       getBalance().then(res => { setBalance(res.data.balance.total / 100); setSourceBalances(res.data.balance.providerBalances || {misticpay:0,nakenpay:0}); setUnknownBalance(res.data.balance.unattributed||0) }).catch(() => {})
     } catch (error: any) {
-      // Verificar se é erro de saque/transferência pendente
+
       if (error?.pendingWithdrawId || error?.pendingTransferId || error?.message?.includes('em processamento')) {
         setPendingWithdraw({
           id: error.pendingWithdrawId || error.pendingTransferId || 'N/A',
@@ -240,7 +238,6 @@ export default function TransferPage() {
         setErrorMessage(error instanceof Error ? error.message : (error?.message || 'Erro ao realizar transferência'))
       }
 
-      // O código pode já ter sido consumido; uma nova tentativa exige outro.
       setVerificationCode(null)
     } finally {
       setWithdrawalPin('')
@@ -252,7 +249,7 @@ export default function TransferPage() {
   const handleCodeVerified = (code: string) => {
     setVerificationCode(code)
     setVerificationModalOpen(false)
-    // Executar transferência após código verificado
+
     setTimeout(() => {
       executeTransfer(code)
     }, 100)
@@ -264,24 +261,20 @@ export default function TransferPage() {
   }
 
   const formatCurrency = (value: string) => {
-    // Remove tudo exceto números, vírgula e ponto
+
     let cleaned = value.replace(/[^\d,.]/g, '')
 
-    // Garantir apenas um separador decimal
-    // Se tiver tanto ponto quanto vírgula, manter apenas o último como decimal
     const lastComma = cleaned.lastIndexOf(',')
     const lastDot = cleaned.lastIndexOf('.')
 
-    // Determinar qual é o separador decimal (o último)
     if (lastComma > lastDot) {
-      // Vírgula é decimal, remover pontos de milhar
+
       cleaned = cleaned.replace(/\./g, '')
     } else if (lastDot > lastComma) {
-      // Ponto é decimal, remover vírgulas de milhar e converter para vírgula
+
       cleaned = cleaned.replace(/,/g, '').replace('.', ',')
     }
 
-    // Garantir máximo 2 casas decimais
     const parts = cleaned.split(',')
     if (parts.length > 1 && parts[1].length > 2) {
       cleaned = parts[0] + ',' + parts[1].substring(0, 2)
@@ -429,7 +422,6 @@ export default function TransferPage() {
                   </div>
                 )}
 
-                {/* Aviso de saque pendente */}
                 {pendingWithdraw && (
                   <div role="status" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5">
                     <div className="flex items-start gap-3">
@@ -481,7 +473,7 @@ export default function TransferPage() {
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">Informe o destino e o valor. Você poderá revisar tudo antes de digitar o PIN.</p>
                   </div>
                   <form onSubmit={handleTransfer} className="space-y-7">
-                    {/* Toggle PIX / Interna */}
+
                     <fieldset className="space-y-3">
                       <legend className="mb-3 text-sm font-semibold text-foreground">Como deseja transferir?</legend>
                       <div className="grid grid-cols-2 gap-2 rounded-xl border border-border/70 bg-background p-1.5">
@@ -512,9 +504,6 @@ export default function TransferPage() {
                       </div>
                     </fieldset>
 
-
-
-                    {/* Campos de destino */}
                     <section className="space-y-4" aria-labelledby="transfer-destination-title">
                       <div className="border-b border-border/70 pb-3"><h3 id="transfer-destination-title" className="text-base font-semibold">Destinatário</h3><p className="mt-1 text-sm text-muted-foreground">{transferType === 'pix' ? 'Confira a chave PIX antes de enviar.' : 'Use o e-mail cadastrado na conta NextSafe.'}</p></div>
                       {transferType === 'pix' ? (
@@ -566,7 +555,7 @@ export default function TransferPage() {
                           </div>
                         </>
                       ) : (
-                        /* Transferência interna - email */
+
                         <div className="space-y-2">
                           <label htmlFor="transfer-recipient-email" className="text-sm font-medium text-foreground flex items-center gap-2">
                             <FontAwesomeIcon icon={faEnvelope} className="w-3.5 h-3.5 text-muted-foreground" />
@@ -596,7 +585,6 @@ export default function TransferPage() {
 
                     <Separator />
 
-                    {/* Valor e descrição */}
                     <section className="space-y-4" aria-labelledby="transfer-amount-title">
                       <div className="border-b border-border/70 pb-3"><h3 id="transfer-amount-title" className="text-base font-semibold">Valor e custos</h3><p className="mt-1 text-sm text-muted-foreground">Confira o valor final do saque antes de confirmar.</p></div>
                       <div className="space-y-2">
