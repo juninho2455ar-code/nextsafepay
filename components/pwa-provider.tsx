@@ -8,13 +8,13 @@ export function PWAProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      // Registrar Service Worker com tratamento de erro melhorado
+
       navigator.serviceWorker
         .register('/sw.js')
         .then((registration) => {
           console.log('Service Worker registrado com sucesso:', registration.scope)
-          
-          // Verificar atualizações periodicamente
+
+
           updateIntervalRef.current = setInterval(() => {
             try {
               registration.update()
@@ -24,7 +24,7 @@ export function PWAProvider({ children }: { children: React.ReactNode }) {
           }, 60000) // A cada minuto
         })
         .catch((error) => {
-          // Silenciar erros de Service Worker em desenvolvimento
+
           if (process.env.NODE_ENV === 'development') {
             console.warn('Service Worker não disponível em desenvolvimento:', error.message)
           } else {
@@ -32,7 +32,7 @@ export function PWAProvider({ children }: { children: React.ReactNode }) {
           }
         })
 
-      // Escutar mensagens do Service Worker
+
       messageHandlerRef.current = (event: MessageEvent) => {
         try {
           console.log('Mensagem do Service Worker:', event.data)
@@ -40,14 +40,14 @@ export function PWAProvider({ children }: { children: React.ReactNode }) {
           console.warn('Erro ao processar mensagem do Service Worker:', error)
         }
       }
-      
+
       try {
         navigator.serviceWorker.addEventListener('message', messageHandlerRef.current)
       } catch (error) {
         console.warn('Erro ao adicionar listener do Service Worker:', error)
       }
 
-      // Cleanup quando o componente desmontar
+
       return () => {
         if (updateIntervalRef.current) {
           clearInterval(updateIntervalRef.current)

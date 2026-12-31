@@ -48,7 +48,7 @@ export function TransactionDetailsModal({
       setLoading(true)
       setError(null)
 
-      // For internal transfers, get details from wallet context
+
       if (transactionType === 'internal_transfer_sent' || transactionType === 'internal_transfer_received') {
         const tx = internalTransfers.find(t => t.id === transactionId)
         if (tx) {
@@ -60,7 +60,7 @@ export function TransactionDetailsModal({
             recipient: tx.originalData?.recipient,
             sender: tx.originalData?.sender,
             value: tx.amount,
-            netValue: tx.amount, // Sem taxa
+            netValue: tx.amount,
             createdAt: tx.date,
           })
         } else {
@@ -177,7 +177,7 @@ export function TransactionDetailsModal({
             </DialogHeader>
 
             <div className="mt-6 space-y-4">
-              {/* Informações principais */}
+
               <div className="p-4 sm:p-6 rounded-xl bg-foreground/5 border border-foreground/10 space-y-4">
                 <div className={`flex flex-col sm:flex-row sm:justify-between sm:items-center ${transactionType === 'internal_transfer_sent' || transactionType === 'internal_transfer_received'
                   ? ''
@@ -209,7 +209,7 @@ export function TransactionDetailsModal({
                 {transactionType === 'withdraw' && (
                   <div className="space-y-2">
                     {(() => {
-                      // Calcular taxa: se não tiver fee direto, calcular pela diferença entre value e sent
+
                       const fee = details.fee !== undefined && details.fee !== null
                         ? details.fee
                         : (details.value && details.sent !== undefined)
@@ -246,7 +246,7 @@ export function TransactionDetailsModal({
                 )}
               </div>
 
-              {/* Detalhes da transação */}
+
               <div className="p-4 sm:p-6 rounded-xl bg-foreground/5 border border-foreground/10 space-y-3">
                 <h3 className="text-sm font-semibold text-foreground mb-3">Detalhes da Transação</h3>
 
@@ -308,7 +308,7 @@ export function TransactionDetailsModal({
                   </div>
                 )}
 
-                {/* Sender/Recipient for Internal Transfers */}
+
                 {transactionType === 'internal_transfer_sent' && details.recipient && (
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1">
                     <span className="text-sm text-muted-foreground">Destinatário:</span>
@@ -371,7 +371,7 @@ export function TransactionDetailsModal({
                 )}
               </div>
 
-              {/* QR Code se disponível */}
+
               {transactionType === 'payment' && details.qrCode && (
                 <div className="p-4 sm:p-6 rounded-xl bg-foreground/5 border border-foreground/10">
                   <h3 className="text-sm font-semibold text-foreground mb-3">QR Code</h3>

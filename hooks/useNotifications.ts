@@ -28,12 +28,12 @@ export function useNotifications() {
   const [statusChecked, setStatusChecked] = useState(false)
 
   useEffect(() => {
-    // Verificar se o navegador suporta notificações
+
     if (typeof window !== 'undefined' && 'Notification' in window) {
       setIsSupported(true)
       setPermission(Notification.permission)
 
-      // Carregar preferências do localStorage
+
       const savedPrefs = localStorage.getItem('notificationPreferences')
       if (savedPrefs) {
         try {
@@ -43,7 +43,7 @@ export function useNotifications() {
         }
       }
 
-      // Verificar se já está inscrito no backend
+
       if ('serviceWorker' in navigator) checkSubscriptionStatus()
       else setStatusChecked(true)
     }
@@ -54,20 +54,18 @@ export function useNotifications() {
       const res = await apiGet<PushStatusResponse>('/v1/push/status')
       setIsSubscribed(res.hasSubscriptions)
     } catch {
-      // Ignora erro se não estiver autenticado
     } finally {
       setStatusChecked(true)
     }
   }
 
-  // Quem ativou as notificações antes (só localStorage) nunca foi inscrito no backend:
-  // inscreve automaticamente quando a permissão já está concedida.
+
+
   useEffect(() => {
     if (!statusChecked || !isSupported || isSubscribed) return
     if (permission === 'granted' && preferences.enabled) {
       void subscribeToPush()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusChecked, isSupported, isSubscribed, permission, preferences.enabled])
 
   const requestPermission = async (): Promise<boolean> => {
@@ -87,7 +85,7 @@ export function useNotifications() {
   }
 
   const subscribeToPush = useCallback(async (): Promise<boolean> => {
-    // Lê a permissão direto do navegador: o estado React pode estar defasado logo após o pedido
+
     if (!isSupported || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) {
       console.warn('Notificações não estão disponíveis ou não foram permitidas')
       return false
@@ -95,7 +93,7 @@ export function useNotifications() {
 
     setLoading(true)
     try {
-      // Obter chave pública VAPID do backend
+
       const vapidRes = await apiGet<{ success: boolean; publicKey: string }>('/v1/push/vapid-key')
       if (!vapidRes.success || !vapidRes.publicKey) {
         console.error('Chave VAPID não disponível')
@@ -104,7 +102,7 @@ export function useNotifications() {
 
       const registration = await navigator.serviceWorker.ready
 
-      // Se já existe subscription (de outra chave VAPID, por exemplo), refaz do zero
+
       let subscription = await registration.pushManager.getSubscription()
       if (subscription) {
         const current = subscription.options?.applicationServerKey
@@ -124,7 +122,7 @@ export function useNotifications() {
         })
       }
 
-      // Enviar subscription para o backend (sempre, para reativar/atualizar o registro)
+
       const subJson = subscription.toJSON()
       await apiPost('/v1/push/subscribe', {
         subscription: {
@@ -158,7 +156,7 @@ export function useNotifications() {
 
       setIsSubscribed(false)
       updatePreferences({ enabled: false })
-      console.log('✅ Desinscrito de push notifications')
+      console.log('Desinscrito de push notifications')
       return true
     } catch (error) {
       console.error('Erro ao desinscrever de push:', error)
@@ -187,7 +185,7 @@ export function useNotifications() {
       return
     }
 
-    // Verificar se Service Worker está disponível
+
     if ('serviceWorker' in navigator) {
       try {
         const registration = await navigator.serviceWorker.ready
@@ -198,14 +196,14 @@ export function useNotifications() {
         })
       } catch (error) {
         console.error('Erro ao mostrar notificação via Service Worker:', error)
-        // Fallback para notificação padrão
+
         new Notification(title, {
           icon: '/app.png',
           ...options,
         })
       }
     } else {
-      // Fallback para notificação padrão
+
       new Notification(title, {
         icon: '/app.png',
         ...options,
@@ -216,7 +214,7 @@ export function useNotifications() {
   const notifyPaymentReceived = async (amount: number, description?: string) => {
     if (!preferences.paymentReceived) return
 
-    await showNotification('💰 Pagamento Recebido', {
+    await showNotification('Pagamento Recebido', {
       body: description || `Você recebeu R$ ${(amount / 100).toFixed(2).replace('.', ',')}`,
       tag: 'payment-received',
       data: {
@@ -229,7 +227,7 @@ export function useNotifications() {
   const notifyWithdrawCompleted = async (amount: number, description?: string) => {
     if (!preferences.withdrawCompleted) return
 
-    await showNotification('✅ Saque Realizado', {
+    await showNotification('Saque Realizado', {
       body: description || `Sua transferência de R$ ${(amount / 100).toFixed(2).replace('.', ',')} foi realizado`,
       tag: 'withdraw-completed',
       data: {
@@ -255,7 +253,7 @@ export function useNotifications() {
   }
 }
 
-// Helper function para converter VAPID key
+
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4)
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/')

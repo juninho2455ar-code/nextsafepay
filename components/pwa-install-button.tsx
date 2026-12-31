@@ -27,16 +27,15 @@ export function PWAInstallButton({ className = '', showIcon = true }: PWAInstall
     }
   }
 
-  // Não renderizar até montar no cliente para evitar erro de hidratação
   if (!mounted) {
     return null
   }
 
   const getInstallInstructions = () => {
     if (typeof window === 'undefined') return { title: '', steps: [] }
-    
+
     const userAgent = navigator.userAgent.toLowerCase()
-    
+
     if (/iphone|ipad|ipod/.test(userAgent)) {
       return {
         title: 'Instalar no iOS',
@@ -67,7 +66,6 @@ export function PWAInstallButton({ className = '', showIcon = true }: PWAInstall
     }
   }
 
-  // Não mostrar se já está instalado
   if (isInstalled) {
     return null
   }

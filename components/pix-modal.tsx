@@ -31,7 +31,6 @@ interface PixModalProps {
 
 const QUICK_VALUES = [5, 10, 25, 50, 100, 200]
 
-// Prévia comercial idêntica à do backend. 'client' cobre a tarifa do recebedor.
 type FeePayer = 'client' | 'merchant'
 type Step = 'input' | 'loading' | 'result'
 function calcFees(value: number, feePayer: FeePayer, tiers: CommercialTiers) {
@@ -85,7 +84,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
   }
 
   const handleValueInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // Permite apenas números e vírgula
+
     const v = e.target.value.replace(/[^0-9,]/g, '')
     setRawValue(v)
     setError(null)
@@ -120,7 +119,7 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
       })
 
       setCopyPaste(response.data?.copyPaste || null)
-      // A API retorna qrcodeUrl (não qrCodeImage)
+
       setQrCodeImage(response.data?.qrcodeUrl || null)
       setGeneratedValue(response.data?.valueInReais ?? preview.qrValue)
       setStep('result')
@@ -138,7 +137,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2500)
     } catch {
-      // fallback silencioso
     }
   }
 
@@ -150,7 +148,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm p-0 overflow-hidden bg-background border border-foreground/10 rounded-2xl">
 
-        {/* Header */}
         <DialogHeader className="px-6 pt-6 pb-0">
           <div className="flex items-center gap-3 mb-1">
             {step === 'result' && (
@@ -179,10 +176,9 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
 
         <div className="px-6 pb-6 pt-4 space-y-4">
 
-          {/* ─── STEP: INPUT ─── */}
           {step === 'input' && (
             <>
-              {/* Valores rápidos */}
+
               <div>
                 <p className="text-xs text-muted-foreground mb-2 font-medium">Valor rápido</p>
                 <div className="grid grid-cols-3 gap-2">
@@ -202,7 +198,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </div>
               </div>
 
-              {/* Input de valor */}
               <div>
                 <p className="text-xs text-muted-foreground mb-2 font-medium">Ou digite o valor</p>
                 <div className="relative">
@@ -221,7 +216,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </div>
               </div>
 
-              {/* Descrição (opcional) */}
               <div>
                 <p className="text-xs text-muted-foreground mb-2 font-medium">Descrição <span className="opacity-50">(opcional)</span></p>
                 <input
@@ -235,7 +229,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 />
               </div>
 
-              {/* Quem paga a taxa */}
               <div>
                 <p className="text-xs text-muted-foreground mb-2 font-medium">Quem paga a taxa?</p>
                 <div className="grid grid-cols-2 gap-2">
@@ -270,7 +263,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </div>
               </div>
 
-              {/* Preview de taxas (só mostra se tiver valor) */}
               {parsedValue > 0 && (() => {
                 const preview = calcFees(parsedValue, feePayer, feeTiers)
                 if (!preview) return <p className="text-amber-500 text-xs">Tarifa indisponível no momento.</p>
@@ -297,7 +289,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 )
               })()}
 
-              {/* Aviso valor aberto */}
               <div className="flex items-start gap-2 p-3 rounded-lg bg-foreground/5 border border-foreground/10">
                 <FontAwesomeIcon icon={faCircleInfo} className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -323,7 +314,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
             </>
           )}
 
-          {/* ─── STEP: LOADING ─── */}
           {step === 'loading' && (
             <div className="flex flex-col items-center justify-center py-10 gap-3">
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -333,10 +323,9 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
             </div>
           )}
 
-          {/* ─── STEP: RESULT ─── */}
           {step === 'result' && (
             <>
-              {/* QR Code se disponível */}
+
               {(copyPaste || qrCodeImage) && (
                 <div className="flex justify-center">
                   <div className="p-3 rounded-xl bg-white border border-foreground/10">
@@ -345,7 +334,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </div>
               )}
 
-              {/* Código Copia e Cola */}
               {copyPaste && (
                 <div>
                   <p className="text-xs text-muted-foreground mb-2 font-medium">Copia e Cola PIX</p>
@@ -371,7 +359,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </div>
               )}
 
-              {/* Instrução */}
               <div className="flex items-start gap-2 p-3 rounded-lg bg-foreground/5 border border-foreground/10">
                 <FontAwesomeIcon icon={faCircleInfo} className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -379,7 +366,6 @@ export function PixModal({ open, onOpenChange, onSuccess }: PixModalProps) {
                 </p>
               </div>
 
-              {/* Botão copiar grande */}
               <RippleButton
                 onClick={handleCopy}
                 className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-medium text-sm transition-all ${

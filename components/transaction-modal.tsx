@@ -39,7 +39,7 @@ export function TransactionModal({
 }: TransactionModalProps) {
   useEffect(() => {
     if (status === 'success' && open) {
-      // Fechar automaticamente após 5 segundos se for sucesso
+
       const timer = setTimeout(() => {
         onOpenChange(false)
       }, 5000)
