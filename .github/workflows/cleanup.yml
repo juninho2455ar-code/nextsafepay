@@ -1,0 +1,79 @@
+name: Cleanup
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cleanup/remove-comments-dead-code
+      - run: |
+          git config user.name juninho2455ar-code
+          git config user.email juninho2455ar@gmail.com
+          git rm -f --ignore-unmatch -- 'components/account-fees.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/use-mobile.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/table.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/toggle.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/toggle-group.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/command.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/textarea.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/tabs.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/switch.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/collapsible.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/spinner.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/sonner.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/sidebar.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/progress.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/slider.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/sheet.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/scroll-area.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/radio-group.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/resizable.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/input-otp.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/pagination.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/popover.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/navigation-menu.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/menubar.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/kbd.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/item.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/input-group.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/hover-card.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/field.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/form.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/empty.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/drawer.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/context-menu.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/card.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/chart.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/calendar.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/carousel.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/button.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/badge.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/breadcrumb.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/button-group.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/aspect-ratio.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/alert.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/alert-dialog.tsx'
+          git rm -f --ignore-unmatch -- 'components/ui/accordion.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/stats-band.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/section-heading.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/security-section.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/phone-preview.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/hero.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/how-it-works.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/home-motion.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/fee-calculator.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/faq-section.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/cta-section.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/bento-features.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/blue-scroll-experience.tsx'
+          git rm -f --ignore-unmatch -- 'components/home/api-section.tsx'
+          git rm -f --ignore-unmatch -- 'app/public-pages.css'
+          git rm -f --ignore-unmatch -- 'app/home-redesign.css'
+          git rm -f --ignore-unmatch -- 'app/blue-scroll-experience.css'
+          git rm -f --ignore-unmatch -- 'app/dashboard/settings/PlanSettings.tsx'
+          git rm -f .github/workflows/cleanup.yml
+          git commit -m "Remove arquivos sem uso"
+          git push origin HEAD:cleanup/remove-comments-dead-code
