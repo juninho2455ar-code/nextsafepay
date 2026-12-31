@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from 'next/server'
 const MAX_BODY_BYTES = 6 * 1024 * 1024
 const MAX_MESSAGES = 50
 const MAX_MESSAGE_LENGTH = 30000
-const AI_URL = 'https://project.squareweb.app/api/unlimited-generate'
 
 function error(status: number, message: string) {
   return NextResponse.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -11,9 +10,10 @@ function error(status: number, message: string) {
 
 export async function POST(req: NextRequest) {
   const key = process.env.AI_API_KEY
+  const aiUrl = process.env.AI_API_URL
   const backendUrl = process.env.BACKEND_URL
   const frontendKey = process.env.FRONTEND_API_KEY
-  if (!key || !backendUrl || !frontendKey) return error(503, 'Serviço de IA não configurado')
+  if (!key || !aiUrl || !backendUrl || !frontendKey) return error(503, 'Serviço de IA não configurado')
 
   const authorization = req.headers.get('authorization')
   if (!authorization || !/^Bearer\s+\S+$/i.test(authorization)) {
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
       return error(400, 'Dados inválidos')
     }
 
-    const response = await fetch(AI_URL, {
+    const response = await fetch(aiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
       body: JSON.stringify({ messages: body.messages.map((m: any) => ({ content: m.content })), imageBase64: body.imageBase64, imageMimeType: body.imageMimeType }),
