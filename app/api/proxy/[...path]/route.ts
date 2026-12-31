@@ -7,9 +7,7 @@ const SIGNED_PATHS = [
   '/v1/withdraw/crypto',
   '/v1/transfer/internal',
   '/v1/payment/send',
-  // Rotas financeiras e de privilégio sensível também exigem assinatura
-  // (/v1/admin NÃO entra aqui: o backend protege com JWT de admin e não valida
-  //  assinatura nessas rotas; exigir o secret quebrava o ajuste de taxas.)
+
   '/v1/user/security',
 ]
 
@@ -43,7 +41,6 @@ async function proxy(
     )
   }
 
-    // Fail-closed: sem a API key o backend ficaria desprotegido
     if (!FRONTEND_API_KEY) {
       console.error('[PROXY] FRONTEND_API_KEY não configurado no .env')
       return NextResponse.json(
@@ -66,7 +63,7 @@ async function proxy(
     }
 
     const auth = req.headers.get('authorization')
-    // Defesa adicional; o backend DEVE validar JWT, papel e recurso em todas as rotas.
+
     if (backendPathForAuthorization(path).startsWith('/api/v1/admin/') && !auth) {
       return NextResponse.json({ success: false, error: 'Autenticação necessária.' }, { status: 401 })
     }
@@ -112,13 +109,11 @@ async function proxy(
       body = await req.text()
     }
 
-    // Assinar requisições sensíveis no servidor (secret nunca vai ao browser)
     const backendPath = `/api/${path}`
     const requiresSignature =
       ['POST', 'PUT', 'DELETE', 'PATCH'].includes(method) &&
       SIGNED_PATHS.some(p => backendPath.startsWith(`/api${p}`))
 
-    // Fail-closed: rota sensível sem secret configurado não pode seguir sem assinatura
     if (requiresSignature && !REQUEST_SIGNING_SECRET) {
       console.error('[PROXY] REQUEST_SIGNING_SECRET ausente para rota assinada:', backendPath)
       return NextResponse.json(

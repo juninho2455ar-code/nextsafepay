@@ -1,4 +1,3 @@
-/* NextSafePay / identidade da marca, scroll e acabamento. Escopo: páginas públicas. */
 .ns-marketing-navbar .ns-public-brand-link {gap:12px;transition:opacity .25s ease}
 .ns-marketing-navbar .ns-public-brand-link:hover {opacity:.8}
 .ns-marketing-navbar .ns-public-brand-link img {width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(19,99,225,.09))}
@@ -18,7 +17,6 @@
 .nsp-home .nsp-end-brand {display:inline-flex;align-items:center;gap:11px;margin:0 0 36px;color:rgba(255,255,255,.9);font-size:1rem;font-weight:710;letter-spacing:-.036em}
 .nsp-home .nsp-end-brand>span {display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:0 10px 22px rgba(0,0,0,.13)}
 .nsp-home .nsp-end-brand img {width:31px;height:31px}
-/* Branding inside the pinned scroll story. */
 .nsp-scroll-experience .nsp-scroll-top {height:82px}
 .nsp-scroll-experience .nsp-scroll-top-brand {display:flex;align-items:center;gap:13px;min-width:0}
 .nsp-scroll-experience .nsp-scroll-top-mark {display:grid;place-items:center;width:42px;height:42px;flex:none;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.77);box-shadow:0 10px 24px rgba(0,7,35,.17);border-radius:11px}
@@ -88,7 +86,6 @@
  .ns-marketing-navbar .ns-public-brand-link,.ns-marketing-navbar .ns-home-header-cta {transition:none!important}
  .nsp-scroll-experience .nsp-scroll-brand-orb {display:none}
 }
-/* Calm movement for the hero device; keeps content readable and still on request. */
 @keyframes nsp-phone-float { 0%,100% { translate:0 0; } 50% { translate:0 -11px; } }
 @keyframes nsp-sticker-float { 0%,100% { translate:0 0; } 50% { translate:0 -7px; } }
 .nsp-home .nsp-device-phone { animation:nsp-phone-float 6.5s ease-in-out infinite; }
@@ -97,7 +94,6 @@
 @media (prefers-reduced-motion:reduce) {
   .nsp-home .nsp-device-phone,.nsp-home .nsp-sticker-one,.nsp-home .nsp-sticker-two { animation:none !important; }
 }
-/* Public pages: shared proportions for laptop and phone viewports. */
 .nsp-site h1,.nsp-site h2 { letter-spacing:-.035em; }
 .nsp-home .nsp-hero { min-height:calc(100svh - 74px); }
 .nsp-home .nsp-hero-grid { min-height:calc(100svh - 144px); padding-block:40px 24px; }
@@ -113,7 +109,6 @@
  .nsp-home .nsp-device-stage { height:440px; }
  .nsp-interior .nsp-intro-hero,.nsp-interior .nsp-legal-hero { padding-block:52px; }
 }
-/* Hero preview uses the real dashboard's dark surfaces and blue actions. */
 .nsp-home .nsp-device-phone { background:#09090c; color:#f5f6fa; border-color:#22252d; }
 .nsp-home .nsp-phone-status,.nsp-home .nsp-phone-heading { color:#f5f6fa; }
 .nsp-home .nsp-phone-balance { background:#11151c; border:1px solid #272d38; position:relative; }

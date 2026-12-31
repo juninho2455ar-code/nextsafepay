@@ -71,7 +71,7 @@ const navSections: NavSection[] = [
     basePath: '/docs/saques',
     items: [
       { label: 'Sacar via PIX', href: '/docs/saques/pix', method: 'POST' },
-      
+
       { label: 'Consultar', href: '/docs/saques/consultar', method: 'GET' },
       { label: 'Listar', href: '/docs/saques/listar', method: 'GET' },
     ]
@@ -135,7 +135,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
 
   return (
     <div className="flex flex-col h-full">
-      {/* Logo */}
+
       <div className="h-14 flex items-center px-5 border-b border-foreground/10 gap-3 flex-shrink-0">
         <Link href="/" className="flex items-center gap-3 select-none">
           <Logo size={32} width={32} height={32} />
@@ -151,7 +151,6 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         )}
       </div>
 
-      {/* Search */}
       <div className="px-4 py-3 border-b border-foreground/10 flex-shrink-0">
         <div className="relative">
           <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-foreground/30" />
@@ -165,7 +164,6 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         </div>
       </div>
 
-      {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-3 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:transparent [&::-webkit-scrollbar-thumb]:bg-foreground/10">
         {filtered.map(section => {
           const isOpen = openSections.has(section.label) || !!search
@@ -216,7 +214,6 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
         })}
       </nav>
 
-      {/* Footer */}
       <div className="px-4 py-3 border-t border-foreground/10 flex-shrink-0">
         <div className="flex items-center justify-between text-[11px] text-foreground/30">
           <span className="font-mono">v1.0</span>
@@ -239,7 +236,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="nsp-docs flex min-h-screen bg-background">
-      {/* Mobile overlay */}
+
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black/50 z-40 lg:hidden"
@@ -247,7 +244,6 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         />
       )}
 
-      {/* Sidebar */}
       <aside className={`
         fixed top-0 left-0 bottom-0 w-64 z-50
         bg-background border-r border-foreground/10
@@ -259,9 +255,8 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         <SidebarContent onClose={() => setSidebarOpen(false)} />
       </aside>
 
-      {/* Main */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top bar */}
+
         <header className="sticky top-0 z-30 bg-background/80 backdrop-blur border-b border-foreground/10 h-14 flex items-center px-4 md:px-6 gap-4">
           <button
             onClick={() => setSidebarOpen(true)}
@@ -270,7 +265,6 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
             <FontAwesomeIcon icon={faBars} className="w-4 h-4" />
           </button>
 
-          {/* Breadcrumb area */}
           <div className="flex items-center gap-2 text-[12px] text-foreground/40 font-mono">
             <span className="text-foreground/30">nextsafepay.online/api/proxy</span>
             <span>/</span>
@@ -295,7 +289,6 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
 
-        {/* Content */}
         <main className="flex-1">
           {children}
         </main>
