@@ -8,7 +8,7 @@ type Component = { key: string; name: string; status: string; detail?: string; m
 const statusLabels: Record<string,string> = { operational: 'Operacional', degraded: 'Degradado', outage: 'Offline', unknown: 'Aguardando dados', investigating: 'Investigando', identified: 'Causa identificada', monitoring: 'Monitorando', resolved: 'Resolvido' }
 const statusOptions = ['operational','degraded','outage','unknown']
 async function api(path: string, init: RequestInit = {}) {
-  // Reutiliza automaticamente o JWT obtido no login; nunca pede token manual ao administrador.
+
   const token = getToken()
   const response = await fetch(`/api/proxy/status${path}`, {
     ...init,

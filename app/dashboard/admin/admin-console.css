@@ -1,4 +1,3 @@
-/* NextSafePay Admin — intentional console shell, accessible on mobile */
 .admin-workspace {--admin-blue:#afafaf;--admin-border:#262626;--admin-panel:#121212;--admin-soft:#bbbbbb;display:flex;min-height:100dvh;background:#0e0e0e;color:#f2f7fa;font-family:inherit;}
 .admin-workspace .admin-sidebar {width:264px;flex:0 0 264px;background:#121212;border-right:1px solid var(--admin-border);display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:51;}
 .admin-workspace .admin-brand {min-height:98px;display:flex;align-items:center;gap:12px;padding:21px 20px;border-bottom:1px solid var(--admin-border);}
@@ -51,8 +50,6 @@
 @media(max-width:1023px){.admin-workspace .admin-sidebar{position:fixed;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .2s ease;box-shadow:12px 0 40px rgba(0,0,0,.5);}.admin-workspace .admin-sidebar[data-open="true"]{transform:translateX(0);}.admin-workspace .admin-main{width:100%;}.admin-workspace .admin-topbar{min-height:70px;}.admin-workspace .admin-intro{align-items:flex-start;}}
 @media(max-width:639px){.admin-workspace .admin-intro{padding:20px;flex-direction:column;}.admin-workspace .admin-kpi{min-height:124px;padding:16px;}.admin-workspace .admin-kpi-value{font-size:23px;}.admin-workspace .admin-content{padding:16px 13px 90px;}.admin-workspace .admin-topbar{padding:13px 16px;}.admin-workspace .admin-btn{font-size:12px;}}
 @media(prefers-reduced-motion:reduce){.admin-workspace *, .admin-workspace *::before{transition:none!important;scroll-behavior:auto!important;}}
-
-/* Admin console follows the same quiet financial workspace language. */
 .admin-workspace{--admin-blue:#e0e0e0;--admin-border:#2b2b2b;--admin-panel:#141414;--admin-soft:#c6c6c6;background:#0c0c0c;color:#f1f3f4}
 .admin-workspace .admin-sidebar{width:232px;flex-basis:232px;background:#0e0e0f;border-color:#292929}
 .admin-workspace .admin-brand{min-height:66px;padding:12px 18px}
