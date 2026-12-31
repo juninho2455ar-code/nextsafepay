@@ -4,9 +4,9 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { 
-  faChevronUp, 
-  faGear, 
+import {
+  faChevronUp,
+  faGear,
   faRightFromBracket,
   faUser,
   faChartLine,
@@ -33,7 +33,6 @@ function UserMenuContent() {
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
 
-  // Se estiver carregando, mostrar skeleton
   if (loading) {
     return (
       <Skeleton className="rounded-md">
@@ -42,8 +41,6 @@ function UserMenuContent() {
     )
   }
 
-  // Se não houver usuário (não autenticado ou erro), mostrar botão de login
-  // Isso inclui casos onde o backend está indisponível
   if (!user) {
     return (
       <Link href="/login" className="px-5 py-2 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition-colors text-sm inline-flex items-center gap-2">
@@ -54,7 +51,6 @@ function UserMenuContent() {
     )
   }
 
-  // Obter iniciais do nome
   const getInitials = (name: string) => {
     return name
       .split(' ')
@@ -64,16 +60,13 @@ function UserMenuContent() {
       .slice(0, 2)
   }
 
-  // Construir URL do avatar
   const getAvatarUrl = () => {
     if (!user.avatar) return undefined
-    
-    // Se o avatar já é uma URL completa (http/https), retornar como está
+
     if (user.avatar.startsWith('http://') || user.avatar.startsWith('https://')) {
       return user.avatar
     }
-    
-    // Se começa com /, adicionar backend URL
+
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001'
     return `${backendUrl}${user.avatar.startsWith('/') ? user.avatar : `/${user.avatar}`}`
   }
@@ -88,8 +81,8 @@ function UserMenuContent() {
       <DropdownMenuTrigger asChild>
         <button className="flex items-center gap-1 cursor-pointer hover:opacity-80 transition-opacity">
           <Avatar className="h-8 w-8 rounded-md" key={`avatar-${user.avatar || 'no-avatar'}-${user.updatedAt || 'unchanged'}`}>
-            <AvatarImage 
-              src={getAvatarUrl()} 
+            <AvatarImage
+              src={getAvatarUrl()}
               alt={user.fullName}
               key={`avatar-img-${user.avatar || 'no-avatar'}-${user.updatedAt || 'unchanged'}`}
             />
@@ -121,7 +114,6 @@ function UserMenuContent() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
 
-        {/* Início item */}
         <DropdownMenuItem
           onClick={() => {
             router.push('/')
@@ -156,7 +148,7 @@ function UserMenuContent() {
           <span>Planos</span>
         </DropdownMenuItem>
         )}
-        
+
         <DropdownMenuItem
           onClick={() => {
             router.push('/dashboard/settings')
@@ -169,7 +161,7 @@ function UserMenuContent() {
         </DropdownMenuItem>
 
         <DropdownMenuSeparator />
-        
+
         <DropdownMenuItem
           onClick={handleLogout}
           className="cursor-pointer text-red-500 focus:text-red-500 focus:bg-red-500/5 hover:bg-red-500/5"

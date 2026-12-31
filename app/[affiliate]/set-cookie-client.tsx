@@ -7,14 +7,12 @@ export default function SetCookieAndRedirect({ code, name }: { code: string, nam
     const router = useRouter()
 
     useEffect(() => {
-        // Definir cookie de 7 dias
+
         const date = new Date()
         date.setTime(date.getTime() + (7 * 24 * 60 * 60 * 1000))
         const expires = "expires=" + date.toUTCString()
         document.cookie = `affiliate_code=${code}; ${expires}; path=/; SameSite=Lax; Secure`
 
-        // Opcional: Mostrar toast ou notificação de boas vindas
-        // Mas para ser rápido, apenas redireciona
         router.replace(`/?ref=${code}`)
     }, [code, router])
 

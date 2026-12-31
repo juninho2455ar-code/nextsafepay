@@ -4,26 +4,26 @@ import { useEffect } from 'react'
 
 export function GlobalErrorHandler() {
   useEffect(() => {
-    // Garantir que só executa no cliente
+
     if (typeof window === 'undefined') return
 
     const handleError = (event: ErrorEvent) => {
-      // Em desenvolvimento, ignorar erros de chunk do Turbopack
+
       if (process.env.NODE_ENV === 'development') {
-        const isChunkError = 
+        const isChunkError =
           event.message?.includes('Failed to load chunk') ||
           event.message?.includes('ChunkLoadError') ||
           event.message?.includes('_next/static/chunks') ||
           event.message?.includes('react-server-dom-turbopack')
-        
+
         if (isChunkError) {
           console.warn('Erro de chunk do Turbopack ignorado:', event.message)
           event.preventDefault()
           return
         }
       }
-      
-      // Ignorar erros de servidor indisponível
+
+
       if (
         event.message?.includes('Servidor indisponível') ||
         event.message?.includes('Failed to fetch') ||
@@ -38,10 +38,10 @@ export function GlobalErrorHandler() {
     }
 
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
-      // Ignorar rejeições de promessa relacionadas a servidor indisponível
+
       const reason = event.reason
       const message = reason?.message || reason?.toString() || ''
-      
+
       if (
         message.includes('Servidor indisponível') ||
         message.includes('Failed to fetch') ||

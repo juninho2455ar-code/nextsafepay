@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { COOKIE_CHANGE_EVENT, readCookieConsent } from './cookie-consent'
 
-/** No optional analytics before the visitor explicitly accepts. */
 export function ConsentAnalytics() {
   const [enabled, setEnabled] = useState(false)
   useEffect(() => {

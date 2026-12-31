@@ -36,7 +36,6 @@ export default function SettingsPage() {
   } = useNotifications()
   const { isInstallable, isInstalled, install: installPWA } = usePWA()
 
-  // Estado para controlar aba ativa
   type SettingsTab = 'info' | 'security' | 'notifications'
   const [activeTab, setActiveTab] = useState<SettingsTab>('info')
   const requestedTab = useSearchParams().get('tab')
@@ -47,11 +46,9 @@ export default function SettingsPage() {
     }
   }, [requestedTab])
 
-  // Estados para cada seção
   const [activeSection, setActiveSection] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
-  // Estados dos formulários
   const [phone, setPhone] = useState('')
   const [newEmail, setNewEmail] = useState('')
   const [emailCode, setEmailCode] = useState('')
@@ -68,11 +65,9 @@ export default function SettingsPage() {
   const [forgotPassword, setForgotPassword] = useState(false)
   const [passwordValidation, setPasswordValidation] = useState<{ valid: boolean; errors: string[] }>({ valid: true, errors: [] })
 
-  // Limites de caracteres
   const MAX_NAME_LENGTH = 100
   const MAX_PHONE_LENGTH = 15
 
-  // Validar nome completo (pelo menos primeiro e último nome)
   const validateFullName = (name: string): { valid: boolean; error: string | null } => {
     const trimmed = name.trim()
     if (!trimmed) {
@@ -88,22 +83,16 @@ export default function SettingsPage() {
     return { valid: true, error: null }
   }
 
-  // Estados de segurança de transferências
   const [transferSecurityEnabled, setTransferSecurityEnabled] = useState(false)
   const [securityStep, setSecurityStep] = useState<'form' | 'code'>('form')
   const [securityCode, setSecurityCode] = useState('')
 
-
-
-  // Estado de dispositivos confiáveis
   const [trustedDevices, setTrustedDevices] = useState<TrustedDevice[]>([])
   const [loadingDevices, setLoadingDevices] = useState(false)
 
-  // Estado de sessões ativas
   const [sessions, setSessions] = useState<Session[]>([])
   const [loadingSessions, setLoadingSessions] = useState(false)
 
-  // Inicializar valores quando o usuário carregar
   useEffect(() => {
     if (user) {
       setPhone(user.phone || '')
@@ -113,20 +102,16 @@ export default function SettingsPage() {
         setBirthDate(date.toISOString().split('T')[0])
       }
 
-      // Sincronizar configurações do usuário
-
-
       if (user.transferSecurityEnabled !== undefined) {
         setTransferSecurityEnabled(user.transferSecurityEnabled)
       }
     }
   }, [user])
 
-  // Carregar dispositivos confiáveis e sessões
   useEffect(() => {
-    // Aguardar um pouco e só carregar se o usuário estiver disponível
+
     const loadData = async () => {
-      // Pequeno delay para garantir que o token foi processado após login
+
       await new Promise(resolve => setTimeout(resolve, 300))
 
       if (user) {
@@ -146,7 +131,7 @@ export default function SettingsPage() {
         setTrustedDevices(response.data)
       }
     } catch (error: any) {
-      // Ignorar erros 401 silenciosamente (token ainda sendo processado)
+
       if (error?.status === 401) {
         return
       }
@@ -194,7 +179,7 @@ export default function SettingsPage() {
         setSessions(response.data)
       }
     } catch (error: any) {
-      // Ignorar erros 401 silenciosamente (token ainda sendo processado)
+
       if (error?.status === 401) {
         return
       }
@@ -238,9 +223,6 @@ export default function SettingsPage() {
     }
   }
 
-
-
-  // Construir URL do avatar
   const getAvatarUrl = () => {
     if (!user?.avatar) return undefined
     if (user.avatar.startsWith('http://') || user.avatar.startsWith('https://')) {
@@ -250,7 +232,6 @@ export default function SettingsPage() {
     return `${backendUrl}${user.avatar.startsWith('/') ? user.avatar : `/${user.avatar}`}`
   }
 
-  // Obter iniciais do nome
   const getInitials = (name: string) => {
     return name
       .split(' ')
@@ -314,7 +295,6 @@ export default function SettingsPage() {
   const handleChangeName = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Validar nome
     const validation = validateFullName(fullName)
     if (!validation.valid) {
       setFullNameError(validation.error)
@@ -337,17 +317,17 @@ export default function SettingsPage() {
   }
 
   const handleNameChange = (value: string) => {
-    // Limitar caracteres
+
     if (value.length <= MAX_NAME_LENGTH) {
       setFullName(value)
-      // Validar em tempo real
+
       const validation = validateFullName(value)
       setFullNameError(value.length > 0 ? validation.error : null)
     }
   }
 
   const handlePhoneChange = (value: string) => {
-    // Limitar caracteres e permitir apenas números e caracteres de formatação
+
     const formatted = value.replace(/[^0-9()\s-]/g, '')
     if (formatted.length <= MAX_PHONE_LENGTH) {
       setPhone(formatted)
@@ -378,11 +358,11 @@ export default function SettingsPage() {
 
     try {
       const response = await changeAvatar(avatarFile)
-      // Aguardar um pouco para garantir que o servidor processou
+
       await new Promise(resolve => setTimeout(resolve, 500))
-      // Atualizar o usuário
+
       await refreshUser()
-      // Forçar re-render do avatar adicionando um pequeno delay
+
       await new Promise(resolve => setTimeout(resolve, 100))
       toastSuccess('Avatar atualizado com sucesso!')
       setActiveSection(null)
@@ -498,7 +478,6 @@ export default function SettingsPage() {
           <div className="p-6 lg:p-8">
             <DashboardHeader />
 
-            {/* Navegação por Abas */}
             <div className="settings-section-nav mt-6 flex flex-wrap gap-2 border-b border-foreground/10 pb-4">
               <button
                 onClick={() => setActiveTab('info')}
@@ -536,7 +515,7 @@ export default function SettingsPage() {
             </div>
 
             <div className="mt-6 w-full space-y-6">
-              {/* Aba: Informações */}
+
               {activeTab === 'info' && (
                 <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
                   <div className="p-4 sm:p-6 border-b border-foreground/10">
@@ -544,7 +523,7 @@ export default function SettingsPage() {
                     <p className="text-sm text-foreground/60 mt-1">Gerencie suas informações pessoais</p>
                   </div>
                   <div className="p-4 sm:p-6 space-y-6">
-                    {/* Avatar Section */}
+
                     <div>
                       <div className="flex items-center gap-4 mb-3">
                         <Avatar className="h-16 w-16 rounded-xl border-2 border-primary/20">
@@ -599,7 +578,7 @@ export default function SettingsPage() {
                     </div>
 
                     <Separator />
-                    {/* Nome */}
+
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -661,7 +640,6 @@ export default function SettingsPage() {
 
                     <Separator />
 
-                    {/* Data de Nascimento */}
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -713,7 +691,6 @@ export default function SettingsPage() {
 
                     <Separator />
 
-                    {/* Telefone */}
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -770,7 +747,6 @@ export default function SettingsPage() {
 
                     <Separator />
 
-                    {/* CPF */}
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -800,7 +776,6 @@ export default function SettingsPage() {
 
                     <Separator />
 
-                    {/* E-mail */}
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -919,7 +894,6 @@ export default function SettingsPage() {
 
               )}
 
-              {/* Aba: Notificações */}
               {activeTab === 'notifications' && (
                 <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
                   <div className="p-4 sm:p-6 border-b border-foreground/10">
@@ -1038,7 +1012,6 @@ export default function SettingsPage() {
                 </div>
               )}
 
-              {/* Aba: Segurança */}
               {activeTab === 'security' && (
                 <>
                   <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
@@ -1049,7 +1022,7 @@ export default function SettingsPage() {
                     <div className="p-4 sm:p-6 space-y-6">
                       <WithdrawalPinSetup />
                       <Separator />
-                      {/* Senha */}
+
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-3">
@@ -1186,7 +1159,6 @@ export default function SettingsPage() {
 
                       <Separator />
 
-                      {/* Segurança de Transferências */}
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-3">
@@ -1294,7 +1266,6 @@ export default function SettingsPage() {
                     </div>
                   </div>
 
-                  {/* Dispositivos Confiáveis */}
                   <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
                     <div className="p-4 sm:p-6 border-b border-foreground/10">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -1366,7 +1337,6 @@ export default function SettingsPage() {
                     </div>
                   </div>
 
-                  {/* Sessões Ativas */}
                   <div className="border border-foreground/10 rounded-xl bg-foreground/2 backdrop-blur-sm overflow-hidden">
                     <div className="p-4 sm:p-6 border-b border-foreground/10">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

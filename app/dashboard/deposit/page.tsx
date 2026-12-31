@@ -48,7 +48,7 @@ export default function DepositPage() {
       } catch (error) {
         console.error('Erro ao carregar dados:', error)
       } finally {
-        // Sincronizar com tempo de loading da página
+
         setTimeout(() => {
           setPageLoading(false)
         }, 800)
@@ -115,7 +115,7 @@ export default function DepositPage() {
       link.remove()
       URL.revokeObjectURL(objectUrl)
     } catch {
-      // Data URLs funcionam sem fetch; para URLs externas, abrir a imagem é um fallback seguro.
+
       if (qr.startsWith('data:image/')) {
         const link = document.createElement('a')
         link.href = qr
@@ -129,24 +129,20 @@ export default function DepositPage() {
   }
 
   const formatCurrency = (value: string) => {
-    // Remove tudo exceto números, vírgula e ponto
+
     let cleaned = value.replace(/[^\d,.]/g, '')
 
-    // Garantir apenas um separador decimal
-    // Se tiver tanto ponto quanto vírgula, manter apenas o último como decimal
     const lastComma = cleaned.lastIndexOf(',')
     const lastDot = cleaned.lastIndexOf('.')
 
-    // Determinar qual é o separador decimal (o último)
     if (lastComma > lastDot) {
-      // Vírgula é decimal, remover pontos de milhar
+
       cleaned = cleaned.replace(/\./g, '')
     } else if (lastDot > lastComma) {
-      // Ponto é decimal, remover vírgulas de milhar e converter para vírgula
+
       cleaned = cleaned.replace(/,/g, '').replace('.', ',')
     }
 
-    // Garantir máximo 2 casas decimais
     const parts = cleaned.split(',')
     if (parts.length > 1 && parts[1].length > 2) {
       cleaned = parts[0] + ',' + parts[1].substring(0, 2)
@@ -166,7 +162,6 @@ export default function DepositPage() {
   const transactionFee = getCommercialFeeCents('receipt', depositAmountCents, feeTiers)
   const depositOutOfLimits = depositAmountCents > 0 && (depositAmountCents < limits.minDeposit || (limits.maxDeposit > 0 && depositAmountCents > limits.maxDeposit))
 
-  // Polling para verificar status do pagamento
   useEffect(() => {
     if (!paymentData || paymentData.status === 'COMPLETED' || paymentData.status === 'PAID') {
       if (pollingIntervalRef.current) {
@@ -176,20 +171,18 @@ export default function DepositPage() {
       return
     }
 
-    // Verificar status a cada 2 segundos para resposta mais rápida
     pollingIntervalRef.current = setInterval(async () => {
       try {
         const response = await listPayments({ limit: 10 })
         const payment = response.data.payments.find(p => p.id === paymentData.id)
 
         if (payment && (payment.status === 'COMPLETED' || payment.status === 'PAID')) {
-          // Atualizar dados do pagamento
+
           setPaymentData(prev => prev ? {
             ...prev,
             status: 'COMPLETED'
           } : null)
 
-          // Parar polling
           if (pollingIntervalRef.current) {
             clearInterval(pollingIntervalRef.current)
             pollingIntervalRef.current = null
@@ -424,7 +417,7 @@ export default function DepositPage() {
                   </div>
                   <form onSubmit={handleDeposit} className="space-y-7">
                     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.03] p-3"><p className="mb-2 text-xs text-muted-foreground">Confirmação de segurança</p><InlineTurnstile action="charge" /></div>
-                    {/* Valor e descrição */}
+
                     <section className="space-y-5" aria-labelledby="deposit-value-title">
                       <div className="border-b border-border/70 pb-3"><h3 id="deposit-value-title" className="text-base font-semibold">Valor da cobrança</h3><p className="mt-1 text-sm text-muted-foreground">Escolha o valor e quem paga a taxa.</p></div>
                       <div className="space-y-2">

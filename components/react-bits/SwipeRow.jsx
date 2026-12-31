@@ -213,7 +213,6 @@ export default function SwipeRow({
     const target = open ? D : 0;
     if (heading.current === target) return;
     if (Math.abs(exposed.get() - target) > 0.5) settle(target);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, D]);
 
   const down = e => {

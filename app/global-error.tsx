@@ -10,7 +10,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   useEffect(() => {
-    // Log do erro para debugging
+
     console.error('Erro global capturado:', error)
   }, [error])
 

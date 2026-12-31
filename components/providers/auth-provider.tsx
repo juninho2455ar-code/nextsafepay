@@ -37,7 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (response.success && response.user) {
                 setUser(response.user)
             } else {
-                // Backend respondeu com sucesso=false → token inválido → deslogar
+
                 localStorage.removeItem('token')
                 setUser(null)
             }
@@ -45,13 +45,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const status = error?.status ?? null
 
             if (status === 401 || status === 403) {
-                // Token rejeitado pelo backend → deslogar
+
                 localStorage.removeItem('token')
                 setUser(null)
             } else {
-                // Erro de rede, timeout, backend offline, etc.
-                // Mantém o usuário logado com os dados anteriores (ou null se for a primeira carga)
-                // O token continua salvo — na próxima tentativa pode funcionar
+
                 console.warn('[AuthProvider] Erro ao carregar usuário (mantendo sessão):', error?.message ?? error)
             }
         } finally {
@@ -62,7 +60,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         loadUser()
 
-        // Logout em outras abas
         const handleStorageChange = (e: StorageEvent) => {
             if (e.key === 'token' && !e.newValue) {
                 setUser(null)
@@ -78,7 +75,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
             await apiLogout()
         } catch {
-            // Ignorar erros no logout
         } finally {
             setUser(null)
             localStorage.removeItem('token')

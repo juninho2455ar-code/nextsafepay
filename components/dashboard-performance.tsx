@@ -58,7 +58,7 @@ export function DashboardPerformance() {
         const { payments: batch, pagination } = response.data
         result.push(...batch)
         offset += batch.length
-        // Continue through the loaded history so older charges paid late are counted.
+
         more = batch.length > 0 && (pagination?.hasMore ?? false) && offset < (pagination?.total ?? Infinity)
       }
       if (active) {

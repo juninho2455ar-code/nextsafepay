@@ -27,7 +27,6 @@ export function PixQrImage({ payload, alt = 'QR Code Pix', className, fallbackUr
 
   const src = image || (!validPayload ? fallbackUrl : '')
   if (!src) return <div role="status" className={className}>{validPayload ? 'Gerando QR Code…' : 'QR Pix indisponível. Não pague usando um código inválido.'}</div>
-  // The locally generated data URL carries exactly the Pix copy-and-paste payload.
-  // eslint-disable-next-line @next/next/no-img-element
+
   return <img src={src} alt={alt} className={className} width={320} height={320} />
 }

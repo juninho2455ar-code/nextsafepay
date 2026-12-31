@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react'
 import { DEFAULT_SOCIAL_LINKS, getSocialLinks, type SocialLinks } from '@/lib/social-links'
 
-// Cache de módulo: rodapé, home e dashboard compartilham uma única requisição.
-// Expira em 60s para que mudanças feitas no painel admin cheguem rápido a quem está navegando.
 const TTL_MS = 60_000
 let cached: SocialLinks | null = null
 let cachedAt = 0
@@ -20,7 +18,6 @@ function load(): Promise<SocialLinks> {
   return inflight
 }
 
-/** Chamado pelo painel admin depois de salvar, para atualizar na hora. */
 export function setSocialLinksCache(links: SocialLinks) {
   cached = links
   cachedAt = Date.now()

@@ -16,7 +16,7 @@ interface WalletContextType {
 
 const WalletContext = createContext<WalletContextType | undefined>(undefined)
 
-// Intervalo de polling em ms (10 segundos para atualização mais rápida)
+
 const POLL_INTERVAL = 10000
 
 export function WalletProvider({ children }: { children: ReactNode }) {
@@ -66,7 +66,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         }
     }, [isAuthenticated, user])
 
-    // Carregar dados iniciais quando autenticado
+
     useEffect(() => {
         if (isAuthenticated && user) {
             loadWalletData()
@@ -78,11 +78,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         }
     }, [isAuthenticated, user, loadWalletData])
 
-    // Polling automático - continua em segundo plano para notificações
+
     useEffect(() => {
         if (!isAuthenticated || !user) return
 
-        const BACKGROUND_POLL_INTERVAL = 30000 // 30 segundos em segundo plano
+        const BACKGROUND_POLL_INTERVAL = 30000
 
         const startPolling = (interval: number) => {
             if (pollIntervalRef.current) {
@@ -102,15 +102,15 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
         const handleVisibilityChange = () => {
             if (document.visibilityState === 'visible') {
-                loadWalletData(false) // Atualizar ao voltar para a aba
+                loadWalletData(false)
                 startPolling(POLL_INTERVAL) // Polling mais rápido quando visível
             } else {
-                // Continuar polling em segundo plano com intervalo maior para notificações
+
                 startPolling(BACKGROUND_POLL_INTERVAL)
             }
         }
 
-        // Iniciar polling com intervalo apropriado
+
         startPolling(document.visibilityState === 'visible' ? POLL_INTERVAL : BACKGROUND_POLL_INTERVAL)
 
         document.addEventListener('visibilitychange', handleVisibilityChange)

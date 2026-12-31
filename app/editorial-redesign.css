@@ -1,4 +1,3 @@
-/* NextSafePay public editorial system. The authenticated dashboard keeps its own styles. */
 .nsp-home { --nsp-blue:#2449c9; --nsp-ink:#15212c; --nsp-muted:#56636f; }
 .nsp-home .nsp-hero { background:#f3f3ee; }
 .nsp-home .nsp-hero-wallpaper { opacity:.22; filter:grayscale(1); }
@@ -46,7 +45,6 @@
 .nsp-flow-detail span { width:6px; height:6px; border-radius:50%; background:#79d8b2; }
 .nsp-flow-foot { display:flex; justify-content:space-between; gap:20px; padding-top:26px; color:#aab6c2; font-size:.81rem; }
 .nsp-flow-foot a { display:inline-flex; gap:8px; align-items:center; color:#fff; white-space:nowrap; }
-/* Legal pages use the screenshot's calm dark reading surface with the NextSafePay identity. */
 .nsp-legal-page { --nsp-ink:#f2f3f4; --nsp-muted:#a8afb7; color:#f2f3f4; background:#111519; overflow:visible; }
 .nsp-legal-page .nsp-container { max-width:1160px; }
 .nsp-legal-back { padding-top:27px; }
@@ -133,8 +131,6 @@
  .nsp-home .nsp-motion-appear { opacity:1!important; transform:none!important; transition:none!important; }
  .nsp-hub-item,.nsp-hub-arrow,.nsp-legal-sidebar a { transition:none!important; }
 }
-
-/* Refined public blue: used as an accent on an ivory and ink canvas. */
 .nsp-home{--nsp-blue:#2378d8;--nsp-ink:#181b20;--nsp-muted:#5b626d}
 .nsp-home .nsp-hero{background:#f3f4f5}
 .nsp-home .nsp-hero h1 em{color:#2378d8;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.13em}
@@ -173,8 +169,6 @@
  .nsp-home .nsp-flow-detail{grid-column:2;margin:7px 0 0;font-size:.72rem}
  .nsp-home .nsp-flow-foot{padding-top:20px;font-size:.73rem}
 }
-
-/* Restore readable ink on the dark trust section and round every public CTA. */
 .nsp-home .nsp-assurance{color:#f3f5f8}
 .nsp-home .nsp-assurance h2,.nsp-home .nsp-assurance-list h3{color:#f3f5f8}
 .nsp-home .nsp-assurance-list p{color:#b7c0ca}

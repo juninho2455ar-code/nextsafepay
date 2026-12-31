@@ -9,7 +9,6 @@ import '@fontsource/space-grotesk/500.css'
 import '@fontsource/space-grotesk/600.css'
 import '@fontsource/space-grotesk/700.css'
 
-// Font Awesome configuration to prevent icon flash on page load
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 config.autoAddCss = false
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
     default: 'NextSafePay | Gateway de Pagamentos Pix',
     template: '%s | NextSafePay',
   },
-  description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix. Com gateway de pagamento, integração por API e ferramentas de gestão financeira, proporcionamos praticidade, tecnologia e eficiência para pessoas e empresas que buscam simplificar suas transações digitais.',
+  description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix.',
   manifest: '/manifest.json',
   icons: {
     icon: '/favicon.ico',
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: 'NextSafePay',
     title: 'NextSafePay | Gateway de Pagamentos Pix',
-    description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix. Com gateway de pagamento, integração por API e ferramentas de gestão financeira, proporcionamos praticidade, tecnologia e eficiência para pessoas e empresas que buscam simplificar suas transações digitais.',
+    description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix.',
     type: 'website',
     locale: 'pt_BR',
     images: [
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'NextSafePay | Gateway de Pagamentos Pix',
-    description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix. Com gateway de pagamento, integração por API e ferramentas de gestão financeira, proporcionamos praticidade, tecnologia e eficiência para pessoas e empresas que buscam simplificar suas transações digitais.',
+    description: 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix.',
     images: ['/nextsafe-social-banner.png'],
   },
 }
@@ -68,9 +67,6 @@ export const viewport: Viewport = {
 import { AuthProvider } from '@/components/providers/auth-provider'
 import { WalletProvider } from '@/components/providers/wallet-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
-
-// ...
-
 
 export default function RootLayout({
   children,

@@ -19,18 +19,15 @@ export function UsuariosSection() {
   const [statusFilter, setStatusFilter] = useState<string>('')
   const [blockedFilter, setBlockedFilter] = useState<string>('')
 
-  // User Detail View
   const [selectedUser, setSelectedUser] = useState<AdminUserDetails | null>(null)
   const [showUserDetail, setShowUserDetail] = useState(false)
   const [loadingUser, setLoadingUser] = useState(false)
 
-  // Plan Update
   const [selectedPlan, setSelectedPlan] = useState<string>('FREE')
   const [planDays, setPlanDays] = useState<string>('30')
   const [updatingPlan, setUpdatingPlan] = useState(false)
   const [updatingAdmin, setUpdatingAdmin] = useState(false)
 
-  // Transactions
   const [transactions, setTransactions] = useState<AdminTransaction[]>([])
   const [loadingTransactions, setLoadingTransactions] = useState(false)
   const [transactionPage, setTransactionPage] = useState(1)
@@ -39,7 +36,6 @@ export function UsuariosSection() {
   const limit = 20
   const transactionLimit = 10
 
-  // Reset page when search changes
   useEffect(() => {
     setPage(1)
   }, [search, statusFilter, blockedFilter])
@@ -181,11 +177,10 @@ export function UsuariosSection() {
     return <span className={`px-2 py-1 text-xs font-semibold rounded-full ${s.color}`}>{s.label}</span>
   }
 
-  // User Detail View
   if (showUserDetail && selectedUser) {
     return (
       <div className="space-y-6">
-        {/* Header */}
+
         <div className="flex items-center gap-4">
           <button
             onClick={() => setShowUserDetail(false)}
@@ -211,7 +206,6 @@ export function UsuariosSection() {
           )}
         </div>
 
-        {/* Balance Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl bg-foreground/5 border border-foreground/10">
             <div className="flex items-center gap-3 mb-2">
@@ -251,9 +245,8 @@ export function UsuariosSection() {
           </div>
         </div>
 
-        {/* Account Info Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* User Info */}
+
           <div className="p-6 rounded-xl bg-foreground/5 border border-foreground/10">
             <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faUser} className="text-primary" />
@@ -289,7 +282,6 @@ export function UsuariosSection() {
 
           <UserPixPolicy key={selectedUser.id} userId={selectedUser.id} />
 
-          {/* API & Webhook */}
           <div className="p-6 rounded-xl bg-foreground/5 border border-foreground/10">
             <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
               <FontAwesomeIcon icon={faKey} className="text-primary" />
@@ -317,7 +309,6 @@ export function UsuariosSection() {
           </div>
         </div>
 
-        {/* Plan Info */}
         <div className="p-6 rounded-xl bg-foreground/5 border border-foreground/10">
           <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
             <FontAwesomeIcon icon={faCalendar} className="text-primary" />
@@ -352,7 +343,6 @@ export function UsuariosSection() {
             </div>
           </div>
 
-          {/* Update Plan */}
           <div className="pt-4 border-t border-foreground/10">
             <h4 className="text-sm font-bold text-foreground mb-3">Alterar Plano (Manual)</h4>
             <div className="flex flex-col md:flex-row gap-4 items-end">
@@ -390,7 +380,6 @@ export function UsuariosSection() {
           </div>
         </div>
 
-        {/* Transactions */}
         <div className="p-6 rounded-xl bg-foreground/5 border border-foreground/10">
           <h3 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
             <FontAwesomeIcon icon={faReceipt} className="text-primary" />
@@ -433,7 +422,7 @@ export function UsuariosSection() {
                   </tbody>
                 </table>
               </div>
-              {/* Transaction Pagination */}
+
               <div className="flex items-center justify-between mt-4 pt-4 border-t border-foreground/10">
                 <span className="text-sm text-foreground/60">Total: {transactionTotal}</span>
                 <div className="flex items-center gap-2">
@@ -458,7 +447,6 @@ export function UsuariosSection() {
           )}
         </div>
 
-        {/* Actions */}
         <div className="flex gap-4">
           <button
             onClick={() => handleBlockUser(selectedUser.id, !selectedUser.blocked)}
@@ -479,7 +467,6 @@ export function UsuariosSection() {
     )
   }
 
-  // Users List View
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -492,7 +479,6 @@ export function UsuariosSection() {
         </button>
       </div>
 
-      {/* Filtros */}
       <div className="flex flex-col md:flex-row gap-4 p-4 rounded-xl border border-foreground/10 bg-foreground/2">
         <div className="flex-1 relative">
           <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/50" />
@@ -531,7 +517,6 @@ export function UsuariosSection() {
         </div>
       )}
 
-      {/* Tabela de Usuários */}
       <div className="rounded-xl border border-foreground/10 bg-foreground/2 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
@@ -605,7 +590,6 @@ export function UsuariosSection() {
         </div>
       </div>
 
-      {/* Paginação */}
       <div className="flex items-center justify-between">
         <div className="text-sm text-foreground/60">
           Mostrando {users.length} de {total} usuários
