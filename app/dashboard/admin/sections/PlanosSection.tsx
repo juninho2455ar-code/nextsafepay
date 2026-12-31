@@ -12,8 +12,6 @@ import {
   Plan, PlanCreateRequest, PlanUpdateRequest,
 } from '@/lib/admin'
 
-// ─── helpers ────────────────────────────────────────────────────────────────
-
 const fmt = (cents: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100)
 
@@ -33,8 +31,6 @@ const emptyForm = (): Partial<PlanCreateRequest> => ({
   useSeparateMistic: false,
 })
 
-// ─── FieldRow ────────────────────────────────────────────────────────────────
-
 function FieldRow({
   label, hint, children,
 }: { label: string; hint?: string; children: React.ReactNode }) {
@@ -52,12 +48,8 @@ function FieldRow({
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-background border border-foreground/10 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-foreground/30'
 
-// As tarifas comerciais são únicas por faixa e não são editadas por plano.
-
-// ─── Modal ───────────────────────────────────────────────────────────────────
-
 interface ModalProps {
-  plan: Plan | null   // null = criar novo
+  plan: Plan | null
   onClose: () => void
   onSaved: () => void
 }
@@ -110,7 +102,7 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-background rounded-2xl border border-foreground/10 w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl">
-        {/* Header */}
+
         <div className="flex items-center justify-between px-6 py-4 border-b border-foreground/10 flex-shrink-0">
           <h3 className="text-lg font-bold text-foreground">
             {isEdit ? `Editar — ${plan!.id}` : 'Novo Plano'}
@@ -120,13 +112,11 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
           </button>
         </div>
 
-        {/* Body */}
         <div className="overflow-y-auto flex-1 px-6 py-5 space-y-5">
           {err && (
             <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{err}</div>
           )}
 
-          {/* ID — apenas criação */}
           {!isEdit && (
             <FieldRow label="ID do Plano *" hint="Maiúsculas automáticas, ex: PREMIUM">
               <input
@@ -138,12 +128,10 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
             </FieldRow>
           )}
 
-          {/* Nome */}
           <FieldRow label="Nome *">
             <input className={inputCls} value={form.name} onChange={(e) => set('name', e.target.value)} placeholder="Ex: Premium" />
           </FieldRow>
 
-          {/* Descrição */}
           <FieldRow label="Descrição">
             <textarea className={inputCls + ' resize-none'} rows={2} value={form.description} onChange={(e) => set('description', e.target.value)} placeholder="Descrição opcional..." />
           </FieldRow>
@@ -154,7 +142,6 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
             <FieldRow label="Mensalidade (¢)" hint={form.monthlyFee ? fmt(form.monthlyFee) : 'Grátis'}><input type="number" min={0} className={inputCls} value={form.monthlyFee ?? ''} onChange={(e) => set('monthlyFee', Number(e.target.value))} placeholder="0" /></FieldRow>
           </div>
 
-          {/* Limites de transação */}
           <div className="grid grid-cols-2 gap-4">
             <FieldRow label="Mín. transações / mês">
               <input type="number" min={0} className={inputCls} value={form.minTransactions ?? ''} onChange={(e) => set('minTransactions', Number(e.target.value))} placeholder="0" />
@@ -168,7 +155,6 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
             </FieldRow>
           </div>
 
-          {/* Downgrade & Ordem */}
           <div className="grid grid-cols-2 gap-4">
             <FieldRow label="Plano de downgrade (ID)">
               <input className={inputCls} value={form.downgradeTo ?? ''} onChange={(e) => set('downgradeTo', e.target.value.toUpperCase())} placeholder="FREE" />
@@ -183,7 +169,6 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex gap-3 px-6 py-4 border-t border-foreground/10 flex-shrink-0">
           <button onClick={onClose} className="flex-1 px-4 py-2 rounded-lg border border-foreground/10 text-foreground/70 hover:bg-foreground/5 transition-colors text-sm">
             Cancelar
@@ -201,8 +186,6 @@ function PlanModal({ plan, onClose, onSaved }: ModalProps) {
     </div>
   )
 }
-
-// ─── Main Section ─────────────────────────────────────────────────────────────
 
 export function PlanosSection() {
   const [plans, setPlans] = useState<Plan[]>([])
@@ -257,7 +240,7 @@ export function PlanosSection() {
 
   return (
     <div className="space-y-5">
-      {/* Header */}
+
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-foreground">Gerenciar Planos</h2>
         <div className="flex items-center gap-2">
@@ -282,11 +265,9 @@ export function PlanosSection() {
         </div>
       </div>
 
-      {/* Alerts */}
       {success && <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">{success}</div>}
       {err && <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">{err}</div>}
 
-      {/* Search */}
       <div className="relative">
         <FontAwesomeIcon icon={faSearch} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40 text-sm" />
         <input
@@ -297,7 +278,6 @@ export function PlanosSection() {
         />
       </div>
 
-      {/* Table */}
       <div className="rounded-xl border border-foreground/10 bg-foreground/2 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-sm">
@@ -373,7 +353,6 @@ export function PlanosSection() {
 
       <p className="text-xs text-foreground/30">{filtered.length} plano(s) exibido(s)</p>
 
-      {/* Modal */}
       {modal.open && (
         <PlanModal
           plan={modal.plan}

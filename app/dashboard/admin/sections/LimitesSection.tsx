@@ -32,7 +32,7 @@ const toCents = (v: string) => {
   let s = v.trim().replace(/\s/g, '').replace(/^R\$/i, '')
   if (!s) return NaN
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.')            // 1.000,50 -> 1000.50
-  else if (!/^\d+\.\d{1,2}$/.test(s)) s = s.replace(/\./g, '')              // 1.000 -> 1000 (milhar); 1000.50 fica decimal
+  else if (!/^\d+\.\d{1,2}$/.test(s)) s = s.replace(/\./g, '')
   const n = Number(s)
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN
 }
