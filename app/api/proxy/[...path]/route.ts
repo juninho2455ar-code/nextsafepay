@@ -98,7 +98,7 @@ async function proxy(
     if (origin) {
       headers['Origin'] = origin
     } else {
-      const frontendUrl = process.env.FRONTEND_URL || 'https://nextsafepay.online'
+      const frontendUrl = process.env.FRONTEND_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
       headers['Origin'] = frontendUrl
     }
 

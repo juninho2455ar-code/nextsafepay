@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 const load = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 
-test('preserva o hero do ZIP de origem e troca apenas o bloco azul', () => {
+test('home atual apresenta hero, dashboard e experiência Pix', () => {
   const page = load('app/page.tsx')
-  assert.match(page, /Sua operação cresce/)
+  assert.match(page, /Pix para vender\./)
   assert.match(page, /nextsafe-home-hero\.png/)
-  assert.match(page, /<PhonePreview\s*\/>/)
-  assert.match(page, /<BlueScrollExperience\s*\/>/)
+  assert.match(page, /<DashboardPreview\s*\/>/)
+  assert.match(page, /<ScrollExpand[\s>]/)
   assert.doesNotMatch(page, /<section className="nsp-blue-feature"/)
 })
 

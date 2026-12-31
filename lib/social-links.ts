@@ -9,12 +9,12 @@ export type SocialLinks = { discord: string; youtube: string; telegram: string; 
 
 // Mesmos defaults do backend; usados só enquanto a API não responde
 export const DEFAULT_SOCIAL_LINKS: SocialLinks = {
-  discord: 'https://discord.gg/pxMbjuh4BK',
+  discord: '',
   youtube: '',
   telegram: '',
   instagram: '',
   tiktok: '',
-  support: 'https://discord.gg/pxMbjuh4BK',
+  support: '',
 }
 
 export async function getSocialLinks(): Promise<SocialLinks> {

@@ -5,8 +5,8 @@ import { readFileSync, existsSync } from 'node:fs'
 const file = (name) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
 const description = 'A NextSafePay é uma plataforma de pagamentos online que oferece soluções para receber, enviar e gerenciar pagamentos via Pix.'
 
-test('descrição oficial presente na home e metadata', () => {
-  assert.match(file('app/page.tsx'), new RegExp(description))
+test('descrição oficial presente nos metadados e informações do site', () => {
+  assert.match(file('lib/site-info.ts'), new RegExp(description))
   assert.match(file('app/layout.tsx'), new RegExp(description))
 })
 
