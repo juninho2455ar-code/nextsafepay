@@ -1,6 +1,6 @@
-/**
- * Funções de autenticação e gerenciamento de usuário
- */
+
+
+
 
 import { apiGet, apiPost, apiPut, apiDelete, apiUpload } from './api'
 
@@ -53,9 +53,8 @@ export interface User {
   balance?: number
 }
 
-/**
- * Solicitar código de verificação para cadastro
- */
+
+
 export async function requestSignupCode(
   email: string,
   password?: string
@@ -63,9 +62,8 @@ export async function requestSignupCode(
   return apiPost('/v1/auth/signup/request-code', { email, password })
 }
 
-/**
- * Cadastrar novo usuário
- */
+
+
 export async function signup(data: SignupData): Promise<AuthResponse> {
   const response = await apiPost<AuthResponse>('/v1/auth/signup/verify-code', data)
   if (response.success && response.token && typeof window !== 'undefined') {
@@ -74,9 +72,8 @@ export async function signup(data: SignupData): Promise<AuthResponse> {
   return response
 }
 
-/**
- * Solicitar código de verificação para login
- */
+
+
 export async function requestLoginCode(data: LoginData): Promise<{
   success: boolean
   message: string
@@ -93,9 +90,8 @@ export async function requestLoginCode(data: LoginData): Promise<{
   return response
 }
 
-/**
- * Verificar código e fazer login
- */
+
+
 export async function verifyCode(data: VerifyCodeData): Promise<AuthResponse> {
   const response = await apiPost<AuthResponse>('/v1/auth/login/verify-code', data)
   if (response.success && response.token && typeof window !== 'undefined') {
@@ -105,16 +101,14 @@ export async function verifyCode(data: VerifyCodeData): Promise<AuthResponse> {
   return response
 }
 
-/**
- * Obter informações do usuário autenticado
- */
+
+
 export async function getMe(): Promise<{ success: boolean; user: User }> {
   return apiGet('/v1/auth/me')
 }
 
-/**
- * Fazer logout
- */
+
+
 export async function logout(): Promise<{ success: boolean; message: string }> {
   const response = await apiPost<{ success: boolean; message: string }>('/v1/auth/logout')
   if (typeof window !== 'undefined') {
@@ -123,34 +117,30 @@ export async function logout(): Promise<{ success: boolean; message: string }> {
   return response
 }
 
-/**
- * Verificar se está autenticado
- */
+
+
 export function isAuthenticated(): boolean {
   if (typeof window === 'undefined') return false
   return !!localStorage.getItem('token')
 }
 
-/**
- * Obter token do localStorage
- */
+
+
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null
   return localStorage.getItem('token')
 }
 
-/**
- * Solicitar código para alterar email
- */
+
+
 export async function requestEmailChangeCode(
   newEmail: string, password: string
 ): Promise<{ success: boolean; message: string }> {
   return apiPost('/v1/profile/email/request-code', { newEmail, password })
 }
 
-/**
- * Confirmar o código e alterar o e-mail
- */
+
+
 export async function changeEmail(
   newEmail: string,
   code: string
@@ -158,37 +148,32 @@ export async function changeEmail(
   return apiPut('/v1/profile/email/verify-code', { newEmail, code })
 }
 
-/**
- * Alterar telefone do usuário via PUT /v1/user/update
- */
+
+
 export async function changePhone(
   phone: string
 ): Promise<{ success: boolean; message: string; user: User }> {
   return apiPut('/v1/user/update', { phone })
 }
 
-/**
- * Alterar nome do usuário via PUT /v1/user/update
- */
+
+
 export async function changeName(
   fullName: string
 ): Promise<{ success: boolean; message: string; user: User }> {
   return apiPut('/v1/user/update', { name: fullName })
 }
 
-/**
- * Alterar avatar do usuário
- * Usa o proxy interno do Next.js para não expor a URL do backend nem a chave secreta
- */
+
+
 export async function changeAvatar(
   file: File
 ): Promise<{ success: boolean; message: string; user: User }> {
   return apiUpload('/v1/profile/avatar', file, 'avatar')
 }
 
-/**
- * Solicitar código para alterar senha
- */
+
+
 export async function requestPasswordChangeCode(
   oldPassword?: string,
   forgotPassword?: boolean
@@ -196,9 +181,8 @@ export async function requestPasswordChangeCode(
   return apiPost('/v1/profile/password/request-code', { oldPassword, forgotPassword })
 }
 
-/**
- * Alterar senha do usuário
- */
+
+
 export async function changePassword(
   newPassword: string,
   code: string
@@ -206,18 +190,16 @@ export async function changePassword(
   return apiPut('/v1/profile/password/verify-code', { newPassword, code })
 }
 
-/**
- * Solicitar código para recuperar senha
- */
+
+
 export async function requestForgotPasswordCode(
   email: string
 ): Promise<{ success: boolean; message: string }> {
   return apiPost('/v1/auth/forgot-password/request-code', { email })
 }
 
-/**
- * Redefinir senha após esquecimento
- */
+
+
 export async function resetPassword(
   email: string,
   code: string,
@@ -226,9 +208,8 @@ export async function resetPassword(
   return apiPost('/v1/auth/forgot-password/verify-code', { email, code, newPassword })
 }
 
-/**
- * Interface para dispositivo confiável
- */
+
+
 export interface TrustedDevice {
   id: string
   deviceName: string
@@ -238,9 +219,8 @@ export interface TrustedDevice {
   createdAt: string
 }
 
-/**
- * Listar dispositivos confiáveis
- */
+
+
 export async function getTrustedDevices(): Promise<{
   success: boolean
   data: TrustedDevice[]
@@ -248,18 +228,16 @@ export async function getTrustedDevices(): Promise<{
   return apiGet('/v1/user/trusted-devices')
 }
 
-/**
- * Remover dispositivo confiável
- */
+
+
 export async function removeTrustedDevice(
   deviceId: string
 ): Promise<{ success: boolean; message: string }> {
   return apiDelete(`/v1/user/trusted-devices/${deviceId}`)
 }
 
-/**
- * Remover todos os dispositivos confiáveis
- */
+
+
 export async function removeAllTrustedDevices(): Promise<{
   success: boolean
   message: string
@@ -267,9 +245,8 @@ export async function removeAllTrustedDevices(): Promise<{
   return apiDelete('/v1/user/trusted-devices')
 }
 
-/**
- * Interface para sessão ativa
- */
+
+
 export interface Session {
   id: string
   deviceName: string
@@ -281,25 +258,22 @@ export interface Session {
   isCurrent: boolean
 }
 
-/**
- * Listar sessões ativas
- */
+
+
 export async function getSessions(): Promise<{ success: boolean; data: Session[] }> {
   return apiGet('/v1/user/sessions')
 }
 
-/**
- * Revogar sessão específica
- */
+
+
 export async function revokeSession(
   sessionId: string
 ): Promise<{ success: boolean; message: string }> {
   return apiDelete(`/v1/user/sessions/${sessionId}`)
 }
 
-/**
- * Revogar todas as sessões (exceto a atual)
- */
+
+
 export async function revokeAllSessions(): Promise<{
   success: boolean
   message: string

@@ -1,18 +1,8 @@
-/**
- * Configuração da API
- *
- * Todas as requisições passam pelo proxy interno do Next.js (/api/proxy/...).
- * O proxy roda no servidor e injeta o X-API-Key secreto antes de repassar
- * ao backend, garantindo que a chave nunca fique exposta no bundle do cliente.
- */
 
-// Aponta para o proxy interno do Next.js — sem NEXT_PUBLIC_ para não vazar segredos
+
 import { requestTurnstile } from './turnstile'
 export const API_BASE_URL = '/api/proxy'
 
-/**
- * Função genérica para fazer requisições à API
- */
 export async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {}
@@ -33,7 +23,6 @@ export async function apiRequest<T>(
     'Content-Type': 'application/json',
   }
 
-  // Adicionar token do localStorage se existir
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('token')
     if (token) {
@@ -50,7 +39,7 @@ export async function apiRequest<T>(
   }
 
   try {
-    // Timeout de 30 segundos
+
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 30000)
 
@@ -61,7 +50,6 @@ export async function apiRequest<T>(
 
     clearTimeout(timeoutId)
 
-    // Sem conteúdo
     if (response.status === 204) {
       return {} as T
     }
@@ -88,7 +76,6 @@ export async function apiRequest<T>(
       error.status = response.status
       error.response = response
 
-      // Copiar campos extras do JSON de erro (ex: pendingWithdrawId, etc.)
       Object.keys(data).forEach((key) => {
         if (key !== 'error' && key !== 'message') {
           ;(error as any)[key] = data[key]
@@ -101,7 +88,7 @@ export async function apiRequest<T>(
     return data
   } catch (error) {
     if (error instanceof Error) {
-      // Timeout
+
       if (error.name === 'AbortError') {
         const timeoutError = new Error(
           'Tempo de espera esgotado. O servidor pode estar indisponível.'
@@ -110,7 +97,6 @@ export async function apiRequest<T>(
         throw timeoutError
       }
 
-      // Erros de rede
       if (
         error.message.includes('Failed to fetch') ||
         error.message.includes('NetworkError') ||
@@ -132,16 +118,10 @@ export async function apiRequest<T>(
   }
 }
 
-/**
- * GET request
- */
 export function apiGet<T>(endpoint: string): Promise<T> {
   return apiRequest<T>(endpoint, { method: 'GET' })
 }
 
-/**
- * POST request
- */
 export function apiPost<T>(endpoint: string, body?: unknown): Promise<T> {
   let headers: Record<string, string> | undefined
   let operation: string | undefined
@@ -161,9 +141,6 @@ export function apiPost<T>(endpoint: string, body?: unknown): Promise<T> {
   })
 }
 
-/**
- * PUT request
- */
 export function apiPut<T>(endpoint: string, body?: unknown): Promise<T> {
   return apiRequest<T>(endpoint, {
     method: 'PUT',
@@ -171,9 +148,6 @@ export function apiPut<T>(endpoint: string, body?: unknown): Promise<T> {
   })
 }
 
-/**
- * DELETE request
- */
 export function apiDelete<T>(endpoint: string, body?: unknown): Promise<T> {
   return apiRequest<T>(endpoint, {
     method: 'DELETE',
@@ -181,9 +155,6 @@ export function apiDelete<T>(endpoint: string, body?: unknown): Promise<T> {
   })
 }
 
-/**
- * Upload de arquivo
- */
 export async function apiUpload<T>(
   endpoint: string,
   file: File,

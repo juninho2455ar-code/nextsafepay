@@ -1,10 +1,7 @@
-/**
- * Serviços para API Admin
- */
+
 
 import { apiGet, apiPost, apiPut, apiDelete, apiRequest } from './api';
 
-// Tipos
 export interface AdminUser {
   id: string;
   name: string;
@@ -153,7 +150,7 @@ export interface Plan {
   maxTransactions: number | null;
   downgradeTo: string | null;
   order: number;
-  // campos avançados (plano BLACK / taxa dinâmica)
+
   transactionFeePercent?: number | null;
   transactionFeeFixed?: number | null;
   splitFee?: number | null;
@@ -219,9 +216,6 @@ export interface PlanUpdateResponse {
   };
 }
 
-/**
- * Listar usuários (Admin)
- */
 export async function getAdminUsers(params?: {
   status?: string;
   blocked?: boolean;
@@ -240,30 +234,18 @@ export async function getAdminUsers(params?: {
   return apiGet<AdminUsersResponse>(`/v1/admin/users${query ? `?${query}` : ''}`);
 }
 
-/**
- * Buscar detalhes de um usuário (Admin)
- */
 export async function getAdminUser(userId: string): Promise<{ success: boolean; data: { user: AdminUserDetails; statistics: any } }> {
   return apiGet(`/v1/admin/users/${userId}`);
 }
 
-/**
- * Bloquear/Desbloquear usuário (Admin)
- */
 export async function blockUser(userId: string, blocked: boolean): Promise<{ success: boolean; message: string }> {
   return apiPost('/v1/user/block', { userId, blocked });
 }
 
-/**
- * Obter estatísticas do sistema (Admin)
- */
 export async function getAdminStats(): Promise<AdminStatsResponse> {
   return apiGet<AdminStatsResponse>('/v1/admin/stats');
 }
 
-/**
- * Obter logs de auditoria (Admin)
- */
 export async function getAuditLogs(params?: {
   action?: string;
   entity?: string;
@@ -297,23 +279,14 @@ export async function getAuditLogs(params?: {
   return apiGet(`/v1/admin/audit${query ? `?${query}` : ''}`);
 }
 
-/**
- * Atualizar plano do usuário (Admin)
- */
 export async function updateUserPlan(data: PlanUpdateUserRequest): Promise<PlanUpdateResponse> {
   return apiPut<PlanUpdateResponse>('/v1/user/plan', data);
 }
 
-/**
- * Definir plano do usuário com dias específicos (Admin)
- */
 export async function updateUserPlanAdmin(userId: string, plan: string, days: number): Promise<{ success: boolean; data: any }> {
   return apiPut(`/v1/admin/users/${userId}/plan`, { plan, days });
 }
 
-/**
- * Listar transações do usuário (Admin)
- */
 export async function getAdminUserTransactions(userId: string, params?: {
   limit?: number;
   offset?: number;
@@ -339,16 +312,10 @@ export async function getAdminUserTransactions(userId: string, params?: {
   return apiGet(`/v1/admin/users/${userId}/transactions${query ? `?${query}` : ''}`);
 }
 
-/**
- * Listar planos disponíveis (usuário)
- */
 export async function getPlans(): Promise<{ success: boolean; data: { plans: Plan[] } }> {
   return apiGet('/v1/user/plan/list');
 }
 
-/**
- * Obter informações do plano de um usuário
- */
 export async function getUserPlan(userId: string): Promise<{
   success: boolean;
   data: {
@@ -370,9 +337,6 @@ export async function getUserPlan(userId: string): Promise<{
   return apiGet(`/v1/user/plan?userId=${userId}`);
 }
 
-/**
- * Listar todos os planos (Admin) — suporta includeInactive
- */
 export async function getAdminPlans(
   params?: { includeInactive?: boolean }
 ): Promise<{ success: boolean; data: { plans: Plan[] } }> {
@@ -380,44 +344,26 @@ export async function getAdminPlans(
   return apiGet(`/v1/admin/plans${q}`);
 }
 
-/**
- * Buscar um plano específico (Admin)
- */
 export async function getAdminPlan(planId: string): Promise<{ success: boolean; data: { plan: Plan } }> {
   return apiGet(`/v1/admin/plans/${planId}`);
 }
 
-/**
- * Criar um novo plano (Admin)
- */
 export async function createPlan(data: PlanCreateRequest): Promise<{ success: boolean; message: string; data: { plan: Plan } }> {
   return apiPost('/v1/admin/plans', data);
 }
 
-/**
- * Atualizar um plano (Admin)
- */
 export async function updatePlan(planId: string, data: PlanUpdateRequest): Promise<{ success: boolean; message: string; data: { plan: Plan } }> {
   return apiPut(`/v1/admin/plans/${planId}`, data);
 }
 
-/**
- * Desativar um plano — soft delete (Admin)
- */
 export async function deletePlan(planId: string): Promise<{ success: boolean; message: string }> {
   return apiDelete(`/v1/admin/plans/${planId}`);
 }
 
-/**
- * Definir ou remover admin de um usuário (Admin)
- */
 export async function setUserAdmin(userId: string, admin: boolean): Promise<{ success: boolean; message: string; data: { id: string; name: string; email: string; admin: boolean } }> {
   return apiPut(`/v1/admin/users/${userId}/set-admin`, { admin });
 }
 
-/**
- * Reativar um plano desativado (Admin)
- */
 export async function restorePlan(
   planId: string
 ): Promise<{ success: boolean; message: string; data: { plan: Plan } }> {

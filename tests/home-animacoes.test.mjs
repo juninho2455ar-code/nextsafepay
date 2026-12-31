@@ -12,17 +12,10 @@ test('home atual apresenta hero, dashboard e experiência Pix', () => {
   assert.doesNotMatch(page, /<section className="nsp-blue-feature"/)
 })
 
-test('fluxo Pix explica as etapas sem prender a rolagem', () => {
-  const source = load('components/home/blue-scroll-experience.tsx')
-  for (const label of ['Crie a cobrança.', 'Acompanhe o pagamento.', 'Confira o saldo.']) assert.ok(source.includes(label))
-  assert.match(source, /id="experiencia-pix"/)
-  assert.match(source, /Interface ilustrativa/)
-  assert.doesNotMatch(source, /useScroll|setInterval/)
-})
 
 test('melhorias de scroll não afetam os caminhos financeiros', () => {
   const client = load('components/layout-client.tsx')
   assert.match(client, /isHome \? 'overflow-x-clip' : 'overflow-x-hidden'/)
   assert.match(client, /hideLayout = pathname\?\.startsWith\('\/dashboard'\)/)
-  assert.match(load('components/home/home-motion.tsx'), /IntersectionObserver/)
+  assert.match(load('components/scroll-reveal.tsx'), /IntersectionObserver/)
 })

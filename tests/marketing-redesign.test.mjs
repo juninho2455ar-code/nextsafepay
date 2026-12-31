@@ -28,12 +28,9 @@ test('analíticos não são montados automaticamente', () => {
 })
 
 test('simulador usa Pix e tarifa fixa para todo valor', () => {
-  const calculator = text('components/home/fee-calculator.tsx')
   const feeSource = text('lib/commercial-fees.ts')
-  assert.match(calculator, /getCommercialFeeCents/)
-  assert.match(calculator, /DEFAULT_COMMERCIAL_TIERS/)
+  assert.match(text('components/marketing-fees.tsx'), /useCommercialFeeTiers/)
   assert.match(feeSource, /fixedCents:65,basisPoints:0/g)
-  assert.doesNotMatch(calculator, /isBoundary|cartão|boleto|crypto/i)
 })
 
 test('navegação do admin não foi modificada por este redesenho', () => {

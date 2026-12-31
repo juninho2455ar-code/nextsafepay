@@ -13,7 +13,6 @@ export interface Changelog {
     changes: string[]
 }
 
-/** Changelogs são gerenciados no painel admin e lidos da API pública. */
 export async function fetchChangelogs(): Promise<Changelog[]> {
     const res = await apiGet<{ success: boolean; data: Changelog[] }>('/v1/public-config/changelogs')
     return res?.data || []

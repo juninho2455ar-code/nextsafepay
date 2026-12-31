@@ -1,6 +1,4 @@
-/**
- * Serviços para gerenciamento de plano do usuário
- */
+
 
 import { apiGet, apiPut } from './api';
 
@@ -50,23 +48,14 @@ export interface AvailablePlan {
   order: number;
 }
 
-/**
- * Obter informações do plano atual do usuário
- */
 export async function getMyPlan(): Promise<{ success: boolean; data: UserPlanInfo }> {
   return apiGet('/v1/user/my-plan');
 }
 
-/**
- * Listar planos disponíveis
- */
 export async function getAvailablePlans(): Promise<{ success: boolean; data: { plans: AvailablePlan[] } }> {
   return apiGet('/v1/user/my-plan/available');
 }
 
-/**
- * Fazer upgrade do plano
- */
 export async function upgradePlan(plan: string): Promise<{
   success: boolean;
   message: string;
@@ -81,9 +70,6 @@ export async function upgradePlan(plan: string): Promise<{
   return apiPut('/v1/user/my-plan/upgrade', { plan });
 }
 
-/**
- * Atualizar configurações do plano (autoRenew, autoUpgrade)
- */
 export async function updatePlanSettings(data: {
   autoRenew?: boolean;
   autoUpgrade?: boolean;

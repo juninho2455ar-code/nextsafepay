@@ -1,4 +1,4 @@
-/** Tarifas comerciais de Pix informadas pelo responsável. O servidor calcula e debita as operações reais. */
+
 export const PUBLIC_FEE_TIERS = [{
   id: 'pix-flat',
   title: 'Tarifa única Pix',

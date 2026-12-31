@@ -1,7 +1,5 @@
-/**
- * Configurações públicas lidas do backend (valores definidos no painel admin):
- * limites de operação, planos ativos e changelogs.
- */
+
+
 import { apiGet } from './api'
 
 export interface OperationLimits {
@@ -15,7 +13,6 @@ export interface OperationLimits {
   maxCryptoWithdraw: number
 }
 
-// Mesmos defaults do backend; usados só se a API não responder
 export const DEFAULT_LIMITS: OperationLimits = {
   minWithdraw: 200,
   maxWithdraw: 0,
@@ -54,6 +51,5 @@ export async function getPublicPlans(): Promise<PublicPlan[]> {
   return res?.data?.plans || []
 }
 
-/** centavos → "R$ 2,00" */
 export const formatBRL = (cents: number) =>
   (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

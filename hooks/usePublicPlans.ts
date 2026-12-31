@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { getPublicPlans, type PublicPlan } from '@/lib/publicConfig'
 
-// Cache de módulo: navbar, footer e home compartilham uma única requisição
 let cached: PublicPlan[] | null = null
 let inflight: Promise<PublicPlan[]> | null = null
 
@@ -18,10 +17,6 @@ function load(): Promise<PublicPlan[]> {
   return inflight
 }
 
-/**
- * hasPlans começa em false: o link "Preços" só aparece depois de confirmar
- * que existe pelo menos um plano ativo.
- */
 export function usePublicPlans() {
   const [plans, setPlans] = useState<PublicPlan[] | null>(cached)
   useEffect(() => {

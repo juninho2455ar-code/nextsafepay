@@ -1,6 +1,4 @@
-/**
- * Funções de API para Wallet (saldo, transações, saques, pagamentos)
- */
+
 
 import { apiGet, apiPost, apiPut, apiDelete } from './api';
 import type { CommercialTiers } from './commercial-fees';
@@ -186,13 +184,13 @@ export interface CreatePaymentResponse {
 }
 
 export interface CreateWithdrawData {
-  provider?: 'misticpay' | 'nakenpay'; // Origem comprovada do saldo, não fallback
+  provider?: 'misticpay' | 'nakenpay';
   withdrawalPin?: string;
   amount: number | string;
   pixKey?: string;
   pixKeyType?: 'CPF' | 'CNPJ' | 'EMAIL' | 'PHONE' | 'RANDOM';
   description?: string;
-  coverFee?: boolean; // Se true, o valor digitado é o valor enviado, e a taxa é adicionada ao total
+  coverFee?: boolean;
   verificationCode?: string; // Código de verificação quando segurança está ativada
 }
 
@@ -212,16 +210,10 @@ export interface CreateWithdrawResponse {
   };
 }
 
-/**
- * Obter saldo e estatísticas do usuário
- */
 export async function getBalance(): Promise<{ success: boolean; data: BalanceData }> {
   return apiGet('/v1/user/balance');
 }
 
-/**
- * Listar pagamentos do usuário
- */
 export async function listPayments(params?: {
   status?: string;
   limit?: number;
@@ -236,9 +228,6 @@ export async function listPayments(params?: {
   return apiGet(`/v1/payment/list${query ? `?${query}` : ''}`);
 }
 
-/**
- * Listar saques do usuário
- */
 export async function listWithdraws(params?: {
   status?: string;
   limit?: number;
@@ -278,9 +267,6 @@ export interface TransactionListResponse {
   };
 }
 
-/**
- * Listar todas as transações (pagamentos e saques)
- */
 export async function listTransactions(params?: {
   page?: number;
   limit?: number;
@@ -301,31 +287,22 @@ export async function listTransactions(params?: {
   return apiGet(`/v1/user/transactions${query ? `?${query}` : ''}`);
 }
 
-/**
- * Criar pagamento (depositar)
- */
 export async function createPayment(data: CreatePaymentData): Promise<CreatePaymentResponse> {
   return apiPost('/v1/payment/create', data);
 }
 
-/**
- * Criar saque (transferir)
- */
 export async function createWithdraw(data: CreateWithdrawData): Promise<CreateWithdrawResponse> {
   return apiPost('/v1/withdraw/create', data);
 }
 
-/**
- * Links de pagamento (cobrança reutilizável por slug público)
- */
 export interface PaymentLink {
   id: string;
   slug: string;
   name: string;
-  value: number; // em centavos
+  value: number;
   status: 'ACTIVE' | 'PAUSED' | 'EXPIRED';
   methods: Array<'PIX' | 'CARD' | 'BOLETO'>;
-  revenue: number; // em centavos, soma de pagamentos aprovados
+  revenue: number;
   paymentsCount: number;
   description?: string;
   createdAt: string;
@@ -353,9 +330,6 @@ export interface CreatePaymentLinkResponse {
   data: PaymentLink;
 }
 
-/**
- * Listar links de pagamento do usuário
- */
 export async function listPaymentLinks(params?: { status?: string; search?: string }): Promise<PaymentLinkListResponse> {
   const queryParams = new URLSearchParams();
   if (params?.status && params.status !== 'all') queryParams.append('status', params.status);
@@ -364,16 +338,10 @@ export async function listPaymentLinks(params?: { status?: string; search?: stri
   return apiGet(`/v1/payment-links${query ? `?${query}` : ''}`);
 }
 
-/**
- * Criar um novo link de pagamento
- */
 export async function createPaymentLink(data: CreatePaymentLinkData): Promise<CreatePaymentLinkResponse> {
   return apiPost('/v1/payment-links/create', data);
 }
 
-/**
- * Pausar, reativar ou excluir um link de pagamento
- */
 export async function updatePaymentLinkStatus(id: string, status: 'ACTIVE' | 'PAUSED'): Promise<{ success: boolean }> {
   return apiPut(`/v1/payment-links/${id}`, { status });
 }
@@ -382,30 +350,18 @@ export async function deletePaymentLink(id: string): Promise<{ success: boolean 
   return apiDelete(`/v1/payment-links/${id}`);
 }
 
-/**
- * Buscar link de pagamento público pelo slug (usado na página de checkout)
- */
 export async function getPaymentLinkBySlug(slug: string): Promise<{ success: boolean; data?: PaymentLink & { merchantName: string }; error?: string }> {
   return apiGet(`/v1/payment-links/public/${slug}`);
 }
 
-/**
- * Gerar a cobrança PIX (QR code + copia e cola) para um link público, sem exigir login
- */
 export async function createPaymentLinkCharge(slug: string, payer?: { name?: string; document?: string; email?: string }): Promise<CreatePaymentResponse> {
   return apiPost(`/v1/payment-links/public/${slug}/charge`, payer);
 }
 
-/**
- * Consultar status de uma cobrança pública gerada a partir de um link (para polling no checkout)
- */
 export async function getPaymentLinkChargeStatus(slug: string, paymentId: string): Promise<{ success: boolean; data: { status: string } }> {
   return apiGet(`/v1/payment-links/public/${slug}/status/${paymentId}`);
 }
 
-/**
- * Dados para transferência interna
- */
 export interface InternalTransferData {
   email: string;
   amount: number | string;
@@ -413,9 +369,6 @@ export interface InternalTransferData {
   description?: string;
 }
 
-/**
- * Resposta da transferência interna
- */
 export interface InternalTransferResponse {
   success: boolean;
   message: string;
@@ -433,35 +386,21 @@ export interface InternalTransferResponse {
   };
 }
 
-/**
- * Criar transferência interna (sem taxa, sem limite)
- */
 export async function createInternalTransfer(data: InternalTransferData): Promise<InternalTransferResponse> {
   return apiPost('/v1/transfer/internal', data);
 }
 
-/**
- * Buscar detalhes de um pagamento específico
- */
 export async function getPaymentById(id: string): Promise<{ success: boolean; data: Payment & { netValue?: number; qrCode?: string } }> {
   return apiGet(`/v1/payment/get/${id}`);
 }
 
-/**
- * Buscar detalhes de um saque específico
- */
 export async function getWithdrawById(id: string): Promise<{ success: boolean; data: Withdraw & { correlationID?: string; pixKeyType?: string; transactionId?: string; completedAt?: string; failedAt?: string; failureReason?: string } }> {
   return apiGet(`/v1/withdraw/get/${id}`);
 }
 
-/**
- * Obter dados do usuário (incluindo aiEnabled)
- */
 export async function getUserData(): Promise<{ success: boolean; data: UserData }> {
   return apiGet('/v1/user/get');
 }
-
-// ========== AFILIADOS ==========
 
 export interface AffiliateData {
   id: string;
@@ -470,7 +409,7 @@ export interface AffiliateData {
   totalReferrals: number;
   totalEarnings: number;
   totalEarningsInReais: string;
-  // Taxa de comissão
+
   commissionRate: number;
   commissionRateInReais: string;
   stats: {
@@ -521,41 +460,25 @@ export interface AffiliateStatsData {
   generatedAt: string;
 }
 
-/**
- * Registrar como afiliado
- */
 export async function registerAsAffiliate(code?: string): Promise<{ success: boolean; message: string; data: AffiliateData }> {
   return apiPost('/v1/affiliate/register', code ? { code } : {});
 }
 
-/**
- * Obter dados do afiliado
- */
 export async function getAffiliateData(): Promise<{ success: boolean; isAffiliate: boolean; data?: AffiliateData; error?: string }> {
   return apiGet('/v1/affiliate/me');
 }
 
-/**
- * Atualizar código do afiliado
- */
 export async function updateAffiliateCode(code: string): Promise<{ success: boolean; message: string; data: { code: string; link: string } }> {
   return apiPut('/v1/affiliate/code', { code });
 }
 
-/**
- * Obter estatísticas detalhadas do afiliado
- */
 export async function getAffiliateStats(): Promise<{ success: boolean; data: AffiliateStatsData }> {
   return apiGet('/v1/affiliate/stats');
 }
 
 export async function trackAffiliateClick(_code: string): Promise<void> {
-  // Rastreamento silencioso — sem endpoint disponível na API atual
 }
 
-/**
- * Validar código de afiliado (pública)
- */
 export async function validateAffiliateCode(code: string): Promise<{ valid: boolean; data?: { code: string; name: string }; error?: string }> {
   try {
     const response = await apiGet<{ valid: boolean; data?: { code: string; name: string } }>(`/v1/affiliate/validate/${code}`);

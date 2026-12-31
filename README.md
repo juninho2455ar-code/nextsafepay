@@ -98,7 +98,6 @@ components/   componentes de interface e domínio
 hooks/        hooks React
 lib/          clientes da API, autenticação, carteira e utilidades
 public/       imagens, manifesto e service worker
-scripts/      verificações visuais e utilitários de desenvolvimento
 tests/        testes automatizados
 ```
 
