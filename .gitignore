@@ -1,6 +1,32 @@
+# Dependências e build
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Ambiente e segredos — nunca commite valores reais
 .env
 .env.*
 !.env.example
-!.env.mcp.example
-node_modules/
-.next/
+
+# Plataformas e ferramentas locais
+.vercel/
+.turbo/
+.cache/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Artefatos locais de prévia
+PREVIA_*.html

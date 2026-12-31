@@ -1,0 +1,24 @@
+name: Sugerir melhoria
+description: Proponha uma funcionalidade ou melhoria
+title: "[Melhoria] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Qual dificuldade você quer resolver?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Como você imagina a solução?
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto e alternativas
+      description: Quem se beneficia, quais riscos existem e o que já foi considerado?

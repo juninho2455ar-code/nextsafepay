@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 // Apenas URLs públicas e existentes. Não incluir rotas privadas,
 // dinâmicas sem lista canônica, ou redirecionamentos como /pricing.
-const siteUrl = 'https://nextsafepay.online'
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
 const publicPages = [
   { path: '/', priority: 1 },
   { path: '/about', priority: .8 },
