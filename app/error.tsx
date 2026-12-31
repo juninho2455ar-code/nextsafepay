@@ -10,19 +10,19 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    // Em desenvolvimento, ignorar erros de chunk do Turbopack
+
     if (process.env.NODE_ENV === 'development') {
       const errorMessage = error?.message || ''
-      const isChunkError = 
+      const isChunkError =
         errorMessage.includes('Failed to load chunk') ||
         errorMessage.includes('ChunkLoadError') ||
         errorMessage.includes('_next/static/chunks') ||
         errorMessage.includes('react-server-dom-turbopack') ||
         errorMessage.includes('app_error_tsx')
-      
+
       if (isChunkError) {
         console.warn('Erro de chunk do Turbopack em desenvolvimento (ignorado):', errorMessage)
-        // Tentar resetar automaticamente após um pequeno delay
+
         setTimeout(() => {
           try {
             if (reset && typeof reset === 'function') {
@@ -31,7 +31,7 @@ export default function Error({
               window.location.reload()
             }
           } catch (e) {
-            // Se reset falhar, recarregar a página
+
             if (typeof window !== 'undefined') {
               window.location.reload()
             }
@@ -40,23 +40,23 @@ export default function Error({
         return
       }
     }
-    
-    // Log do erro para debugging
+
+
     console.error('Erro capturado pelo error.tsx:', error)
   }, [error, reset])
 
-  // Em desenvolvimento, se for erro de chunk, não mostrar a tela de erro
+
   if (process.env.NODE_ENV === 'development') {
     const errorMessage = error?.message || ''
-    const isChunkError = 
+    const isChunkError =
       errorMessage.includes('Failed to load chunk') ||
       errorMessage.includes('ChunkLoadError') ||
       errorMessage.includes('_next/static/chunks') ||
       errorMessage.includes('react-server-dom-turbopack') ||
       errorMessage.includes('app_error_tsx')
-    
+
     if (isChunkError) {
-      // Retornar null e deixar o reset tentar recuperar
+
       return null
     }
   }
