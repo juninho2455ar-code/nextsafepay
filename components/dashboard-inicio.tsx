@@ -57,13 +57,11 @@ export function DashboardInicio() {
   const [lastPaymentIds, setLastPaymentIds] = useState<Set<string>>(new Set())
   const [lastWithdrawIds, setLastWithdrawIds] = useState<Set<string>>(new Set())
   const [copiedPixKey, setCopiedPixKey] = useState<string | null>(null)
-  const [aiEnabled, setAiEnabled] = useState<boolean>(true) // Default true
+  const [aiEnabled, setAiEnabled] = useState<boolean>(true)
   const { notifyPaymentReceived, notifyWithdrawCompleted } = useNotifications()
 
-  // Refs for auto-scrolling or other needs could go here
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  // Load AI messages from localStorage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const savedMessages = localStorage.getItem('nextsafe_ai_messages')
@@ -77,20 +75,17 @@ export function DashboardInicio() {
     }
   }, [])
 
-  // Save AI messages to localStorage whenever they change
   useEffect(() => {
     if (typeof window !== 'undefined' && aiMessages.length > 0) {
       localStorage.setItem('nextsafe_ai_messages', JSON.stringify(aiMessages))
     }
   }, [aiMessages])
 
-  // Process transactions from WalletContext
   useEffect(() => {
     if (!walletLoading && (payments.length > 0 || withdraws.length > 0 || internalTransfers.length > 0)) {
-      // Combinar pagamentos e saques em uma lista de transações
+
       const allTransactions: TransactionDisplay[] = []
 
-      // Adicionar pagamentos completados como recebidos
       payments
         .filter(p => p.status === 'COMPLETED' || p.status === 'PAID' || p.status === 'PENDING' || p.status === 'CANCELLED' || p.status === 'FAILED')
         .forEach(p => {
@@ -105,7 +100,6 @@ export function DashboardInicio() {
           })
         })
 
-      // Adicionar saques como enviados (incluir todos os status exceto FAILED e EXPIRED)
       withdraws
         .filter(w => w.status !== 'FAILED' && w.status !== 'EXPIRED')
         .forEach(w => {
@@ -120,8 +114,6 @@ export function DashboardInicio() {
           })
         })
 
-
-      // Adicionar transferências internas
       internalTransfers.forEach(t => {
         allTransactions.push({
           id: t.id,
@@ -134,27 +126,23 @@ export function DashboardInicio() {
         })
       })
 
-      // Verificar novos pagamentos para notificações
       payments
         .filter(p => (p.status === 'COMPLETED' || p.status === 'PAID') && !lastPaymentIds.has(p.id))
         .forEach(p => {
           notifyPaymentReceived(p.netValue || p.value, p.description)
         })
 
-      // Verificar novos saques para notificações
       withdraws
         .filter(w => w.status === 'COMPLETED' && !lastWithdrawIds.has(w.id))
         .forEach(w => {
           notifyWithdrawCompleted(w.value, w.description)
         })
 
-      // Atualizar IDs conhecidos
       const newPaymentIds = new Set(payments.map(p => p.id))
       const newWithdrawIds = new Set(withdraws.map(w => w.id))
       setLastPaymentIds(newPaymentIds)
       setLastWithdrawIds(newWithdrawIds)
 
-      // Ordenar por data (mais recente primeiro) e pegar as últimas 5
       allTransactions.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       const sortedTransactions = allTransactions.slice(0, 5).map(t => ({
         ...t,
@@ -178,7 +166,7 @@ export function DashboardInicio() {
     setAiLoading(true)
 
     try {
-      // Construir contexto do sistema completo usando dados do Context
+
       const userBalance = walletBalance ? walletBalance.balance.total : undefined
       const userPlan = walletBalance?.plan?.name || 'FREE'
 
@@ -188,8 +176,6 @@ export function DashboardInicio() {
         plan: userPlan,
       })
 
-      // Enviar mensagem para IA
-      // Incluir histórico recente para contexto (opcional, mas bom para conversas contínuas)
       const recentMessages = aiMessages.slice(-6).map(m => ({ role: m.role, content: m.content }))
 
       const response = await sendAIMessage([
@@ -198,18 +184,14 @@ export function DashboardInicio() {
         { role: 'user', content: userMessage },
       ])
 
-      // Adicionar mensagem do usuário ao chat
       setAiMessages(prev => [...prev, { role: 'user', content: userMessage }])
 
-      // Processar ação automaticamente
       const action = response.action || parseAIAction(response.content)
 
-      // Limpar conteúdo removendo JSON para exibição
       const cleanedContent = cleanContentForDisplay(response.content)
 
-      // Se a ação for 'explain', apenas mostrar a resposta da IA sem processar ação
       if (action && action.type === 'explain') {
-        // Se houver conteúdo limpo (sem JSON), mostrar. Caso contrário, mostrar mensagem padrão
+
         const displayContent = cleanedContent || 'Como posso ajudá-lo hoje?'
         setAiMessages(prev => [...prev, { role: 'assistant', content: displayContent }])
         setAiPlaceholderResponse(displayContent)
@@ -217,14 +199,13 @@ export function DashboardInicio() {
         return
       }
 
-      // Ações informacionais
       if (action && action.type === 'show_balance') {
-        // Usar dados do cache se possível, ou forçar refresh
+
         await refreshWallet()
 
         if (walletBalance) {
           const current = walletBalance.balance.total / 100
-          const msg = `💰 Seu saldo atual é de R$ ${current.toFixed(2).replace('.', ',')}`
+          const msg = `Seu saldo atual é de R$ ${current.toFixed(2).replace('.', ',')}`
           setAiMessages(prev => [...prev, { role: 'assistant', content: msg }])
           setAiPlaceholderResponse(msg)
         } else {
@@ -238,20 +219,18 @@ export function DashboardInicio() {
         const recentPayments = payments.slice(0, 3).map(p => `+ R$ ${((p.netValue || p.value) / 100).toFixed(2)} ${p.description ? `- ${p.description}` : ''}`)
         const recentWithdraws = withdraws.slice(0, 3).map(w => `- R$ ${(w.value / 100).toFixed(2)} ${w.description ? `- ${w.description}` : ''}`)
         const lines = [...recentPayments, ...recentWithdraws]
-        const msg = lines.length ? `🧾 Últimas transações:\n${lines.join('\n')}` : 'Você ainda não possui transações.'
+        const msg = lines.length ? `Últimas transações:\n${lines.join('\n')}` : 'Você ainda não possui transações.'
         setAiMessages(prev => [...prev, { role: 'assistant', content: msg }])
-        setAiPlaceholderResponse(lines.length ? '🧾 Últimas transações exibidas no console.' : 'Você ainda não possui transações.')
+        setAiPlaceholderResponse(lines.length ? 'Últimas transações exibidas no console.' : 'Você ainda não possui transações.')
 
       } else if (action && (action.type === 'create_payment' || action.type === 'create_transfer')) {
-        // Verificar se há dados suficientes antes de pedir confirmação
-        // Validar valor para pagamento: deve existir, não ser vazio, e ser um número válido
+
         const paymentValue = action.type === 'create_payment' ? action.data?.value : null
         const isValidPaymentValue = paymentValue &&
           paymentValue !== '' &&
           paymentValue !== null &&
           !isNaN(parseFloat(paymentValue.toString().replace(/\./g, '').replace(',', '.')))
 
-        // Validar transferência: deve ter valor E chave PIX
         const transferAmount = action.type === 'create_transfer' ? action.data?.amount : null
         const transferPixKey = action.type === 'create_transfer' ? action.data?.pixKey : null
         const isValidTransferAmount = transferAmount &&
@@ -266,15 +245,14 @@ export function DashboardInicio() {
         const hasTransferData = action.type === 'create_transfer' && isValidTransferAmount && isValidTransferPixKey
 
         if (!hasPaymentData && !hasTransferData) {
-          // Se não houver dados suficientes, mostrar conteúdo limpo ou mensagem padrão
+
           const displayContent = cleanedContent || 'Preciso de mais informações para realizar essa ação. Por favor, informe o valor e a chave PIX.'
           setAiMessages(prev => [...prev, { role: 'assistant', content: displayContent }])
           setAiPlaceholderResponse(displayContent)
         } else {
-          // Requer confirmação do usuário apenas se houver dados válidos
+
           setPendingAction(action as { type: 'create_payment' | 'create_transfer'; data?: any })
 
-          // Formatar valores para exibição
           const formatValue = (val: string | number) => {
             const num = parseFloat(val.toString().replace(/\./g, '').replace(',', '.'))
             return num.toFixed(2).replace('.', ',')
@@ -291,7 +269,7 @@ export function DashboardInicio() {
             : `Confirmar transferência de R$ ${formatValue(transferAmount!)} para ${transferPixKey}?`)
         }
       } else {
-        // Adicionar resposta da IA ao chat (sem JSON)
+
         const displayContent = cleanedContent || 'Como posso ajudá-lo hoje?'
         setAiMessages(prev => [...prev, { role: 'assistant', content: displayContent }])
         setAiPlaceholderResponse(displayContent)
@@ -352,16 +330,15 @@ export function DashboardInicio() {
         })
 
         const copyPaste = paymentResponse.data?.copyPaste
-        const successMessage = `✅ Pagamento gerado com sucesso!\n\nValor: R$ ${numericValue.toFixed(2)}\n${description ? `Descrição: ${description}\n` : ''}${copyPaste ? `\n📋 Código PIX copiado! Use o botão abaixo para colar na área de transferência.` : 'Você pode visualizar o QR Code na página de Extrato.'}`
+        const successMessage = `Pagamento gerado com sucesso!\n\nValor: R$ ${numericValue.toFixed(2)}\n${description ? `Descrição: ${description}\n` : ''}${copyPaste ? `\nCódigo PIX copiado! Use o botão abaixo para colar na área de transferência.` : 'Você pode visualizar o QR Code na página de Extrato.'}`
 
         setAiMessages(prev => [...prev, {
           role: 'assistant',
           content: successMessage,
           copyPaste: copyPaste || undefined // Adicionar código PIX à mensagem
         }])
-        setAiPlaceholderResponse('✅ Pagamento gerado com sucesso!')
+        setAiPlaceholderResponse('Pagamento gerado com sucesso!')
 
-        // Recarregar dados
         await refreshWallet()
       } else if (action.type === 'create_transfer') {
         const { amount, pixKey, pixKeyType, description } = action.data || {}
@@ -422,11 +399,10 @@ export function DashboardInicio() {
         if (transferResponse.success !== true || (status && (!status || ['PENDING', 'PROCESSING', 'WAITING', 'CREATED', 'QUEUED', 'ACTIVE'].includes(status)))) {
           throw new Error(transferResponse.message || 'Não foi possível confirmar a transferência.')
         }
-        const successMessage = `✅ Transferência concluída. ID: ${transferResponse.data?.id || 'não informado'}.`
+        const successMessage = `Transferência concluída. ID: ${transferResponse.data?.id || 'não informado'}.`
         setAiMessages(prev => [...prev, { role: 'assistant', content: successMessage }])
         setAiPlaceholderResponse(successMessage)
 
-        // Recarregar dados
         await refreshWallet().catch(() => {})
       }
     } catch (error) {
@@ -454,10 +430,9 @@ export function DashboardInicio() {
   }
 
   const handleCopyPixToTransfer = (copyPaste: string) => {
-    // Verificar se está no cliente
+
     if (typeof window === 'undefined') return
 
-    // Salvar código PIX no localStorage para a página de transferência
     try {
       localStorage.setItem('nextsafe_pix_key_to_transfer', copyPaste)
       localStorage.setItem('nextsafe_pix_key_type_to_transfer', 'RANDOM') // Código PIX é sempre chave aleatória
@@ -465,16 +440,14 @@ export function DashboardInicio() {
       console.error('Erro ao salvar no localStorage:', error)
     }
 
-    // Copiar para área de transferência
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(copyPaste).then(() => {
         setCopiedPixKey(copyPaste)
         setTimeout(() => setCopiedPixKey(null), 2000)
 
-        // Mostrar mensagem de sucesso
         setAiMessages(prev => [...prev, {
           role: 'assistant',
-          content: '✅ Código PIX copiado! Vá para a página de Transferências para usar.'
+          content: 'Código PIX copiado! Vá para a página de Transferências para usar.'
         }])
       }).catch((error) => {
         console.error('Erro ao copiar:', error)
@@ -484,15 +457,14 @@ export function DashboardInicio() {
         }])
       })
     } else {
-      // Fallback para navegadores sem clipboard API
+
       setAiMessages(prev => [...prev, {
         role: 'assistant',
-        content: '✅ Código PIX salvo! Vá para a página de Transferências para usar.'
+        content: 'Código PIX salvo! Vá para a página de Transferências para usar.'
       }])
     }
   }
 
-  // Garantir que sempre renderize algo, mesmo durante loading ou erro
   if (authLoading && !user) {
     return (
       <div className="space-y-6">
@@ -538,7 +510,7 @@ export function DashboardInicio() {
 
   return (
     <div className="home-content">
-      {/* AI Assistant - Moved outside container */}
+
       {aiEnabled && (
         <div className="dash-panel home-assistant relative">
           <TooltipProvider>
@@ -637,7 +609,6 @@ export function DashboardInicio() {
 
       <DashboardPerformance />
 
-      {/* Últimas Transações */}
       <section className="dash-panel home-recent">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold">Atividade recente</h2>

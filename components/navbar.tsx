@@ -25,7 +25,7 @@ export function Navbar() {
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [isMenuOpen])
   const { hasPlans } = usePublicPlans()
-  // "Preços" só aparece quando existe pelo menos um plano ativo
+
   const navItems = allNavItems.filter((item) => item.href !== '/pricing' || hasPlans)
 
   const isExternalLink = (href: string) => href.startsWith('http://') || href.startsWith('https://')
@@ -36,7 +36,7 @@ export function Navbar() {
     <header className={`py-4 sticky top-0 z-50 bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/85 border-b border-foreground/10 ${isMarketing ? 'ns-marketing-navbar' : ''} ${isChangelog ? 'ns-changelog-navbar' : ''}`}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between w-full">
-          {/* Logo - Left */}
+
           <div className="flex items-center flex-shrink-0">
             <Link href="/" aria-label="NextSafePay, início" className="flex items-center gap-2.5 ns-public-brand-link">
               <Logo size={38} width={38} height={38} />
@@ -51,7 +51,6 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Center */}
           <nav aria-label="Navegação principal" className="hidden lg:flex items-center justify-center flex-1">
             <ul className="flex justify-center items-center gap-2">
               {navItems.map((item) => {
@@ -81,14 +80,12 @@ export function Navbar() {
             </ul>
           </nav>
 
-          {/* Right Side - User Menu & Mobile Menu */}
           <div className="flex items-center justify-end gap-4 flex-shrink-0">
             <div className="hidden lg:block">
               <UserMenu />
             </div>
             {isMarketing && <Link href="/signup" className="ns-home-header-cta">Criar conta <span aria-hidden="true">↗</span></Link>}
 
-            {/* Mobile Menu Button */}
             <button
               ref={menuButton}
               type="button"
@@ -104,7 +101,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <nav id="public-mobile-nav" aria-label="Navegação móvel" className="lg:hidden border-t border-foreground/10 bg-background/95 backdrop-blur">
           <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">

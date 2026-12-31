@@ -39,7 +39,7 @@ export function CookieConsent() {
     setChoice(value)
     setOpen(false)
     window.dispatchEvent(new Event(EVENT_NAME))
-    // Scripts já carregados não podem ser garantidamente retirados sem atualizar a página.
+
     if (wasAnalytics && value === 'essentials') window.location.reload()
   }
 

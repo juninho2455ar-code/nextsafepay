@@ -37,5 +37,5 @@ export function CheckoutVisual() {
 }
 
 export function CodeVisual() {
-  return <div className="sp-code-art"><div className="sp-code-window"><div className="sp-code-title"><span><i/><i/><i/></span><small>Exemplo de integração</small><em>API</em></div><pre><code><span className="sp-code-comment">// Crie uma cobrança Pix</span>{'\n'}<span className="sp-code-method">POST</span> /v1/payment/create{'\n'}<span className="sp-code-comment">X-API-Key: sua_chave</span>{'\n\n'}{'{'}{'\n'}  <span className="sp-code-key">"value"</span>: <span className="sp-code-value">49.90</span>,{'\n'}  <span className="sp-code-key">"description"</span>: <span className="sp-code-value">"Pedido"</span>{'\n'}{'}'}</code></pre></div></div>
+  return <div className="sp-code-art"><div className="sp-code-window"><div className="sp-code-title"><span><i/><i/><i/></span><small>Exemplo de integração</small><em>API</em></div><pre><code><span className="sp-code-comment">
 }
