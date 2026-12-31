@@ -72,22 +72,19 @@ export default function TransactionsPage() {
   const [selectedTransactionId, setSelectedTransactionId] = useState<string>('')
   const [selectedTransactionType, setSelectedTransactionType] = useState<'payment' | 'withdraw' | 'internal_transfer_sent' | 'internal_transfer_received' | 'commission'>('payment')
 
-  // Data state - fetch ALL transactions directly
   const [allPayments, setAllPayments] = useState<Payment[]>([])
   const [allWithdraws, setAllWithdraws] = useState<Withdraw[]>([])
   const [allInternalTransfers, setAllInternalTransfers] = useState<ApiTransaction[]>([])
   const [loading, setLoading] = useState(true)
   const [totalCounts, setTotalCounts] = useState({ payments: 0, withdraws: 0, transactions: 0 })
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1)
   const [itemsPerPage] = useState(25)
 
-  // Fetch all data with higher limits
   const fetchAllTransactions = useCallback(async () => {
     setLoading(true)
     try {
-      // Fetch with high limits to get all transactions
+
       const [paymentsRes, withdrawsRes, transactionsRes] = await Promise.all([
         listPayments({ limit: 1000 }),
         listWithdraws({ limit: 1000 }),
@@ -116,16 +113,13 @@ export default function TransactionsPage() {
     }
   }, [])
 
-  // Load data on mount
   useEffect(() => {
     fetchAllTransactions()
   }, [fetchAllTransactions])
 
-  // Combinar e filtrar transações
   const filteredTransactions = useMemo(() => {
     const allTransactions: Transaction[] = []
 
-    // Adicionar pagamentos como receitas
     allPayments
       .filter(p => p.status === 'COMPLETED' || p.status === 'PAID' || p.status === 'PENDING' || p.status === 'CANCELLED' || p.status === 'FAILED' || p.status === 'ACTIVE')
       .forEach(p => {
@@ -140,7 +134,6 @@ export default function TransactionsPage() {
         })
       })
 
-    // Adicionar saques como despesas
     allWithdraws
       .forEach(w => {
         allTransactions.push({
@@ -154,24 +147,22 @@ export default function TransactionsPage() {
         })
       })
 
-    // Adicionar transferências internas
     allInternalTransfers.forEach(t => {
       allTransactions.push({
         id: t.id,
         type: (t.transactionType === 'internal_transfer_received') ? 'income' : 'expense',
         transactionType: t.transactionType as 'internal_transfer_sent' | 'internal_transfer_received',
         description: t.description || (t.transactionType === 'internal_transfer_received' ? 'Transferência recebida' : 'Transferência enviada'),
-        amount: t.amount, // amount já vem em centavos do backend/provider
+        amount: t.amount,
         date: t.date,
         status: t.status
       })
     })
 
-    // Filtrar por data
     let filtered = allTransactions.filter(t => {
       try {
         const transactionDate = new Date(t.date)
-        if (isNaN(transactionDate.getTime())) return true // Se data inválida, incluir
+        if (isNaN(transactionDate.getTime())) return true
         return isWithinInterval(transactionDate, {
           start: startOfDay(startDate),
           end: endOfDay(endDate)
@@ -181,7 +172,6 @@ export default function TransactionsPage() {
       }
     })
 
-    // Filtrar por status
     if (statusFilter !== 'all') {
       filtered = filtered.filter(t => {
         const statusUpper = t.status.toUpperCase()
@@ -194,7 +184,6 @@ export default function TransactionsPage() {
       })
     }
 
-    // Filtrar por tipo
     if (typeFilter !== 'all') {
       filtered = filtered.filter(t => t.type === typeFilter)
     }
@@ -204,7 +193,6 @@ export default function TransactionsPage() {
     const term = search.trim().toLowerCase()
     if (term) filtered = filtered.filter(t => `${t.id} ${t.description} ${t.status}`.toLowerCase().includes(term))
 
-    // Ordenar por data (mais recente primeiro)
     filtered.sort((a, b) => {
       try {
         return new Date(b.date).getTime() - new Date(a.date).getTime()
@@ -216,19 +204,16 @@ export default function TransactionsPage() {
     return filtered
   }, [allPayments, allWithdraws, allInternalTransfers, startDate, endDate, statusFilter, typeFilter, category, search])
 
-  // Paginação
   const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage)
   const paginatedTransactions = filteredTransactions.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   )
 
-  // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1)
   }, [startDate, endDate, statusFilter, typeFilter, category, search])
 
-  // Refresh quando a aba volta a ficar visível
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
@@ -300,11 +285,11 @@ export default function TransactionsPage() {
               <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-foreground">Filtrar extrato</h3>
               </div>
-              {/* Primeira linha: Filtros principais */}
+
               <div className="flex flex-col gap-4">
-                {/* Linha 1: Período e Exportação */}
+
                 <div className="transaction-period-row flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                  {/* Filtro de Período */}
+
                   <div className="relative min-w-0">
                     <span className="mb-2 block text-xs font-medium text-muted-foreground">Período</span>
                     <RippleButton
@@ -358,7 +343,6 @@ export default function TransactionsPage() {
                     )}
                   </div>
 
-                  {/* Botões de Exportação */}
                   <div className="transaction-export flex items-center gap-2 flex-shrink-0">
                     <RippleButton
                       onClick={handleExportExcel}
@@ -370,9 +354,8 @@ export default function TransactionsPage() {
                   </div>
                 </div>
 
-                {/* Linha 2: Status e Tipo */}
                 <div className="transaction-selects grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {/* Filtro de Status */}
+
                   <div className="flex-1 min-w-0">
                     <span className="mb-2 block text-xs font-medium text-muted-foreground">Status</span>
                     <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v)}>
@@ -393,7 +376,6 @@ export default function TransactionsPage() {
                     </Select>
                   </div>
 
-                  {/* Filtro de Tipo */}
                   <div className="flex-1 min-w-0">
                     <span className="mb-2 block text-xs font-medium text-muted-foreground">Direção</span>
                     <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v)}>
@@ -450,7 +432,7 @@ export default function TransactionsPage() {
                           </tr>
                         ) : (
                           paginatedTransactions.map((transaction) => {
-                            // Formatar data de forma segura
+
                             let formattedDate = ''
                             let formattedDateShort = ''
                             try {
@@ -520,7 +502,6 @@ export default function TransactionsPage() {
                       })}
                     </div>
 
-                    {/* Paginação */}
                     {filteredTransactions.length > 0 && (
                       <div className="px-6 py-4 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div className="text-sm text-foreground/60 text-center sm:text-left">
