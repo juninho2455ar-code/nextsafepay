@@ -1,0 +1,36 @@
+name: Relatar bug
+description: Algo não funciona como esperado
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não inclua segredos, tokens, dados de clientes ou informações financeiras reais.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que aconteceu?
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      description: Liste os passos usando somente dados de teste.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Node.js, pnpm, navegador e sistema operacional.
+    validations:
+      required: true
