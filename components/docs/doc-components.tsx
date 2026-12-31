@@ -8,7 +8,6 @@ import {
   faInfoCircle, faTriangleExclamation, faBolt
 } from '@fortawesome/free-solid-svg-icons'
 
-// ── Method badge ─────────────────────────────────────────────────────────────
 const methodStyles: Record<string, string> = {
   GET:    'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20',
   POST:   'bg-blue-500/15 text-blue-400 border border-blue-500/20',
@@ -24,7 +23,6 @@ export function MethodBadge({ method }: { method: string }) {
   )
 }
 
-// ── Endpoint bar ─────────────────────────────────────────────────────────────
 export function EndpointBar({ method, path, auth }: { method: string; path: string; auth?: boolean }) {
   return (
     <div className="flex items-center overflow-hidden rounded-lg border border-foreground/10 mb-5 font-mono text-[13px]">
@@ -44,7 +42,6 @@ export function EndpointBar({ method, path, auth }: { method: string; path: stri
   )
 }
 
-// ── Code block ───────────────────────────────────────────────────────────────
 export function CodeBlock({ lang, children, copyable = true }: { lang: string; children: string; copyable?: boolean }) {
   const [copied, setCopied] = useState(false)
 
@@ -82,7 +79,6 @@ export function CodeBlock({ lang, children, copyable = true }: { lang: string; c
   )
 }
 
-// ── Params table ─────────────────────────────────────────────────────────────
 interface Param {
   name: string
   type: string
@@ -131,7 +127,6 @@ export function ParamsTable({ params, columns = ['Campo', 'Tipo', 'Req.', 'Descr
   )
 }
 
-// ── Callout ──────────────────────────────────────────────────────────────────
 const calloutStyles = {
   info:    { bg: 'bg-blue-500/5 border-blue-500/20', icon: faInfoCircle, iconColor: 'text-blue-400' },
   warn:    { bg: 'bg-amber-500/5 border-amber-500/20', icon: faTriangleExclamation, iconColor: 'text-amber-400' },
@@ -148,7 +143,6 @@ export function Callout({ type, children }: { type: 'info' | 'warn' | 'danger'; 
   )
 }
 
-// ── Response group ───────────────────────────────────────────────────────────
 const statusStyles: Record<string, string> = {
   '200': 'bg-emerald-500/10 text-emerald-400',
   '201': 'bg-emerald-500/10 text-emerald-400',
@@ -167,7 +161,6 @@ export function StatusBadge({ code }: { code: string }) {
   )
 }
 
-// ── Grid 2 columns ────────────────────────────────────────────────────────────
 export function Grid2({ children }: { children: ReactNode }) {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 mb-2">
@@ -176,7 +169,6 @@ export function Grid2({ children }: { children: ReactNode }) {
   )
 }
 
-// ── Section wrapper ───────────────────────────────────────────────────────────
 export function DocSection({ id, title, description, children }: {
   id?: string
   title?: string
@@ -199,7 +191,6 @@ export function DocSection({ id, title, description, children }: {
   )
 }
 
-// ── Page header ───────────────────────────────────────────────────────────────
 export function DocPageHeader({ title, description, badge }: { title: string; description: string; badge?: string }) {
   return (
     <div className="border-b border-foreground/10 pb-8 mb-8">
@@ -215,7 +206,6 @@ export function DocPageHeader({ title, description, badge }: { title: string; de
   )
 }
 
-// ── Quick ref link ────────────────────────────────────────────────────────────
 export function QuickRefCard({ method, path, description, href }: { method: string; path: string; description: string; href: string }) {
   return (
     <Link
@@ -229,7 +219,6 @@ export function QuickRefCard({ method, path, description, href }: { method: stri
   )
 }
 
-// ── Tabs ─────────────────────────────────────────────────────────────────────
 export function Tabs({ tabs, children }: { tabs: string[]; children: (active: string) => ReactNode }) {
   const [active, setActive] = useState(tabs[0])
   return (

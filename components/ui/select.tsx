@@ -14,8 +14,8 @@ const SelectValue = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Value>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>
 >(({ children, ...props }, ref) => {
-  // Se children for fornecido, usar ele (permite override manual)
-  // Caso contrário, o Radix UI usa automaticamente o textValue do item selecionado
+
+
   return (
     <SelectPrimitive.Value ref={ref} {...props}>
       {children}
